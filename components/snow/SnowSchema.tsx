@@ -40,9 +40,6 @@ export function SnowSchema() {
     areaServed: [
       { "@type": "City", name: "Barrie" },
       { "@type": "City", name: "Orillia" },
-      { "@type": "City", name: "Innisfil" },
-      { "@type": "City", name: "Wasaga Beach" },
-      { "@type": "City", name: "Midland" },
       { "@type": "AdministrativeArea", name: "Simcoe County" },
     ],
     url: pageUrl,

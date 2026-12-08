@@ -50,7 +50,7 @@ export const SNOW = {
     /** Visible hero chip linking to the #ctv section (marquee keeps ctvBadge). */
     ctvChip: "As seen on CTV News Barrie",
     coverageSentence:
-      "Serving Barrie, Orillia, Innisfil, Wasaga Beach, Midland and the rest of Simcoe County.",
+      "Serving Barrie, Orillia and the rest of Simcoe County.",
   },
 
   stats: [
@@ -163,13 +163,13 @@ export const SNOW = {
     headingLine1: "Snow removal in Barrie, Orillia",
     headingLine2: "and Simcoe County",
     lede: "We provide commercial parking lot snow removal in Barrie and snow removal in Orillia — parking lot snow plowing, ice control and snow hauling for plazas, warehouses, offices and industrial yards.",
-    body: "We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing. Snow and ice management also covers Innisfil, Wasaga Beach, Midland and the rest of Simcoe County.",
+    body: "We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing. Snow and ice management also covers the rest of Simcoe County.",
     barrie:
       "In Barrie we plow and salt plazas, offices and industrial parks from the Bayfield and Dunlop corridors to Mapleview and the Highway 400 business parks.",
     orillia:
       "In Orillia we handle snow removal, salting and ice control for plazas, medical sites and industrial yards along Memorial Avenue, West Street, Coldwater Road and the Highway 11 corridor.",
-    south:
-      "In Innisfil, Wasaga Beach and Midland we plow, salt and haul for commercial lots with the same 24/7 dispatch and the same GPS-logged proof of service.",
+    simcoe:
+      "Across the rest of Simcoe County we plow, salt and haul for commercial lots with the same 24/7 dispatch and the same GPS-logged proof of service.",
     links: [
       {
         city: "Barrie",
@@ -182,24 +182,6 @@ export const SNOW = {
         phrase: "Snow removal, salting & ice control",
         href: "/locations/commercial-snow-removal-orillia-ontario/",
         image: "plaza",
-      },
-      {
-        city: "Innisfil",
-        phrase: "Snow and ice control for commercial lots",
-        href: "/locations/commercial-snow-removal-innisfil-ontario/",
-        image: "ice",
-      },
-      {
-        city: "Wasaga Beach",
-        phrase: "Commercial lot plowing & snow hauling",
-        href: "/locations/commercial-snow-removal-wasaga-beach-ontario/",
-        image: "hauling",
-      },
-      {
-        city: "Midland",
-        phrase: "Commercial snow plowing",
-        href: "/locations/commercial-snow-removal-midland-ontario/",
-        image: "heavy",
       },
       {
         city: "Simcoe County",
@@ -244,7 +226,7 @@ export const SNOW = {
       },
       {
         q: "What areas do you cover, and how do I get a quote?",
-        a: "We provide snow removal in Barrie and Orillia, plus snow and ice management across Innisfil, Wasaga Beach, Midland and Simcoe County. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
+        a: "We provide snow removal in Barrie and Orillia, plus snow and ice management across Simcoe County. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
       },
     ],
   },
@@ -286,5 +268,5 @@ export const SNOW = {
     error: "Something went wrong. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233.",
   },
 
-  marqueePlaces: ["Barrie", "Orillia", "Innisfil", "Wasaga Beach", "Midland", "Simcoe County"],
+  marqueePlaces: ["Barrie", "Orillia", "Simcoe County"],
 } as const;

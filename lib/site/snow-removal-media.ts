@@ -50,7 +50,7 @@ export const SNOW_MEDIA = {
   ),
   barrieRemoval2: snowRaster(
     "commercial-salting-plow-truck-barrie.jpg",
-    "Ground Level plow truck with a tailgate salt spreader pushing snow across a commercial parking lot",
+    "Ground Level plow truck with a tailgate salt spreader clearing a commercial parking lot in Barrie",
   ),
   bedrock2: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (2).JPG",
@@ -95,36 +95,36 @@ export const SNOW_MEDIA = {
     ),
   industrialG: snowRaster(
     "commercial-snow-hauling-loader-simcoe.jpg",
-    "Wheel loader dumping a bucket of snow into a dump truck for off-site hauling",
+    "Wheel loader dumping snow into a dump truck for off-site snow hauling in Simcoe County",
   ),
   industrialS: snowRaster(
     "emergency-night-snow-clearing-industrial.jpg",
-    "Ground Level skid steer pushing through deep snow",
+    "Ground Level skid steer pushing through deep snow on a Simcoe County commercial site",
   ),
   plazaParkside: snowRaster(
     "retail-plaza-snow-removal-parkside-loader.png",
-    "Wheel loader clearing snow in a retail plaza parking lot while shoppers walk the storefronts",
+    "Wheel loader clearing a retail plaza parking lot in Barrie while shoppers walk the storefronts",
   ),
   officeCampusBarrie: snowRaster(
     "office-campus-snow-removal-barrie.png",
-    "Plow truck and loader clearing the entrance to a multi-building office campus",
+    "Plow truck and loader clearing the entrance to a multi-building office campus in Barrie",
   ),
   /** Named hub assets (keyword-first kebab filenames). */
   excavatorPiles: snowRaster(
     "commercial-snow-pile-excavator-barrie.jpg",
-    "Excavator breaking up compacted snow piles for removal from a commercial site",
+    "Excavator breaking up compacted snow piles on a commercial site in Barrie",
   ),
   apartmentLot: snowRaster(
     "commercial-snow-removal-apartment-lot-barrie.jpg",
-    "Ground Level loader and plow truck clearing snow from a multi-unit commercial parking lot",
+    "Ground Level loader and plow truck clearing a multi-unit commercial parking lot in Barrie",
   ),
   industrialBarrie: snowRaster(
     "industrial-snow-equipment-barrie.jpg",
-    "Ground Level plow truck and skid steer with a snow pusher parked on a plowed lot",
+    "Ground Level plow truck and skid steer ready for commercial snow removal in Barrie",
   ),
   plazaOrillia: snowRaster(
     "apartment-plaza-snow-removal-orillia.jpg",
-    "Ground Level pickup with a red plow blade and salt spreader on a cleared lot lined with evergreens",
+    "Ground Level plow truck with a salt spreader on a cleared commercial lot in Orillia",
   ),
   iceControlInnisfil: snowRaster(
     "commercial-ice-control-salting-innisfil.jpg",
@@ -140,19 +140,19 @@ export const SNOW_MEDIA = {
   ),
   skidSteerSimcoe: snowRaster(
     "skid-steer-snow-plow-simcoe.jpg",
-    "Ground Level plow truck and skid steer side by side on a cleared lot under blue sky",
+    "Ground Level plow truck and skid steer on a cleared commercial lot in Simcoe County",
   ),
   brandedPlowLot: snowRaster(
     "branded-plow-truck-commercial-lot-barrie.jpg",
-    "Ground Level pickup with a front plow pushing snow across a wide commercial lot near office buildings",
+    "Ground Level pickup plowing a wide commercial parking lot beside office buildings in Barrie",
   ),
   industrialProof: snowRaster(
     "commercial-snow-clearing-industrial-proof.jpg",
-    "Loader filling a Ground Level dump truck with snow on a lit parking lot at night",
+    "Loader filling a Ground Level dump truck with snow on a Simcoe County lot at night",
   ),
   heavyLoaderDocks: snowRaster(
     "industrial-snow-removal-loader-docks.jpg",
-    "Ground Level pickup with a front plow on a cleared lot beside storage buildings",
+    "Ground Level pickup with a front plow on a cleared commercial lot in Simcoe County",
   ),
 } as const;
 
@@ -274,13 +274,10 @@ export const SNOW_HUB_PAGE_IMAGES = {
   },
   steps: SNOW_MEDIA.excavatorPiles,
   areasFeature: SNOW_MEDIA.apartmentLot,
-  /** City coverage tiles — literal descriptions (photos do not show identifiable locations). */
+  /** Coverage tiles: Barrie, Orillia, Simcoe County only (hub targets these three). */
   areas: {
     lot: SNOW_MEDIA.industrialBarrie,
     plaza: SNOW_MEDIA.plazaOrillia,
-    ice: SNOW_MEDIA.iceControlInnisfil,
-    hauling: SNOW_MEDIA.haulingWasaga,
-    heavy: SNOW_MEDIA.yardMidland,
     campus: SNOW_MEDIA.skidSteerSimcoe,
   },
   /** Desktop FAQ figure; the mobile FAQ background copy of this photo is decorative (alt=""). */

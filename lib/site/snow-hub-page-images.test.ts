@@ -21,7 +21,7 @@ describe("snow hub page imagery", () => {
       SNOW_HUB_CTV_POSTER.src,
     ];
 
-    expect(srcs).toHaveLength(19);
-    expect(new Set(srcs).size).toBe(19);
+    expect(srcs).toHaveLength(16);
+    expect(new Set(srcs).size).toBe(16);
   });
 });
