@@ -2,11 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { snowBodyLight, snowBodyMuted, snowCardTitle } from "@/components/snow/snow-ui";
-import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 
-const COVERAGE_DETAIL = `${SNOW.areas.barrie} ${SNOW.areas.orillia}`;
+const COVERAGE_DETAIL = [SNOW.areas.barrie, SNOW.areas.orillia, SNOW.areas.south] as const;
 
 const TILE_IMAGES: Record<(typeof SNOW.areas.links)[number]["image"], SnowHubRaster> =
   SNOW_HUB_PAGE_IMAGES.areas;
@@ -66,25 +65,24 @@ export function SnowAreas() {
           <p className={snowBodyLight}>{SNOW.areas.lede}</p>
           <p className={`mt-4 ${snowBodyLight}`}>{SNOW.areas.body}</p>
           <div className="mt-5 border border-[color:var(--g200)] border-l-4 border-l-[color:var(--y)] bg-[color:var(--brand-canvas)] p-4 shadow-[0_16px_40px_rgb(0_0_0/0.08)]">
-            <ExpandableCopy text={COVERAGE_DETAIL} className={snowBodyMuted} />
+            <ul className="space-y-3">
+              {COVERAGE_DETAIL.map((line) => (
+                <li key={line} className={snowBodyMuted}>
+                  {line}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
       <div className="relative z-10 mx-auto mt-10 max-w-[min(100%,var(--max))] border-t border-[color:var(--g200)] pt-10 sm:mt-12 sm:pt-12 lg:mt-16 lg:pt-16">
-        {/* 3+2 centered: six-col grid so bottom pair sits under the top three without a filler tile. */}
+        {/* Six tiles: 3+3 on lg, 2-up on sm. */}
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:gap-8">
-          {SNOW.areas.links.map((link, i) => {
+          {SNOW.areas.links.map((link) => {
             const media = TILE_IMAGES[link.image];
-            // Desktop 3+2 centered on a 6-col grid; tablet centers the fifth card under a 2-col row.
-            const span =
-              i < 3
-                ? "lg:col-span-2"
-                : i === 3
-                  ? "lg:col-span-2 lg:col-start-2"
-                  : "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.75rem)] lg:col-span-2 lg:mx-0 lg:w-auto";
             return (
-              <li key={`${link.city}-${link.href}`} className={span}>
+              <li key={`${link.city}-${link.href}`} className="lg:col-span-2">
                 <Link
                   href={link.href}
                   className="card group relative flex min-h-[220px] flex-col overflow-hidden border border-[color:var(--g200)] bg-[color:var(--ink-deep)] shadow-[0_8px_28px_rgb(0_0_0/0.1)] transition-[box-shadow,transform,border-color] duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-[color:var(--y)]/45 hover:shadow-[0_20px_48px_rgb(0_0_0/0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"

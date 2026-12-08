@@ -163,7 +163,9 @@ export const SNOW = {
     barrie:
       "In Barrie we plow and salt plazas, offices and industrial parks from the Bayfield and Dunlop corridors to Mapleview and the Highway 400 business parks.",
     orillia:
-      "In Orillia, we provide commercial snow removal, parking lot plowing, salting and ice control for plazas, medical sites, office properties and industrial yards along Memorial Avenue, West Street, Coldwater Road and the Highway 11 corridor.",
+      "In Orillia we handle snow removal, salting and ice control for plazas, medical sites and industrial yards along Memorial Avenue, West Street, Coldwater Road and the Highway 11 corridor.",
+    south:
+      "In Innisfil, Wasaga Beach and Midland we plow, salt and haul for commercial lots with the same 24/7 dispatch and the same GPS-logged proof of service.",
     links: [
       {
         city: "Barrie",
@@ -181,6 +183,12 @@ export const SNOW = {
         city: "Innisfil",
         phrase: "Snow and ice control for commercial lots",
         href: "/locations/commercial-snow-removal-innisfil-ontario/",
+        image: "ice",
+      },
+      {
+        city: "Wasaga Beach",
+        phrase: "Commercial lot plowing & snow hauling",
+        href: "/locations/commercial-snow-removal-wasaga-beach-ontario/",
         image: "hauling",
       },
       {

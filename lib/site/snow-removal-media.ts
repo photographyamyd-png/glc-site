@@ -309,9 +309,13 @@ export const SNOW_HUB_PAGE_IMAGES = {
       src: SNOW_MEDIA.plazaOrillia.src,
       alt: "Loader and salt truck at an Orillia-area apartment and plaza lot",
     },
+    ice: {
+      src: SNOW_MEDIA.iceControlInnisfil.src,
+      alt: "Ice control and salting equipment on an Innisfil commercial lot",
+    },
     hauling: {
       src: SNOW_MEDIA.haulingWasaga.src,
-      alt: "Snow relocation and ice control equipment on an Innisfil commercial lot",
+      alt: "Snow relocation and hauling for a Wasaga Beach commercial property",
     },
     heavy: {
       src: SNOW_MEDIA.yardMidland.src,
