@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { SnowCallButtons } from "@/components/snow/SnowCallNow";
+import { snowBtn } from "@/components/snow/snow-ui";
 import { BackgroundLoopVideo } from "@/components/ui/BackgroundLoopVideo";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ThreeActHeadline } from "@/components/ui/ThreeActHeadline";
@@ -15,7 +17,6 @@ import { SNOW_HUB_HERO_LOOP_VIDEO, SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-
 export function SnowHero() {
   const { hero } = SNOW;
   const poster = SNOW_HUB_PAGE_IMAGES.hero;
-  const { terry, ramon } = SNOW.phones;
 
   return (
     <section
@@ -51,7 +52,7 @@ export function SnowHero() {
         )}
         {/* Left-weighted scrim so the copy always reads over moving footage. */}
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_12_11/0.72)_0%,rgb(10_12_11/0.5)_45%,rgb(10_12_11/0.9)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_12_11/0.9)_0%,rgb(10_12_11/0.6)_45%,rgb(10_12_11/0.12)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_12_11/0.72)_0%,rgb(10_12_11/0.5)_45%,rgb(10_12_11/0.9)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_12_11/0.9)_0%,rgb(10_12_11/0.55)_45%,rgb(10_12_11/0.05)_100%)]"
           aria-hidden
         />
         <div
@@ -61,7 +62,7 @@ export function SnowHero() {
       </div>
       <ClaudeLogicWatermark placement="bottom-right" className="z-0" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-10 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-12 lg:pt-[calc(var(--site-header-offset)+4rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-14 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-20 lg:pt-[calc(var(--site-header-offset)+4rem)]">
         <div className="mx-auto grid max-w-[var(--max)] gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Problem -> answer */}
           <div className="snow-hero-copy min-w-0 lg:col-span-7">
@@ -90,12 +91,12 @@ export function SnowHero() {
                 aria-hidden
               />
               <div className="relative border border-white/15 bg-[color:var(--ink-deep)] p-6 shadow-[0_24px_60px_rgb(0_0_0/0.5)] sm:p-8">
-                <p className="font-serif text-2xl font-bold uppercase leading-tight text-white sm:text-[1.75rem]">
+                <p className="font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] text-white sm:text-2xl">
                   {hero.ctaPanelTitle}
                 </p>
                 <Link
                   href="#quote"
-                  className="cta-hero-fill mt-6 flex min-h-[60px] w-full items-center justify-center px-8 text-center text-sm font-semibold uppercase tracking-[0.14em]"
+                  className={`${snowBtn.primaryLg} mt-6 w-full`}
                 >
                   {hero.primaryCta}
                 </Link>
@@ -103,22 +104,7 @@ export function SnowHero() {
 
                 <div className="mt-6 border-t border-white/15 pt-5">
                   <p className="text-sm text-white/80">{hero.ctaPanelCallLead}</p>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                    <a
-                      href={`tel:${terry.tel}`}
-                      className="cta-outline-light flex min-h-[52px] flex-col items-center justify-center px-4 py-2 text-center"
-                    >
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em]">Call {terry.name}</span>
-                      <span className="mt-0.5 text-base font-semibold">{terry.display}</span>
-                    </a>
-                    <a
-                      href={`tel:${ramon.tel}`}
-                      className="cta-outline-light flex min-h-[52px] flex-col items-center justify-center px-4 py-2 text-center"
-                    >
-                      <span className="text-xs font-semibold uppercase tracking-[0.12em]">Call {ramon.name}</span>
-                      <span className="mt-0.5 text-base font-semibold">{ramon.display}</span>
-                    </a>
-                  </div>
+                  <SnowCallButtons className="mt-3 lg:grid-cols-1 xl:grid-cols-2" />
                 </div>
               </div>
             </div>
@@ -126,7 +112,7 @@ export function SnowHero() {
         </div>
 
         {/* Reliability rail + coverage, the facts a property manager checks first. */}
-        <div className="mx-auto mt-12 max-w-[var(--max)] border-t border-white/15 pt-6 lg:mt-14">
+        <div className="mx-auto mt-10 max-w-[var(--max)] border-t border-white/15 pt-6 lg:mt-12">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
             {SNOW.stats.map((stat) => (
               <li key={stat.value} className="border-l-2 border-[color:var(--y)] pl-3">

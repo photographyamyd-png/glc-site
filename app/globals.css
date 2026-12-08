@@ -1097,3 +1097,33 @@ details.foundations-hub-details[open] {
   font-size: clamp(46px, 6.4vw, 96px);
   min-height: 0;
 }
+
+/* Snow hub: the first act ("Commercial") is part of the keyword phrase, so it reads solid white,
+   not as a ghost line over the hero video. */
+.snow-hero-copy .three-act-line1 {
+  font-weight: 600;
+  opacity: 1;
+}
+
+@keyframes snow-hero-act1 {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.25rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage .snow-hero-copy .three-act-line1.hero-act {
+    animation-name: snow-hero-act1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .snow-hero-copy .three-act-line1.hero-act {
+    opacity: 1 !important;
+  }
+}
