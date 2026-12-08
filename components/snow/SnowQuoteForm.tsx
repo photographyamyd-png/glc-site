@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useState } from "react";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { snowBtn } from "@/components/snow/snow-ui";
 
 const PROPERTY_TYPES = ["Plaza", "Industrial", "Office", "Multi-unit", "Other"] as const;
 
@@ -157,7 +158,7 @@ export function SnowQuoteForm() {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="cta-primary w-full px-8 py-4 text-xs font-semibold uppercase tracking-[0.12em] disabled:opacity-60"
+        className={`${snowBtn.primaryLg} w-full disabled:opacity-60`}
       >
         {status === "submitting" ? "Sending…" : SNOW.finalCta.form.submit}
       </button>

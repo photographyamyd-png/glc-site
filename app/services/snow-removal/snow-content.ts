@@ -79,6 +79,8 @@ export const SNOW = {
   services: {
     eyebrow: "What we do",
     heading: "What we plow, salt and haul in Barrie and Orillia",
+    headingLine1: "What we plow, salt and haul",
+    headingLine2: "in Barrie and Orillia",
     subheading: "Six ways we keep your property open, all winter.",
     items: [
       {
@@ -227,7 +229,9 @@ export const SNOW = {
 
   faq: {
     eyebrow: "Frequently asked",
-    heading: "Barrie and Orillia snow removal FAQ",
+    heading: "Snow removal FAQ for Barrie and Orillia",
+    headingLine1: "Snow removal FAQ",
+    headingLine2: "for Barrie and Orillia",
     items: [
       {
         q: "How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?",

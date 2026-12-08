@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { CtvVideo } from "@/components/snow/CtvVideo";
-import { snowBodyDark } from "@/components/snow/snow-ui";
+import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
+import { snowBtn, snowContainer, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ctvSnowFeature } from "@/lib/site/ctv-snow-feature";
 
@@ -15,7 +16,7 @@ export function CtvProof() {
   return (
     <section
       id="ctv"
-      className="section-major band-dark-field relative isolate scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
+      className="section-major snow-band band-dark-field relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-ctv-h2"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1 bg-[color:var(--y)]" aria-hidden />
@@ -25,10 +26,10 @@ export function CtvProof() {
       />
       <ClaudeLogicWatermark placement="center-right" mode="on-dark" className="opacity-[0.1]" />
 
-      <div className="relative z-10 mx-auto grid max-w-[min(100%,var(--max))] gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-10">
+      <div className={`${snowContainer} grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14`}>
         {/* Media card */}
         <figure className="relative flex min-w-0 flex-col overflow-hidden border border-white/12 shadow-[0_24px_60px_rgb(0_0_0/0.4)] lg:col-span-7">
-          <div className="relative aspect-video min-h-0 lg:aspect-auto lg:flex-1">
+          <div className="relative aspect-video min-h-0">
             <CtvVideo variant="cinema" />
           </div>
           <figcaption className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/12 border-l-4 border-l-[color:var(--y)] bg-[rgb(10_12_11/0.7)] px-5 py-3.5 sm:px-6">
@@ -42,41 +43,27 @@ export function CtvProof() {
           </figcaption>
         </figure>
 
-        {/* Copy card — same outer height; content fills the panel */}
-        <div className="relative flex min-w-0 flex-col lg:col-span-5">
-          <div className="panel-machined-dark flex h-full flex-col border border-white/12 border-l-4 border-l-[color:var(--y)] bg-[rgb(10_12_11/0.55)] p-5 backdrop-blur-md sm:p-6 lg:p-8">
-            <div className="border-l-4 border-[color:var(--y)] pl-5">
-              <p className="eyebrow text-white">{SNOW.ctv.eyebrow}</p>
-              <h2
-                id="snow-ctv-h2"
-                className="mt-3 font-serif text-2xl font-bold uppercase leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.15rem] lg:leading-[1.12]"
-              >
-                <span className="block">{SNOW.ctv.headingLine1}</span>
-                <span className="mt-2 block text-[color:var(--y)]">{SNOW.ctv.headingLine2}</span>
-              </h2>
-            </div>
+        {/* Copy sits directly on the band: no nested panel. */}
+        <div className="flex min-w-0 flex-col lg:col-span-5">
+          <SnowSectionHead
+            id="snow-ctv-h2"
+            tone="dark"
+            eyebrow={SNOW.ctv.eyebrow}
+            line1={SNOW.ctv.headingLine1}
+            line2={SNOW.ctv.headingLine2}
+          />
+          <p className={`${snowSpace.headToLede} ${snowText} text-white/90`}>{SNOW.ctv.body}</p>
+          <p className={`${snowSpace.headToLede} font-serif text-xl font-bold uppercase tracking-[0.02em] text-[color:var(--y)] sm:text-2xl`}>
+            {SNOW.ctv.supporting}
+          </p>
 
-            <p className={`mt-6 ${snowBodyDark} lg:mt-8`}>{SNOW.ctv.body}</p>
-            <p className="mt-5 font-serif text-xl font-bold uppercase tracking-[0.04em] text-[color:var(--y)] sm:text-2xl">
-              {SNOW.ctv.supporting}
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-auto lg:pt-8">
-              <a
-                href={SNOW.ctv.articleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-8 py-4 text-center text-xs font-semibold uppercase tracking-[0.12em]"
-              >
-                {SNOW.ctv.watchCta}
-              </a>
-              <Link
-                href="#quote"
-                className="inline-flex min-h-[44px] items-center justify-center border-[3px] border-white px-6 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:border-[color:var(--y)] hover:bg-[color:var(--y)] hover:text-[color:var(--ink-deep)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
-              >
-                {SNOW.ctv.quoteCta}
-              </Link>
-            </div>
+          <div className={`${snowSpace.contentToCta} flex flex-col gap-3 sm:flex-row sm:flex-wrap`}>
+            <a href={SNOW.ctv.articleUrl} target="_blank" rel="noopener noreferrer" className={snowBtn.primaryMd}>
+              {SNOW.ctv.watchCta}
+            </a>
+            <Link href="#quote" className={snowBtn.outlineMd}>
+              {SNOW.ctv.quoteCta}
+            </Link>
           </div>
         </div>
       </div>

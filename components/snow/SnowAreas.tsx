@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
+import { snowContainer, snowLede, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 
 const TILE_IMAGES: Record<(typeof SNOW.areas.links)[number]["image"], SnowHubRaster> =
@@ -22,34 +24,22 @@ export function SnowAreas() {
       className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-areas-h2"
     >
-      <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
-        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
-          <div className="border-l-4 border-[color:var(--y)] pl-5 lg:col-span-7">
-            <p className="eyebrow text-ink">{areas.eyebrow}</p>
-            <h2
-              id="snow-areas-h2"
-              className="mt-2 font-serif text-[clamp(2rem,7vw,3.5rem)] font-bold uppercase leading-[1] tracking-tight text-[color:var(--ink-deep)]"
-            >
-              <span className="block">{areas.headingLine1}</span>{" "}
-              <span className="mt-1 block">
-                <span className="bg-[linear-gradient(transparent_58%,var(--y)_58%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
-                  {areas.headingLine2}
-                </span>
-              </span>
-            </h2>
-          </div>
-          <p className="font-sans text-[17px] leading-[1.6] text-[color:var(--ink-deep)] lg:col-span-5">
-            {areas.lede}
-          </p>
-        </div>
+      <div className={snowContainer}>
+        <SnowSectionHead
+          id="snow-areas-h2"
+          tone="light"
+          eyebrow={areas.eyebrow}
+          line1={areas.headingLine1}
+          line2={areas.headingLine2}
+          lede={areas.lede}
+        />
 
-        <ul className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-3 lg:mt-12">
+        <ul className={`${snowSpace.headToContent} grid gap-6 md:grid-cols-3 lg:gap-8`}>
           {areas.links.map((link, i) => {
             const media = TILE_IMAGES[link.image];
             return (
-              <li key={link.href} className="group relative pb-2 pr-2">
-                <div className="absolute bottom-0 left-2 right-0 top-2 bg-[color:var(--ink-deep)]" aria-hidden />
-                <article className="relative flex h-full flex-col border border-[color:var(--ink-deep)]/15 bg-white transition-transform duration-200 ease-[var(--ease)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-active:translate-x-0.5 group-active:translate-y-0.5 motion-reduce:transform-none">
+              <li key={link.href} className="group relative">
+                <article className="relative flex h-full flex-col border border-[color:var(--ink-deep)]/15 bg-white transition-shadow duration-200 ease-[var(--ease)] group-hover:shadow-[0_14px_32px_rgb(30_28_26/0.14)]">
                   <div className="relative aspect-[16/9] overflow-hidden bg-[color:var(--ink-deep)]">
                     <Image
                       src={media.src}
@@ -64,10 +54,10 @@ export function SnowAreas() {
                     </h3>
                   </div>
                   <div className="flex flex-1 flex-col border-t-4 border-[color:var(--y)] px-4 pb-5 pt-4 sm:px-5">
-                    <p className="font-sans text-[15px] leading-[1.6] text-[color:var(--ink-deep)]">{TOWN_DETAIL[i]}</p>
+                    <p className={`${snowText} text-[color:var(--ink-deep)]`}>{TOWN_DETAIL[i]}</p>
                     <Link
                       href={link.href}
-                      className="mt-auto pt-4 font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] underline decoration-[color:var(--y)] decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--ink-deep)]"
+                      className="mt-auto pt-4 font-sans text-[15px] font-semibold text-[color:var(--ink-deep)] underline decoration-[color:var(--y)] decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--ink-deep)]"
                     >
                       {link.phrase}
                       <span className="sr-only"> in {link.city}</span>
@@ -79,7 +69,7 @@ export function SnowAreas() {
           })}
         </ul>
 
-        <p className="mt-10 border-l-4 border-[color:var(--ink-deep)] bg-white px-5 py-4 font-sans text-base font-semibold leading-snug text-[color:var(--ink-deep)] shadow-[0_8px_24px_rgb(30_28_26/0.08)] sm:text-[17px] lg:mt-12">
+        <p className={`${snowSpace.contentToCta} border border-[color:var(--ink-deep)]/15 border-l-[6px] border-l-[color:var(--y)] bg-white px-5 py-4 ${snowLede} font-semibold text-[color:var(--ink-deep)]`}>
           {areas.body}
         </p>
       </div>

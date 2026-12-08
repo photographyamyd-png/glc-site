@@ -43,3 +43,54 @@ export const snowQuoteBody =
 /** Flat charcoal slab, yellow label — Barlow Condensed micro-CTA. */
 export const snowCtaCharcoal =
   "inline-flex min-h-14 items-center justify-center bg-[color:var(--ink-deep)] px-6 font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--charcoal-surf)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
+
+/* ------------------------------------------------------------------------------------------
+ * Snow hub system (Dec 2026 design review): one type scale, one spacing scale, one button set.
+ * Every section on /services/snow-removal/ reads from these so sizes never drift again.
+ * ---------------------------------------------------------------------------------------- */
+
+/** Section inner frame: 56px top/bottom on phones, 80px from lg. Pair with `section-major snow-band`. */
+export const snowContainer =
+  "relative z-10 mx-auto w-full max-w-[min(100%,var(--max))] px-4 py-14 sm:px-6 lg:px-10 lg:py-20";
+
+/** Vertical rhythm inside a section. */
+export const snowSpace = {
+  /** Eyebrow -> H2. */
+  eyebrowToH2: "mt-2",
+  /** H2 block -> lede paragraph. */
+  headToLede: "mt-6",
+  /** Header block -> main content (grid, list, form). */
+  headToContent: "mt-10 lg:mt-12",
+  /** Main content -> section CTA row. */
+  contentToCta: "mt-10 lg:mt-12",
+  /** Card / grid gap. */
+  gridGap: "gap-6 lg:gap-8",
+  /** Title -> text inside a card. */
+  titleToText: "mt-2",
+} as const;
+
+/** Section H2: 32px phones -> 56px desktop, one weight and tracking everywhere. */
+export const snowH2Base =
+  "font-serif text-[clamp(2rem,4.2vw,3.5rem)] font-bold uppercase leading-[1] tracking-[-0.02em] [text-wrap:balance]";
+/** Card / step H3: 20 -> 24px. */
+export const snowH3Base =
+  "font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] [text-wrap:balance] sm:text-2xl";
+/** Section lede (one per section, under the H2). */
+export const snowLede = "font-sans text-[17px] leading-[1.6] [text-wrap:pretty]";
+/** Card and step body text. */
+export const snowText = "font-sans text-[15px] leading-[1.65] sm:text-base";
+
+const btnBase =
+  "inline-flex items-center justify-center text-center font-semibold uppercase tracking-[0.12em]";
+/**
+ * Buttons: two styles (yellow primary, outlined secondary on dark) x three sizes.
+ * Large 56px: hero and form submit + call buttons. Medium 48px: section CTAs. Small 44px: sticky nav.
+ */
+export const snowBtn = {
+  primaryLg: `cta-hero-fill ${btnBase} min-h-14 px-8 text-[13px]`,
+  primaryMd: `cta-hero-fill ${btnBase} min-h-12 px-7 text-xs`,
+  primarySm: `cta-hero-fill ${btnBase} min-h-11 px-4 text-xs`,
+  outlineMd: `cta-outline-light ${btnBase} min-h-12 px-7 text-xs`,
+  /** Stacked "Call Terry / (705) 619-4902" call button on dark bands (56px). */
+  callLg: "cta-outline-light flex min-h-14 flex-col items-center justify-center px-4 py-1 text-center leading-tight",
+} as const;

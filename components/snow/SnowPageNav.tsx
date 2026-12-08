@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { snowBtn } from "@/components/snow/snow-ui";
 
 /**
  * "On this page" jump bar under the hub hero. The site header links point at homepage
@@ -27,7 +28,7 @@ export function SnowPageNav() {
         </ul>
         <Link
           href={SNOW.pageNavCta.href}
-          className="cta-hero-fill hidden min-h-11 shrink-0 items-center px-4 text-xs font-semibold uppercase tracking-[0.12em] sm:inline-flex"
+          className={`${snowBtn.primarySm} hidden shrink-0 shadow-none! sm:inline-flex`}
         >
           {SNOW.pageNavCta.label}
         </Link>

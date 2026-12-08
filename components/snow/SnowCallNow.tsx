@@ -1,4 +1,20 @@
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { snowBtn } from "@/components/snow/snow-ui";
+
+/** Stacked call buttons on dark bands: "Call Terry" over the number (56px). Used by the hero and quote. */
+export function SnowCallButtons({ className = "" }: { className?: string }) {
+  const { terry, ramon } = SNOW.phones;
+  return (
+    <div className={`grid gap-3 sm:grid-cols-2 ${className}`}>
+      {[terry, ramon].map((p) => (
+        <a key={p.tel} href={`tel:${p.tel}`} className={snowBtn.callLg}>
+          <span className="text-xs font-semibold uppercase tracking-[0.12em]">Call {p.name}</span>
+          <span className="mt-0.5 text-base font-semibold">{p.display}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 const linkClass = {
   outline:
@@ -21,7 +37,8 @@ export function SnowCallNow({
   /** Append the visible phone number to each button label (non-bar tones). */
   showNumbers?: boolean;
 }) {
-  const terryClass = linkClass[tone];
+  /* Bar: both calls charcoal with yellow type; the Quote cell is the one yellow action. */
+  const terryClass = tone === "bar" ? `${barRamon} border-r border-white/15` : linkClass[tone];
   const ramonClass = tone === "bar" ? barRamon : linkClass[tone];
   const flatten = tone === "bar" || !showLabel;
 

@@ -46,7 +46,7 @@ export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema"
             className="pointer-events-none absolute left-3 top-3 z-[2] border border-[color:var(--y)] bg-[rgb(10_12_11/0.88)] px-2.5 py-1.5 sm:left-4 sm:top-4"
             aria-hidden
           >
-            <p className="font-label text-[9px] font-semibold uppercase tracking-[0.16em] text-[color:var(--y)]">
+            <p className="font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--y)]">
               Media alert
             </p>
           </div>
