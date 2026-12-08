@@ -81,7 +81,7 @@ export const SNOW_MEDIA = {
   /** Official YouTube / CTV segment thumbnail (IvSW_aS1T2E) — clean broadcast still for cinema poster. */
   ctvSegmentPoster: snowRaster(
     "ctv-barrie-poster-yt.jpg",
-    "CTV News Barrie feature showing Ground Level equipment clearing a commercial parking lot",
+    "CTV News Barrie interview with Ground Level Contracting on commercial snow removal and ice control",
   ),
   ctvComma: snowRaster(
     "247 snow service Orillia, commercial salting Barrie, commercial snow removal Barrie, emergency snow removal Simcoe., Ground Level Contracting, CTV.JPG",

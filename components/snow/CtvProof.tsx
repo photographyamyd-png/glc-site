@@ -37,9 +37,8 @@ export function CtvProof() {
                 CTV
               </span>
               <span className="hidden h-6 w-px bg-[color:var(--g200)] sm:block" aria-hidden />
-              <p className="eyebrow text-ink">{ctvSnowFeature.asFeaturedOnLabel}</p>
+              <p className="text-sm font-semibold leading-snug text-ink">{ctvSnowFeature.figcaption}</p>
             </div>
-            <p className="eyebrow text-ink-muted">{SNOW.ctv.date}</p>
           </figcaption>
         </figure>
 

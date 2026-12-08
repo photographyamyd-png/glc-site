@@ -30,6 +30,10 @@ export const ctvSnowFeature = {
     "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/",
   /** Kicker on the video poster (pre-play). */
   posterKicker: "Record-breaking storm response",
+  /** Secondary line under the poster kicker. */
+  posterKickerSub: "Commercial winter response, Barrie and Simcoe County",
+  /** Visible figcaption under the CTV player on the snow hub. */
+  figcaption: "CTV News Barrie: Ground Level Contracting on commercial snow and ice control, Jan 8, 2026",
   /** Shown on white media bar under the player. */
   asFeaturedOnLabel: "As Featured On CTV News.",
   /** Optional partner marks — add files under `public/` when assets exist; empty = CTV-only bar. */

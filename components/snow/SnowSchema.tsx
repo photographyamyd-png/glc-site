@@ -73,6 +73,7 @@ export function SnowSchema() {
     uploadDate: "2026-01-08",
     embedUrl: ctvSnowFeature.segmentEmbedSrc,
     contentUrl: ctvSnowFeature.ctvArticleUrl,
+    url: ctvSnowFeature.ctvArticleUrl,
     thumbnailUrl: `${siteUrl}${SNOW_HUB_CTV_POSTER.src}`,
     publisher: { "@id": businessId },
   };

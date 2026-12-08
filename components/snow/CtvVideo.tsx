@@ -50,9 +50,12 @@ export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema"
               Media alert
             </p>
           </div>
-          <p className="pointer-events-none absolute right-3 top-3 z-[2] hidden max-w-[14rem] text-right font-serif text-xs font-bold uppercase leading-tight tracking-[0.06em] text-white drop-shadow sm:right-4 sm:top-4 sm:block sm:text-sm">
-            {ctvSnowFeature.posterKicker}
-          </p>
+          <div className="pointer-events-none absolute right-3 top-3 z-[2] hidden max-w-[16rem] text-right text-white drop-shadow sm:right-4 sm:top-4 sm:block">
+            <p className="font-serif text-xs font-bold uppercase leading-tight tracking-[0.06em] sm:text-sm">
+              {ctvSnowFeature.posterKicker}
+            </p>
+            <p className="mt-1 text-[11px] leading-snug text-white/85">{ctvSnowFeature.posterKickerSub}</p>
+          </div>
           <button
             type="button"
             onClick={play}

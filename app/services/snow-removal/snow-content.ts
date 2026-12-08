@@ -65,7 +65,7 @@ export const SNOW = {
     heading: "When Barrie needed winter answers, CTV called us",
     headingLine1: "When Barrie needed winter answers",
     headingLine2: "CTV called us",
-    body: "In January 2026, CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving. They did not call a driveway plow. They called a commercial snow operation. Book your plaza, warehouse or office lot now — capacity goes to the properties that call first.",
+    body: "In January 2026, CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving. They did not call a driveway plow. They called a commercial snow removal crew. If you manage a plaza, warehouse or office lot in Barrie or Orillia, book now. Capacity goes to the properties that call first.",
     supporting: "Lots that wait are already late.",
     date: "Jan 8, 2026",
     articleUrl:
