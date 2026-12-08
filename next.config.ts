@@ -86,8 +86,8 @@ const nextConfig: NextConfig = {
       ["site-preparation-grading-midland-ontario", "/services/site-preparation-grading/"],
     ];
     for (const [slug, destination] of retiredLocations) {
-      out.push({ source: `/locations/${slug}`, destination, permanent: true });
-      out.push({ source: `/locations/${slug}/`, destination, permanent: true });
+      out.push({ source: `/locations/${slug}`, destination, statusCode: 301 });
+      out.push({ source: `/locations/${slug}/`, destination, statusCode: 301 });
     }
 
     return out;
