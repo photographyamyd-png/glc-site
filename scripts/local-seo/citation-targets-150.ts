@@ -86,13 +86,6 @@ export const CITATION_EXPANSION_TARGETS: ExpansionTarget[] = [
     15,
   ),
   entry(
-    "innisfil-today-directory",
-    "Innisfil Today Directory",
-    "https://www.innisfiltoday.com/directory",
-    2,
-    12,
-  ),
-  entry(
     "orillia-matters-directory",
     "OrilliaMatters Business Directory",
     "https://www.orilliamatters.com/directory",
@@ -103,13 +96,6 @@ export const CITATION_EXPANSION_TARGETS: ExpansionTarget[] = [
     "collingwood-today-directory",
     "CollingwoodToday Business Directory",
     "https://www.collingwoodtoday.com/directory",
-    2,
-    12,
-  ),
-  entry(
-    "midland-today-directory",
-    "MidlandToday Business Directory",
-    "https://www.midlandtoday.com/directory",
     2,
     12,
   ),

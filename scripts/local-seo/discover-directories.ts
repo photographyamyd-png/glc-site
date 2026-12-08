@@ -207,18 +207,6 @@ const CANDIDATE_SEEDS: Omit<
     sourceQuery: "contractor citations Canada",
   },
   {
-    id: "midland-chamber",
-    name: "Midland-Penetanguishene & District Chamber of Commerce",
-    url: "https://www.midlandchamber.com",
-    signupUrl: "https://www.midlandchamber.com",
-    categoryFit: "high",
-    dofollowLikelihood: "high",
-    loginRequired: true,
-    cost: "membership",
-    notes: "Local chamber backlink; membership may be required.",
-    sourceQuery: "commercial contractor Simcoe County listing",
-  },
-  {
     id: "cca",
     name: "Canadian Construction Association",
     url: "https://www.cca-acc.com",

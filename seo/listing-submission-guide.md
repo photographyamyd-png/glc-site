@@ -553,49 +553,6 @@ The company also performs commercial snow removal for Barrie and Orillia propert
 
 ---
 
-### 5. Midland-Penetanguishene & District Chamber of Commerce
-
-- **Signup:** [https://www.midlandchamber.com](https://www.midlandchamber.com)
-- **Time estimate:** ~20 minutes
-- **Tracker ID:** `midland-chamber`
-- **Suggested category:** Construction / Excavation
-
-**Steps**
-
-1. Visit [Midland Chamber](https://www.midlandchamber.com).
-2. Membership may be required for directory link.
-3. Use Chamber outreach template if contacting about listing.
-
-**Field mapping**
-
-| Platform field | Paste exactly |
-|---|---|
-| Business name | Ground Level Contracting |
-| Slogan / tagline | From Concept to Creation |
-| Legal name (if asked) | Ground Level Contracting Inc. |
-| Phone | (705) 619-4902 |
-| Email | groundlevelcontracting@outlook.com |
-| Street address | PO BOX 193 STN Main |
-| City | Barrie |
-| Province / region | ON |
-| Postal code | L4M 4T2 |
-| Country | CA |
-| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
-| Website | https://groundlevelcontracting.ca |
-| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
-| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates. |
-| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
-
-
-**Registry note:** Membership may be required for directory link.
-
-**After submit:** Update `seo/listings-tracker.csv` — set `midland-chamber` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
-
-
----
-
-## Section 3 — Tier 3 directories (26 platforms)
-
 ### 1. Facebook Business Page
 
 - **Signup:** [https://www.facebook.com/pages/create](https://www.facebook.com/pages/create)

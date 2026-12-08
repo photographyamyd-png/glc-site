@@ -36,7 +36,6 @@ Registry size: 41 directories
 | 0 | alignable | Alignable | already_in_registry |
 | 0 | homeguide-ca | HomeGuide Canada | already_in_registry |
 | 0 | renovationfind | RenovationFind | already_in_registry |
-| 0 | midland-chamber | Midland-Penetanguishene & District Chamber of Commerce | already_in_registry |
 | 0 | cca | Canadian Construction Association | already_in_registry |
 | 0 | localsearch411 | LocalSearch411 | already_in_registry |
 | 0 | n49 | n49 | already_in_registry |

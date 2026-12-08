@@ -310,11 +310,6 @@ export function getPlatformSteps(id: string, nap: NapRecord): string[] {
       "Apply at [RenovationFind](https://www.renovationfind.com/contractors/join).",
       "Category: **Excavation** or **Site preparation**. Paste NAP from field table.",
     ],
-    "midland-chamber": [
-      "Visit [Midland Chamber](https://www.midlandchamber.com).",
-      "Membership may be required for directory link.",
-      "Use Chamber outreach template if contacting about listing.",
-    ],
     cca: [
       "Visit [Canadian Construction Association](https://www.cca-acc.com).",
       "Explore membership or supplier directory — not a quick citation.",
