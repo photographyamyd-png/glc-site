@@ -280,15 +280,13 @@ export const SNOW_HUB_PAGE_IMAGES = {
     plaza: SNOW_MEDIA.plazaOrillia,
     campus: SNOW_MEDIA.skidSteerSimcoe,
   },
-  /** Desktop FAQ figure; the mobile FAQ background copy of this photo is decorative (alt=""). */
-  faq: SNOW_MEDIA.heavyLoaderDocks,
   /** Critical-sites positioning block. */
   proof: SNOW_MEDIA.industrialProof,
   /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
   ctvPoster: SNOW_MEDIA.ctvSegmentPoster,
   /** Decorative only: SnowQuote renders this behind the form with alt="" inside an aria-hidden layer. */
   quote: {
-    src: SNOW_MEDIA.industrial(3).src,
+    src: SNOW_MEDIA.heavyLoaderDocks.src,
     alt: "",
   },
 } as const;
@@ -301,7 +299,6 @@ export function assertSnowHubPageImagesUnique(): void {
   const srcs = [
     SNOW_HUB_PAGE_IMAGES.hero.src,
     SNOW_HUB_PAGE_IMAGES.steps.src,
-    SNOW_HUB_PAGE_IMAGES.faq.src,
     SNOW_HUB_PAGE_IMAGES.proof.src,
     SNOW_HUB_PAGE_IMAGES.quote.src,
     ...Object.values(SNOW_HUB_PAGE_IMAGES.services).map((r) => r.src),
