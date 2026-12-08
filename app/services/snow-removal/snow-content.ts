@@ -88,7 +88,8 @@ export const SNOW = {
       {
         badge: "Proactive ice control",
         title: "Salted, sanded, safe",
-        support: "Pre-storm treatment and refreeze response for high-risk surfaces.",
+        support:
+          "Pre-storm anti-icing, salting and sanding plus refreeze visits, so wet pavement never turns into a slip-and-fall claim.",
         image: "salt",
       },
       {
@@ -100,7 +101,7 @@ export const SNOW = {
       {
         badge: "Storms don't wait",
         title: "2 a.m. storm? We're already moving",
-        support: "Trigger-based commercial dispatch for overnight snowfall, before your opening time.",
+        support: "24/7 dispatch at your trigger depth, automatically. No call required, no waiting for daylight.",
         image: "emergency",
       },
       {
