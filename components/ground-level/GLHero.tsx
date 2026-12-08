@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BackgroundLoopVideo } from "@/components/ui/BackgroundLoopVideo";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ExpandableCopy } from "@/components/ui/ExpandableCopy";
@@ -77,6 +78,8 @@ export type GLHeroProps = {
   loopVideo?: BrandLoopVideo;
   /** Slows the hero loop when set (e.g. `0.65` ≈ 65% speed). */
   loopVideoPlaybackRate?: number;
+  /** Replaces the secondary CTA when set (e.g. dual-number call control). */
+  secondarySlot?: ReactNode;
 };
 
 function HeroBackgroundMedia({
@@ -130,6 +133,7 @@ export function GLHero({
   variant = "default",
   loopVideo,
   loopVideoPlaybackRate,
+  secondarySlot,
 }: GLHeroProps = {}) {
   const c = content ?? defaultHeroContent();
   const marqueeDup = [...c.marqueePhrases, ...c.marqueePhrases];
@@ -273,21 +277,22 @@ export function GLHero({
                     {c.primaryCta.label}
                   </a>
                 )}
-                {isInternalRoute(c.secondaryCta.href) ? (
-                  <Link
-                    href={c.secondaryCta.href}
-                    className="eyebrow text-center text-white underline decoration-white/45 underline-offset-4 transition hover:text-[color:var(--y)] hover:decoration-[color:var(--y)]"
-                  >
-                    {c.secondaryCta.label}
-                  </Link>
-                ) : (
-                  <a
-                    href={c.secondaryCta.href}
-                    className="eyebrow text-center text-white underline decoration-white/45 underline-offset-4 transition hover:text-[color:var(--y)] hover:decoration-[color:var(--y)]"
-                  >
-                    {c.secondaryCta.label}
-                  </a>
-                )}
+                {secondarySlot ??
+                  (isInternalRoute(c.secondaryCta.href) ? (
+                    <Link
+                      href={c.secondaryCta.href}
+                      className="eyebrow text-center text-white underline decoration-white/45 underline-offset-4 transition hover:text-[color:var(--y)] hover:decoration-[color:var(--y)]"
+                    >
+                      {c.secondaryCta.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={c.secondaryCta.href}
+                      className="eyebrow text-center text-white underline decoration-white/45 underline-offset-4 transition hover:text-[color:var(--y)] hover:decoration-[color:var(--y)]"
+                    >
+                      {c.secondaryCta.label}
+                    </a>
+                  ))}
               </div>
             </div>
           </div>
@@ -382,28 +387,29 @@ export function GLHero({
           ) : null}
         </div>
 
-        <div className="hero-cta-row mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="hero-cta-row mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
           {isInternalRoute(c.primaryCta.href) ? (
-            <Link href={c.primaryCta.href} className="cta-hero-fill px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
+            <Link href={c.primaryCta.href} className="cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
               {c.primaryCta.label}
             </Link>
           ) : (
-            <a href={c.primaryCta.href} className="cta-hero-fill px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
+            <a href={c.primaryCta.href} className="cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
               {c.primaryCta.label}
             </a>
           )}
-          {isInternalRoute(c.secondaryCta.href) ? (
-            <Link
-              href={c.secondaryCta.href}
-              className="cta-outline-light px-5 py-3 text-center text-xs tracking-wide"
-            >
-              {c.secondaryCta.label}
-            </Link>
-          ) : (
-            <a href={c.secondaryCta.href} className="cta-outline-light px-5 py-3 text-center text-xs tracking-wide">
-              {c.secondaryCta.label}
-            </a>
-          )}
+          {secondarySlot ??
+            (isInternalRoute(c.secondaryCta.href) ? (
+              <Link
+                href={c.secondaryCta.href}
+                className="cta-outline-light inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]"
+              >
+                {c.secondaryCta.label}
+              </Link>
+            ) : (
+              <a href={c.secondaryCta.href} className="cta-outline-light inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
+                {c.secondaryCta.label}
+              </a>
+            ))}
         </div>
         {showMarquee ? (
           <div

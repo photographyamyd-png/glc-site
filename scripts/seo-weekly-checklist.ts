@@ -2,12 +2,11 @@
  * Free weekly SEO monitoring routine — no paid rank trackers.
  * Run: npm run seo:weekly
  */
-import { readFileSync, existsSync } from "node:fs";
-import { join } from "node:path";
 import { getIndexablePaths } from "@/lib/site/indexable-urls";
 import { getSiteUrl } from "@/lib/site/metadata";
 import { DIRECTORY_TARGETS } from "./local-seo/directories";
 import { BACKLINK_TARGETS } from "./local-seo/backlink-targets";
+import { getPendingDirectoryIds, migrateTrackerSchema } from "./local-seo/tracker";
 
 const PRIORITY_MONEY_PATHS = [
   "/",
@@ -36,14 +35,8 @@ const MANUAL_RANK_TERMS = [
 ];
 
 function getPendingTrackerIds(): string[] {
-  const path = join(process.cwd(), "seo", "listings-tracker.csv");
-  if (!existsSync(path)) return [];
-  return readFileSync(path, "utf8")
-    .split("\n")
-    .slice(1)
-    .filter((l) => l.includes(",pending,"))
-    .map((l) => l.split(",")[0])
-    .filter(Boolean);
+  migrateTrackerSchema();
+  return getPendingDirectoryIds();
 }
 
 function main(): void {

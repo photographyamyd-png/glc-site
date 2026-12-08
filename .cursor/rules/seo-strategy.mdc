@@ -22,7 +22,7 @@ alwaysApply: false
 ## Technical SEO
 
 - **`NEXT_PUBLIC_SITE_URL`:** Canonical site origin with **no trailing slash**. Used in `sitemap.ts`, `robots.ts`, and `SiteJsonLd`. Production must set this to the real domain (placeholder `https://groundlevel.example.com` is dev-only).
-- **Sitemap:** `app/sitemap.ts` emits core routes, primary services, snow sub-services, and location URLs under `siteUrl`.
+- **Sitemap:** `app/sitemap.ts` emits core routes, primary services, foundations sub-routes, location URLs, and resources under `siteUrl`. Thin snow sub-service URLs are **excluded** from the sitemap and 301 to `/services/snow-removal/` (with hub tile hashes).
 - **Robots:** `app/robots.ts` allows `/` and points `sitemap` to `${siteUrl}/sitemap.xml`.
 - **JSON-LD:** `components/seo/SiteJsonLd.tsx` — `LocalBusiness` + `Service` nodes in `@graph`; service URLs use trailing slash pattern `${siteUrl}/services/${slug}/`.
 

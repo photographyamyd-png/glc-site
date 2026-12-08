@@ -202,6 +202,18 @@
   text-decoration: none;
 }
 
+.gl-header__cta-wrap .btn-dispatch-secondary {
+  background: var(--charcoal-deep);
+  color: var(--yellow-core);
+  border-color: var(--charcoal-deep);
+}
+
+.gl-header__cta-wrap .btn-dispatch-secondary:hover {
+  background: var(--ink-deep, #121110);
+  border-color: var(--yellow-core);
+  color: var(--yellow-core);
+}
+
 .gl-header__mobile-bar {
   display: none;
   align-items: center;

@@ -1,12 +1,12 @@
 # Ground Level Contracting — Listing Submission Guide
 
-Generated: 2026-06-17T01:12:23.658Z
+Generated: 2026-06-28T18:34:26.466Z
 Website: https://groundlevelcontracting.ca
 Companion: [listing-pack.md](./listing-pack.md) | Tracker: [listings-tracker.csv](./listings-tracker.csv)
 
 Use this guide alongside the listing pack. Paste values **exactly** — character-for-character — on every platform.
 
-## Pre-flight check (run 2026-06-17)
+## Pre-flight check (run 2026-06-28)
 
 - [OK] **Home** — https://groundlevelcontracting.ca/ (200)
 - [OK] **Excavation & Site Preparation** — https://groundlevelcontracting.ca/services/excavation-site-preparation/ (200)
@@ -394,7 +394,7 @@ The company also performs commercial snow removal for Barrie and Orillia propert
 
 ---
 
-## Section 2 — Tier 2 directories (4 platforms)
+## Section 2 — Tier 2 directories (5 platforms)
 
 ### 1. Barrie Chamber of Commerce
 
@@ -551,10 +551,50 @@ The company also performs commercial snow removal for Barrie and Orillia propert
 
 **After submit:** Update `seo/listings-tracker.csv` — set `trustedpros` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
 
+---
+
+### 5. Midland-Penetanguishene & District Chamber of Commerce
+
+- **Signup:** [https://www.midlandchamber.com](https://www.midlandchamber.com)
+- **Time estimate:** ~20 minutes
+- **Tracker ID:** `midland-chamber`
+- **Suggested category:** Construction / Excavation
+
+**Steps**
+
+1. Visit [Midland Chamber](https://www.midlandchamber.com).
+2. Membership may be required for directory link.
+3. Use Chamber outreach template if contacting about listing.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** Membership may be required for directory link.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `midland-chamber` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
 
 ---
 
-## Section 3 — Tier 3 directories (9 platforms)
+## Section 3 — Tier 3 directories (26 platforms)
 
 ### 1. Facebook Business Page
 
@@ -893,10 +933,647 @@ The company also performs commercial snow removal for Barrie and Orillia propert
 
 **After submit:** Update `seo/listings-tracker.csv` — set `manta` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
 
+---
+
+### 10. 411.ca
+
+- **Signup:** [https://www.411.ca/business/add](https://www.411.ca/business/add)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `411-ca`
+- **Suggested category:** Excavating contractor or Construction company
+
+**Steps**
+
+1. Go to [411.ca](https://www.411.ca/business/add) and create or claim a listing.
+2. Category: **Excavating contractor** or **Construction company**.
+3. Paste NAP from field table; use **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** Major Canadian directory; confirm Barrie locality.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `411-ca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
 
 ---
 
-## Section 4 — Tier 4 directories (1 platforms)
+### 11. Canpages
+
+- **Signup:** [https://www.canpages.ca](https://www.canpages.ca)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `canpages`
+- **Suggested category:** Excavation Contractors
+
+**Steps**
+
+1. Register at [Canpages](https://www.canpages.ca) and add your business.
+2. Category: **Excavation Contractors**. Paste NAP; **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `canpages` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 12. ProfileCanada
+
+- **Signup:** [https://www.profilecanada.com/addbusiness.aspx](https://www.profilecanada.com/addbusiness.aspx)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `profile-canada`
+- **Suggested category:** Excavating contractor
+
+**Steps**
+
+1. Add business at [ProfileCanada](https://www.profilecanada.com/addbusiness.aspx).
+2. Category: **Excavating contractor**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `profile-canada` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 13. iBegin
+
+- **Signup:** [https://www.ibegin.com/directory/add/](https://www.ibegin.com/directory/add/)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `ibegin`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Add listing at [iBegin](https://www.ibegin.com/directory/add/).
+2. Category: **Construction**. Paste NAP; **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `ibegin` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 14. Tupalo
+
+- **Signup:** [https://www.tupalo.co/en/account/signup](https://www.tupalo.co/en/account/signup)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `tupalo`
+- **Suggested category:** Excavating contractor
+
+**Steps**
+
+1. Sign up at [Tupalo](https://www.tupalo.co) and add Barrie/Orillia locations.
+2. Category: closest to **Excavating contractor**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `tupalo` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 15. ShowMeLocal
+
+- **Signup:** [https://www.showmelocal.com/addbusiness.aspx](https://www.showmelocal.com/addbusiness.aspx)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `showmelocal`
+- **Suggested category:** Excavation contractor
+
+**Steps**
+
+1. Add business at [ShowMeLocal](https://www.showmelocal.com/addbusiness.aspx).
+2. Category: **Excavation contractor**. Paste NAP; **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `showmelocal` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 16. EZlocal
+
+- **Signup:** [https://www.ezlocal.com/addbusiness/](https://www.ezlocal.com/addbusiness/)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `ezlocal`
+- **Suggested category:** Excavating contractor
+
+**Steps**
+
+1. Add listing at [EZlocal](https://www.ezlocal.com/addbusiness/).
+2. Category: **Excavating contractor**. Confirm Canada address fields.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `ezlocal` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 17. FindOpen Canada
+
+- **Signup:** [https://ca.findopen.ca](https://ca.findopen.ca)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `find-open`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Add listing at [FindOpen Canada](https://ca.findopen.ca).
+2. Category: **Construction**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `find-open` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 18. Kompass Canada
+
+- **Signup:** [https://ca.kompass.com/register/](https://ca.kompass.com/register/)
+- **Time estimate:** ~10 minutes
+- **Tracker ID:** `kompass-ca`
+- **Suggested category:** Earth works company or Construction company
+
+**Steps**
+
+1. Register at [Kompass Canada](https://ca.kompass.com/register/).
+2. Position as commercial earthworks / excavation for B2B buyers.
+3. Paste NAP; use **long** description if space allows.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** B2B industrial directory; emphasize commercial excavation.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `kompass-ca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 19. Foursquare
+
+- **Signup:** [https://foursquare.com/venue/add](https://foursquare.com/venue/add)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `foursquare`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Add venue at [Foursquare](https://foursquare.com/venue/add).
+2. Category: **Construction**. Use service-area model; hide street if offered.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** Service-area business; hide street address if option exists.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `foursquare` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 20. Alignable
+
+- **Signup:** [https://www.alignable.com/biz](https://www.alignable.com/biz)
+- **Time estimate:** ~10 minutes
+- **Tracker ID:** `alignable`
+- **Suggested category:** Construction company
+
+**Steps**
+
+1. Create business profile at [Alignable](https://www.alignable.com/biz).
+2. Category: **Construction company**. Paste NAP; **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `alignable` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 21. HomeGuide Canada
+
+- **Signup:** [https://homeguide.com/pro](https://homeguide.com/pro)
+- **Time estimate:** ~10 minutes
+- **Tracker ID:** `homeguide-ca`
+- **Suggested category:** Excavation
+
+**Steps**
+
+1. Join as pro at [HomeGuide](https://homeguide.com/pro).
+2. Category: **Excavation**. Paste NAP; add service areas.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `homeguide-ca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 22. RenovationFind
+
+- **Signup:** [https://www.renovationfind.com/contractors/join](https://www.renovationfind.com/contractors/join)
+- **Time estimate:** ~10 minutes
+- **Tracker ID:** `renovationfind`
+- **Suggested category:** Excavation or Site preparation
+
+**Steps**
+
+1. Apply at [RenovationFind](https://www.renovationfind.com/contractors/join).
+2. Category: **Excavation** or **Site preparation**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `renovationfind` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 23. LocalSearch411
+
+- **Signup:** [https://www.localsearch411.com/add-your-business](https://www.localsearch411.com/add-your-business)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `localsearch411`
+- **Suggested category:** Excavating contractor
+
+**Steps**
+
+1. Add business at [LocalSearch411](https://www.localsearch411.com/add-your-business).
+2. Category: **Excavating contractor**. Paste NAP; **short** or **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `localsearch411` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 24. n49
+
+- **Signup:** [https://www.n49.com](https://www.n49.com)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `n49`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Add listing at [n49](https://www.n49.com).
+2. Category: **Construction**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `n49` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 25. Yalwa Canada
+
+- **Signup:** [https://www.yalwa.ca](https://www.yalwa.ca)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `yalwa-ca`
+- **Suggested category:** Excavating contractor
+
+**Steps**
+
+1. Add listing at [Yalwa Canada](https://www.yalwa.ca).
+2. Category: **Excavating contractor**. Paste NAP; **medium** description.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `yalwa-ca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 26. Tuugo Canada
+
+- **Signup:** [https://www.tuugo.ca](https://www.tuugo.ca)
+- **Time estimate:** ~8 minutes
+- **Tracker ID:** `tuugo-ca`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Add listing at [Tuugo Canada](https://www.tuugo.ca).
+2. Category: **Construction**. Paste NAP from field table.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**After submit:** Update `seo/listings-tracker.csv` — set `tuugo-ca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+
+---
+
+## Section 4 — Tier 4 directories (3 platforms)
 
 ### 1. Ontario General Contractors Association
 
@@ -935,6 +1612,85 @@ The company also performs commercial snow removal for Barrie and Orillia propert
 **Registry note:** Explore membership or supplier directory eligibility.
 
 **After submit:** Update `seo/listings-tracker.csv` — set `ogca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 2. Dun & Bradstreet Canada
+
+- **Signup:** [https://www.dnb.com/duns-number/get-a-duns.html](https://www.dnb.com/duns-number/get-a-duns.html)
+- **Time estimate:** ~15 minutes
+- **Tracker ID:** `dnb-canada`
+- **Suggested category:** Construction
+
+**Steps**
+
+1. Request D-U-N-S at [Dun & Bradstreet](https://www.dnb.com/duns-number/get-a-duns.html).
+2. Use legal name **Ground Level Contracting Inc.** and PO Box address.
+3. Not a traditional citation — improves B2B trust signals.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** D-U-N-S profile for B2B trust; not a traditional citation.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `dnb-canada` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
+
+---
+
+### 3. Canadian Construction Association
+
+- **Signup:** [https://www.cca-acc.com](https://www.cca-acc.com)
+- **Time estimate:** ~25 minutes
+- **Tracker ID:** `cca`
+- **Suggested category:** Subcontractor / Supplier
+
+**Steps**
+
+1. Visit [Canadian Construction Association](https://www.cca-acc.com).
+2. Explore membership or supplier directory — not a quick citation.
+
+**Field mapping**
+
+| Platform field | Paste exactly |
+|---|---|
+| Business name | Ground Level Contracting |
+| Slogan / tagline | From Concept to Creation |
+| Legal name (if asked) | Ground Level Contracting Inc. |
+| Phone | (705) 619-4902 |
+| Email | groundlevelcontracting@outlook.com |
+| Street address | PO BOX 193 STN Main |
+| City | Barrie |
+| Province / region | ON |
+| Postal code | L4M 4T2 |
+| Country | CA |
+| Full address (single line) | PO BOX 193 STN Main, Barrie, ON L4M 4T2 |
+| Website | https://groundlevelcontracting.ca |
+| Short description (~150 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations… |
+| Medium description (~300 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. |
+| Long description (~500 chars) | Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites. |
+
+
+**Registry note:** National trade association; explore member directory eligibility.
+
+**After submit:** Update `seo/listings-tracker.csv` — set `cca` status to `submitted`, add `submitted_date`, then `live_url` when the listing is visible.
 
 
 ---
@@ -1089,11 +1845,11 @@ Ground Level Contracting Inc. — From Concept to Creation
 After each submission, edit [`seo/listings-tracker.csv`](./listings-tracker.csv):
 
 ```csv
-id,type,platform,status,submitted_date,live_url,notes
-gbp,directory,Google Business Profile,submitted,2026-06-15,https://...,verified via postcard
+id,type,platform,status,submitted_date,live_url,notes,last_attempt,agent_notes,verified,backlink_type
+gbp,directory,Google Business Profile,submitted,2026-06-15,https://...,verified via postcard,,,yes,
 ```
 
-**Status flow:** `pending` → `submitted` → `live` → `verified`
+**Status flow:** `pending` → `submitted` → `live` → `verified` (via `npm run seo:verify-listings`)
 
 Tracker path: `C:/dev/glc-site/seo/listings-tracker.csv`
 

@@ -18,6 +18,7 @@ export type SnowLocationSlug =
   | "commercial-snow-removal-orillia-ontario"
   | "commercial-snow-removal-innisfil-ontario"
   | "commercial-snow-removal-wasaga-beach-ontario"
+  | "commercial-snow-removal-midland-ontario"
   | "commercial-snow-removal-simcoe-county";
 
 export type ServiceGeoLocationSlug =
@@ -37,7 +38,8 @@ export const SNOW_GEO_LOCATIONS: GeoLocationDef[] = [
   {
     slug: "commercial-snow-removal-barrie-ontario",
     title: "Commercial Snow Removal — Barrie, Ontario",
-    description: "Commercial winter operations and dispatch support across Barrie service zones.",
+    description:
+      "Commercial plowing, salting and snow hauling for plazas, offices and industrial parks in Barrie. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Barrie",
     serviceSlug: "snow-removal",
@@ -46,7 +48,8 @@ export const SNOW_GEO_LOCATIONS: GeoLocationDef[] = [
   {
     slug: "commercial-snow-removal-orillia-ontario",
     title: "Commercial Snow Removal — Orillia, Ontario",
-    description: "Commercial snow response and ongoing winter contract coverage in Orillia.",
+    description:
+      "Commercial plowing, salting and snow hauling for plazas, medical sites and industrial yards in Orillia. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Orillia",
     serviceSlug: "snow-removal",
@@ -55,7 +58,8 @@ export const SNOW_GEO_LOCATIONS: GeoLocationDef[] = [
   {
     slug: "commercial-snow-removal-innisfil-ontario",
     title: "Commercial Snow Removal — Innisfil, Ontario",
-    description: "Snow and ice control services for Innisfil commercial and industrial properties.",
+    description:
+      "Commercial plowing, salting and ice control for Innisfil plazas, Alcona lots and Highway 400-south yards. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Innisfil",
     serviceSlug: "snow-removal",
@@ -64,16 +68,28 @@ export const SNOW_GEO_LOCATIONS: GeoLocationDef[] = [
   {
     slug: "commercial-snow-removal-wasaga-beach-ontario",
     title: "Commercial Snow Removal — Wasaga Beach, Ontario",
-    description: "Seasonal snow removal for parking lots and private commercial access in Wasaga Beach.",
+    description:
+      "Commercial parking lot snow removal and ice control for Wasaga Beach plazas, lodging lots and year-round businesses. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Wasaga Beach",
     serviceSlug: "snow-removal",
     serviceHubLabel: "Commercial Snow Removal",
   },
   {
+    slug: "commercial-snow-removal-midland-ontario",
+    title: "Commercial Snow Removal — Midland, Ontario",
+    description:
+      "Commercial snow plowing, salting and ice control for Midland plazas, industrial yards and harbour-corridor lots. Call (705) 619-4902 for a free site walk.",
+    kind: "snow",
+    placeName: "Midland",
+    serviceSlug: "snow-removal",
+    serviceHubLabel: "Commercial Snow Removal",
+  },
+  {
     slug: "commercial-snow-removal-simcoe-county",
     title: "Commercial Snow Removal — Simcoe County",
-    description: "Regional Simcoe County winter contract support with priority dispatch workflows.",
+    description:
+      "Regional commercial snow removal across Simcoe County — one winter standard, written plans and 24/7 dispatch. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Simcoe County",
     serviceSlug: "snow-removal",
@@ -178,10 +194,10 @@ export const GEO_LOCATION_COPY = {
   snow: {
     h1Pattern: "Commercial snow removal — {PlaceName}",
     ledePattern:
-      "Ground Level Contracting provides commercial snow removal and ice management for businesses and institutional sites across {PlaceName}, with SLAs and GPS-tracked service options.",
+      "Ground Level Contracting provides commercial snow removal and ice management for businesses and institutional sites across {PlaceName}, with written service scope and commercial-only routes.",
     supportLine: "Coverage details, highways, and industrial corridors are summarized on the main commercial snow hub.",
-    hubHref: "/services/snow-removal/#chapter-coverage",
-    hubCtaLabel: "Service area on hub",
+    hubHref: "/services/snow-removal/",
+    hubCtaLabel: "Commercial snow removal hub",
     serviceAreaEyebrow: "Service Area",
     localCoverageEyebrow: "Local Coverage",
     localCoverageHeadingPattern: "Dispatch coverage for {PlaceName}",

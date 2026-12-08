@@ -380,6 +380,11 @@ body {
   }
 }
 
+/* Snow hub: kill inherited section-major padding so inner 1440/80/64|40 can own gutters. */
+.section-major.snow-band {
+  padding: 0;
+}
+
 /* §V — accent beacon */
 .accent-punctuation-l {
   border-left: 4px solid var(--y);

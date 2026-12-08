@@ -3,11 +3,13 @@ import { GlcFaqDetailsGrid } from "@/components/faq/GlcFaqDetailsGrid";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import type { GeoLocationExtendedContent } from "@/lib/site/geo-location-content";
 import { getExcavationGeoCrossLink } from "@/lib/site/geo-location-content";
+import type { GeoLocationKind } from "@/lib/site/geo-locations";
 import { cn } from "@/lib/utils";
 
 type Props = {
   placeName: string;
   locationSlug: string;
+  kind: GeoLocationKind;
   extended: GeoLocationExtendedContent;
 };
 
@@ -22,17 +24,34 @@ function SeoDetailBlock({ summary, children }: { summary: string; children: Reac
     <details className="group border-b border-[color:var(--g200)] last:border-b-0">
       <summary className={summaryClass}>
         <span className="min-w-0 flex-1 font-sans text-sm font-medium leading-snug tracking-tight">{summary}</span>
-        <span className="mt-0.5 shrink-0 font-label text-[11px] font-semibold tracking-[0.14em] text-[color:var(--y)] group-open:hidden" aria-hidden>+</span>
-        <span className="mt-0.5 hidden shrink-0 font-label text-[11px] font-semibold tracking-[0.14em] text-[color:var(--y)] group-open:inline" aria-hidden>−</span>
+        <span className="mt-0.5 shrink-0 font-label text-[11px] font-semibold tracking-[0.14em] text-[color:var(--y)] group-open:hidden" aria-hidden>
+          +
+        </span>
+        <span className="mt-0.5 hidden shrink-0 font-label text-[11px] font-semibold tracking-[0.14em] text-[color:var(--y)] group-open:inline" aria-hidden>
+          −
+        </span>
       </summary>
       <div className="border-t border-[color:var(--g200)] bg-[rgb(250_250_250/0.75)] px-5 py-4">{children}</div>
     </details>
   );
 }
 
+function topicNoun(kind: GeoLocationKind): string {
+  if (kind === "snow") return "snow removal";
+  if (kind === "grading") return "grading";
+  if (kind === "foundations") return "foundations";
+  return "excavation";
+}
+
+function topicHeading(kind: GeoLocationKind, placeName: string): string {
+  const topic = topicNoun(kind);
+  return `${topic.charAt(0).toUpperCase()}${topic.slice(1)} in ${placeName}`;
+}
+
 /** City-specific FAQ, capabilities, and SEO basement for geo location landers. */
-export function LocationGeoExtendedSections({ placeName, locationSlug, extended }: Props) {
-  const crossLink = getExcavationGeoCrossLink(locationSlug);
+export function LocationGeoExtendedSections({ placeName, locationSlug, kind, extended }: Props) {
+  const topic = topicNoun(kind);
+  const crossLink = extended.siblingLink ?? getExcavationGeoCrossLink(locationSlug);
   return (
     <>
       <section
@@ -52,7 +71,7 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, extended 
                 id="geo-local-details-heading"
                 className="mt-3 font-serif text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl"
               >
-                Excavation in {placeName}
+                {topicHeading(kind, placeName)}
               </h2>
               <div className="mt-5 space-y-4">
                 {extended.localParagraphs.map((para, i) => (
@@ -71,16 +90,21 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, extended 
                   </Link>
                 </p>
               ) : null}
-              {crossLink ? (
-                <p className="mt-4">
+              {(extended.siblingLinks?.length
+                ? extended.siblingLinks
+                : crossLink
+                  ? [crossLink]
+                  : []
+              ).map((link) => (
+                <p key={link.href} className="mt-4">
                   <Link
-                    href={crossLink.href}
+                    href={link.href}
                     className="inline-flex min-h-[44px] items-center border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-white/85 transition-colors hover:border-[color:var(--y)] hover:text-white"
                   >
-                    Also serving: {crossLink.label}
+                    Also serving: {link.label}
                   </Link>
                 </p>
-              ) : null}
+              ))}
             </div>
             <div className="bespoke-surface panel-machined border border-white/10 bg-[rgb(10_12_11/0.45)] p-6 backdrop-blur-md lg:col-span-6 lg:p-8">
               <p className="eyebrow text-white">Capabilities</p>
@@ -106,7 +130,7 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, extended 
           <div className="border-l-4 border-[color:var(--y)] pl-5">
             <p className="eyebrow text-ink">FAQ</p>
             <h2 id="geo-faq-heading" className="mt-3 font-serif text-3xl font-bold uppercase tracking-tight text-ink sm:text-4xl">
-              {placeName} excavation questions
+              {placeName} {topic} questions
             </h2>
           </div>
           <GlcFaqDetailsGrid

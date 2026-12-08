@@ -1,5 +1,5 @@
 # Ground Level Contracting — Listing Pack
-Generated: 2026-06-17T01:12:20.874Z
+Generated: 2026-06-29T05:31:14.642Z
 Website: https://groundlevelcontracting.ca
 
 ## NAP (use exactly on every listing)
@@ -65,6 +65,12 @@ Barrie, Midland, Orillia, Innisfil, Wasaga Beach, Simcoe County
 - [Tier 1] HomeStars: https://www.homestars.com
 - [Tier 1] Houzz Pro: https://www.houzz.com/pro
 - [Tier 2] Barrie Chamber of Commerce: https://www.barriechamber.com
+
+Run `npm run seo:pilot-session -- --id=canada411` for a guided pilot workflow.
+
+```bash
+npm run seo:next-listing
+```
 
 ---
 

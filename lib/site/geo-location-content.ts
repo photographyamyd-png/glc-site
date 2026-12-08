@@ -6,6 +6,9 @@ export type GeoLocationExtendedContent = {
   faq: { q: string; a: string }[];
   seoSections: { title: string; paragraphs: string[] }[];
   resourceLink?: { href: string; label: string };
+  siblingLink?: { href: string; label: string };
+  /** Extra cross-links (e.g. Barrie + Orillia on thin snow city pages). */
+  siblingLinks?: { href: string; label: string }[];
 };
 
 const EXCAVATION_BARRIE: GeoLocationExtendedContent = {
@@ -125,9 +128,229 @@ const EXCAVATION_ORILLIA: GeoLocationExtendedContent = {
   },
 };
 
+const SNOW_INNISFIL: GeoLocationExtendedContent = {
+  localParagraphs: [
+    "Innisfil commercial lots sit south of Barrie along Highway 400, Innisfil Beach Road and the Alcona retail spine. We clear plazas, warehouses, industrial yards and access lanes on the same commercial-only routes as Barrie — not after a driveway loop through the lakeshore.",
+    "Typical Innisfil work is plaza fronts in Alcona, Highway 400-south business parks, and industrial yards off the Yonge Street corridor. Opening-time plans and GPS-logged visit confirmation keep staff lots and customer stalls usable after overnight snow.",
+  ],
+  capabilityBullets: [
+    "Parking lot plowing for Alcona and Innisfil Beach Road plazas",
+    "Salting and ice control for freeze-thaw on 400-south lots",
+    "Snow hauling when piles take stalls or sightlines",
+    "Industrial yards and truck access south of Barrie",
+    "Written trigger depth and commercial-only routing",
+  ],
+  faq: [
+    {
+      q: "Do you provide commercial snow removal in Innisfil?",
+      a: "Yes. We plow, salt and haul snow for Innisfil commercial and industrial properties, including Alcona plazas and Highway 400-south lots. We do not take residential driveways.",
+    },
+    {
+      q: "How does Innisfil dispatch work from Barrie?",
+      a: "Barrie is our dispatch base. Innisfil sites on commercial-only routes are sequenced with Highway 400-south lots so your opening time is in the written plan, not leftover after driveway work. Call Terry at (705) 619-4902 to confirm your address.",
+    },
+    {
+      q: "Can Alcona plazas get opening-time clearing?",
+      a: "Yes. Alcona and Innisfil Beach Road plazas get parking lot plowing and ice control mapped to your opening window in the written plan. GPS-logged arrival and finish times confirm each visit for tenants and insurers.",
+    },
+  ],
+  seoSections: [
+    {
+      title: "Commercial snow removal in Innisfil",
+      paragraphs: [
+        "Innisfil property managers need a winter contractor who treats plazas and yards as commercial work, not a side stop on a residential route. Ground Level Contracting runs commercial-only snow removal for Innisfil lots with written scope, trigger depth and visit confirmation.",
+        "We cover parking lot plowing, ice control and snow hauling for businesses along Innisfil Beach Road, Alcona and the Highway 400 corridor south of Barrie.",
+      ],
+    },
+  ],
+  resourceLink: {
+    href: "/services/snow-removal/",
+    label: "Commercial snow removal hub",
+  },
+  siblingLink: {
+    href: "/locations/commercial-snow-removal-barrie-ontario/",
+    label: "Commercial snow removal in Barrie",
+  },
+  siblingLinks: [
+    {
+      href: "/locations/commercial-snow-removal-barrie-ontario/",
+      label: "Commercial snow removal in Barrie",
+    },
+    {
+      href: "/locations/commercial-snow-removal-orillia-ontario/",
+      label: "Commercial snow removal in Orillia",
+    },
+  ],
+};
+
+const SNOW_WASAGA: GeoLocationExtendedContent = {
+  localParagraphs: [
+    "Wasaga Beach commercial properties face lake-effect banding, visitor-season lots and year-round plazas that still have to open on a Monday after a weekend storm. We clear commercial parking lots, lodging lots, office entries and access lanes — not municipal beach or boardwalk work.",
+    "Mosley Street and 45th Street retail, motel and plaza lots need opening-time plowing and ice control when Georgian Bay weather stacks overnight. GPS-logged visit confirmation gives property managers a record for tenants and insurers.",
+  ],
+  capabilityBullets: [
+    "Parking lot snow removal for plazas and lodging lots",
+    "Ice control on freeze-thaw after lake-effect snow",
+    "Access-lane and entry clearing for year-round businesses",
+    "Snow hauling when visitor stalls disappear under piles",
+    "Commercial-only routes from Barrie dispatch",
+  ],
+  faq: [
+    {
+      q: "Do you plow commercial lots in Wasaga Beach year-round?",
+      a: "Yes. We provide commercial parking lot snow removal and ice control for year-round Wasaga Beach businesses and lodging lots. Seasonal visitor peaks do not change the written opening-time plan on contracted sites.",
+    },
+    {
+      q: "Do you clear the beach or municipal sidewalks in Wasaga Beach?",
+      a: "No. Our Wasaga Beach work is commercial parking lots, access lanes and contracted private property. Municipal beach and sidewalk programs are outside this service.",
+    },
+    {
+      q: "Do you haul snow from Wasaga Beach lodging and plaza lots?",
+      a: "Yes. When piles take visitor stalls or block sightlines on Mosley Street and 45th Street commercial lots, we relocate snow off-site so parking and access stay usable through lake-effect events.",
+    },
+  ],
+  seoSections: [
+    {
+      title: "Parking lot snow removal in Wasaga Beach",
+      paragraphs: [
+        "Wasaga Beach commercial snow removal is about keeping plaza, lodging and office lots open when lake-effect snow hits Georgian Bay. Ground Level Contracting plows and salts contracted commercial sites with written plans — not driveway routes.",
+        "Property managers on Mosley Street and the 45th Street commercial nodes can request a free site walk and a written commercial quote.",
+      ],
+    },
+  ],
+  resourceLink: {
+    href: "/services/snow-removal/",
+    label: "Commercial snow removal hub",
+  },
+  siblingLink: {
+    href: "/locations/commercial-snow-removal-barrie-ontario/",
+    label: "Commercial snow removal in Barrie",
+  },
+  siblingLinks: [
+    {
+      href: "/locations/commercial-snow-removal-barrie-ontario/",
+      label: "Commercial snow removal in Barrie",
+    },
+    {
+      href: "/locations/commercial-snow-removal-orillia-ontario/",
+      label: "Commercial snow removal in Orillia",
+    },
+  ],
+};
+
+const SNOW_MIDLAND: GeoLocationExtendedContent = {
+  localParagraphs: [
+    "Midland commercial lots sit on the harbour corridor, King Street retail, and industrial yards off Penetanguishene Road. Lake-effect and Georgian Bay wind change how snow banks and ice form on those sites compared with inland Barrie parks.",
+    "We plow plazas, warehouses, dock yards and truck routes for Midland commercial and industrial properties on commercial-only routes. Opening-time plans and GPS-logged visit confirmation keep harbour-adjacent lots usable after overnight snow.",
+  ],
+  capabilityBullets: [
+    "Plaza and retail parking lot plowing on King Street",
+    "Industrial yards, docks and truck routes",
+    "Salting and ice control for harbour-corridor freeze-thaw",
+    "Snow hauling when piles block stalls or sightlines",
+    "Written commercial plans from Barrie dispatch",
+  ],
+  faq: [
+    {
+      q: "Do you plow harbour-corridor and industrial lots in Midland?",
+      a: "Yes. Commercial snow plowing, salting and ice control cover Midland plazas, industrial yards and harbour-corridor lots. Call Terry at (705) 619-4902 to confirm your site.",
+    },
+    {
+      q: "Is Midland on the same winter program as Barrie?",
+      a: "Yes. Midland sites use the same commercial-only routing, written trigger depth and visit confirmation as Barrie and Orillia. Dispatch is from our Barrie-area base.",
+    },
+    {
+      q: "Do dock yards and truck routes get priority in Midland?",
+      a: "Yes. Industrial yards, loading docks and truck routes off Penetanguishene Road and the harbour corridor are marked as priority zones in your written plan so deep snow does not shut down shipping or staff access.",
+    },
+  ],
+  seoSections: [
+    {
+      title: "Commercial snow plowing in Midland",
+      paragraphs: [
+        "Midland property managers need winter service that treats harbour-adjacent lots, King Street plazas and industrial yards as commercial work. Ground Level Contracting provides parking lot plowing, ice control and snow hauling with written scope.",
+        "We do not mix Midland commercial routes with residential driveways, so capacity stays on your lot when Georgian Bay weather hits.",
+      ],
+    },
+  ],
+  resourceLink: {
+    href: "/services/snow-removal/",
+    label: "Commercial snow removal hub",
+  },
+  siblingLink: {
+    href: "/locations/commercial-snow-removal-orillia-ontario/",
+    label: "Commercial snow removal in Orillia",
+  },
+  siblingLinks: [
+    {
+      href: "/locations/commercial-snow-removal-orillia-ontario/",
+      label: "Commercial snow removal in Orillia",
+    },
+    {
+      href: "/locations/commercial-snow-removal-barrie-ontario/",
+      label: "Commercial snow removal in Barrie",
+    },
+  ],
+};
+
+const SNOW_SIMCOE: GeoLocationExtendedContent = {
+  localParagraphs: [
+    "Simcoe County commercial portfolios often span Barrie, Orillia, Innisfil, Midland and Wasaga Beach lots on one invoice. We run one winter standard, one point of contact and commercial-only routes so a storm in the north of the county does not steal trucks from a Barrie plaza.",
+    "Regional contracts get a written trigger depth, opening-time plan and GPS-logged visit confirmation for each site. Snow hauling and ice control are scoped per property, then billed in a consolidated commercial invoice.",
+  ],
+  capabilityBullets: [
+    "Multi-site commercial snow removal across Simcoe County",
+    "One winter standard and consolidated invoicing",
+    "Parking lot plowing, salting and ice control",
+    "Snow hauling when piles take parking or docks",
+    "24/7 commercial dispatch to the written plan",
+  ],
+  faq: [
+    {
+      q: "How does county-wide commercial snow invoicing work across municipalities?",
+      a: "Each Barrie, Orillia, Innisfil, Wasaga Beach or Midland site keeps its own opening-time map and trigger depth. You still get one winter standard, one point of contact and a consolidated invoice across the county. Program details live on our commercial snow removal hub.",
+    },
+    {
+      q: "Which Simcoe County municipalities do you serve for commercial snow?",
+      a: "We provide commercial snow removal in Barrie and Orillia, plus Innisfil, Wasaga Beach, Midland and other contracted Simcoe County commercial sites in range of our Barrie dispatch. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233 to confirm an address.",
+    },
+  ],
+  seoSections: [
+    {
+      title: "Regional commercial snow removal in Simcoe County",
+      paragraphs: [
+        "County-wide commercial snow removal only works if routes are commercial-only and each lot has a written plan. Ground Level Contracting dispatches from Barrie for plazas, warehouses, offices and industrial yards across Simcoe County.",
+        "Property managers who hold sites in more than one municipality get one contact, one standard and written visit confirmation after each visit — without driveway routes competing for the same trucks.",
+      ],
+    },
+  ],
+  resourceLink: {
+    href: "/services/snow-removal/",
+    label: "Commercial snow removal hub",
+  },
+  siblingLink: {
+    href: "/locations/commercial-snow-removal-barrie-ontario/",
+    label: "Commercial snow removal in Barrie",
+  },
+  siblingLinks: [
+    {
+      href: "/locations/commercial-snow-removal-barrie-ontario/",
+      label: "Commercial snow removal in Barrie",
+    },
+    {
+      href: "/locations/commercial-snow-removal-orillia-ontario/",
+      label: "Commercial snow removal in Orillia",
+    },
+  ],
+};
+
 const BY_SLUG: Record<string, GeoLocationExtendedContent> = {
   "excavation-site-preparation-barrie-ontario": EXCAVATION_BARRIE,
   "excavation-site-preparation-orillia-ontario": EXCAVATION_ORILLIA,
+  "commercial-snow-removal-innisfil-ontario": SNOW_INNISFIL,
+  "commercial-snow-removal-wasaga-beach-ontario": SNOW_WASAGA,
+  "commercial-snow-removal-midland-ontario": SNOW_MIDLAND,
+  "commercial-snow-removal-simcoe-county": SNOW_SIMCOE,
 };
 
 /** Extended city-specific content when available; otherwise undefined (template-only page). */
@@ -139,7 +362,7 @@ export function getGeoLinkLabel(kind: GeoLocationKind, placeName: string): strin
   if (kind === "excavation") return `Excavation in ${placeName}`;
   if (kind === "grading") return `Grading in ${placeName}`;
   if (kind === "foundations") return `Foundations in ${placeName}`;
-  return placeName;
+  return `Snow removal in ${placeName}`;
 }
 
 /** Sibling excavation geo lander for cross-linking Barrie ↔ Orillia. */

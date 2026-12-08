@@ -7,16 +7,9 @@ import { LocationJsonLd } from "@/components/seo/LocationJsonLd";
 import { LocationGeoExtendedSections } from "@/components/templates/LocationGeoExtendedSections";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { getExcavationGeoImageAlt, getServiceImage } from "@/lib/site/service-images";
-import { SNOW_MEDIA } from "@/lib/site/snow-removal-media";
+import { getSnowLocationImagery } from "@/lib/site/snow-removal-media";
 
-/** Snow location pages — `public/images/services/Snow Removal/` (spaces encoded). */
-const SNOW_HERO_IMAGE_SRC =
-  "/images/services/Snow%20Removal/Ground%20Level%20Contracting%20barrie%20snow%20removal23.JPG";
-
-const SNOW_IMAGE_ALT =
-  "Commercial snow removal truck operating on a lot — Ground Level Contracting, Simcoe County";
-
-const SNOW_SPLIT_IMAGE = SNOW_MEDIA.barrieSnow2;
+/** Distinct snow rasters come from `getSnowLocationImagery`. */
 
 export function LocationPageTemplate({ location }: { location: GeoLocationDef }) {
   const copy = getGeoLocationCopy(location.kind);
@@ -26,12 +19,13 @@ export function LocationPageTemplate({ location }: { location: GeoLocationDef })
   const lede = copy.ledePattern.replace("{PlaceName}", place);
   const supportLine = extended?.localParagraphs[0] ?? copy.supportLine;
   const serviceImage = getServiceImage(location.serviceSlug);
-  const heroSrc = location.kind === "snow" ? SNOW_HERO_IMAGE_SRC : serviceImage.src;
+  const snowMedia = location.kind === "snow" ? getSnowLocationImagery(location.slug) : null;
+  const heroSrc = snowMedia?.hero.src ?? serviceImage.src;
   const excavationAlt =
     location.kind === "excavation" ? getExcavationGeoImageAlt(place) : serviceImage.alt;
-  const heroAlt = location.kind === "snow" ? SNOW_IMAGE_ALT : excavationAlt;
-  const splitSrc = location.kind === "snow" ? SNOW_SPLIT_IMAGE.src : serviceImage.src;
-  const splitAlt = location.kind === "snow" ? SNOW_SPLIT_IMAGE.alt : excavationAlt;
+  const heroAlt = snowMedia?.hero.alt ?? excavationAlt;
+  const splitSrc = snowMedia?.split.src ?? serviceImage.src;
+  const splitAlt = snowMedia?.split.alt ?? excavationAlt;
 
   return (
     <article className="relative">
@@ -112,7 +106,12 @@ export function LocationPageTemplate({ location }: { location: GeoLocationDef })
       </section>
 
       {extended ? (
-        <LocationGeoExtendedSections placeName={place} locationSlug={location.slug} extended={extended} />
+        <LocationGeoExtendedSections
+          placeName={place}
+          locationSlug={location.slug}
+          kind={location.kind}
+          extended={extended}
+        />
       ) : null}
     </article>
   );

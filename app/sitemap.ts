@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { FOUNDATIONS_SUB_SLUGS } from "@/lib/site/foundations-civil-infrastructure-content";
 import { getResourceSlugs } from "@/lib/site/resources-content";
 import { getSiteUrl } from "@/lib/site/metadata";
-import { CORE_ROUTES, PRIMARY_SERVICES, getAllLocationDefs, getAllSnowSubServiceDefs } from "@/lib/site/registry";
+import { CORE_ROUTES, PRIMARY_SERVICES, getAllLocationDefs } from "@/lib/site/registry";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
@@ -14,11 +14,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const primaryServices = PRIMARY_SERVICES.map((service) => ({
-    url: `${siteUrl}/services/${service.slug}/`,
-    lastModified: now,
-  }));
-
-  const snowSubServices = getAllSnowSubServiceDefs().map((service) => ({
     url: `${siteUrl}/services/${service.slug}/`,
     lastModified: now,
   }));
@@ -41,5 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...core, ...primaryServices, ...foundationsSubRoutes, ...snowSubServices, ...locations, ...resourceRoutes];
+  return [...core, ...primaryServices, ...foundationsSubRoutes, ...locations, ...resourceRoutes];
 }

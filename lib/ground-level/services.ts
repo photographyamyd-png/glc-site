@@ -40,7 +40,7 @@ export const GROUND_LEVEL_SERVICES: GroundLevelService[] = [
   },
   {
     slug: "snow-removal",
-    title: "Snow Removal",
+    title: "Commercial snow removal in Barrie and Orillia",
     short: "Commercial lots, haul routes, and priority industrial access.",
     megaBlurb: "Seasonal contracts, loader + truck teams, and ice control for busy yards.",
   },

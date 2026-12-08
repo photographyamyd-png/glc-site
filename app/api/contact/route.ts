@@ -49,7 +49,7 @@ export async function POST(request: Request) {
   const { data: sendData, error } = await resend.emails.send({
     from,
     to: [to],
-    replyTo: data.email,
+    ...(data.email ? { replyTo: data.email } : {}),
     subject,
     text,
     html,

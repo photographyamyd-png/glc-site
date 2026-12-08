@@ -34,7 +34,7 @@ export function SiteJsonLd() {
     "@id": `${siteUrl}/#business`,
     name: SITE.name,
     legalName: SITE.legalName,
-    image: `${siteUrl}/images/services/Excavation/excavation-016.jpg`,
+    image: `${siteUrl}/images/Logos/ground-level-mark.png`,
     description: SITE.description,
     url: siteUrl,
     telephone: phoneSchema,

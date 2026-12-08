@@ -39,8 +39,8 @@ const SERVICE_IMAGES: Record<PrimaryServiceSlug, ServiceImage> = {
     alt: "Heavy equipment performing professional site grading and hauling on a commercial construction site in Barrie Ontario",
   },
   "snow-removal": {
-    src: "/images/services/Snow%20Removal/Ground%20Level%20Contracting%20barrie%20snow%20removal23.JPG",
-    alt: "Ground Level Contracting plow truck clearing a commercial parking lot during winter operations",
+    src: "/images/services/Snow%20Removal/commercial-snow-removal-barrie-parking-lot-plow-truck.jpg",
+    alt: "Ground Level Contracting truck clearing a commercial parking lot in Barrie before opening",
   },
 };
 

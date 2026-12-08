@@ -122,7 +122,7 @@ function gbpFieldRows(nap: NapRecord, gbpDesc: string, maxLen: number): Array<[s
   ];
 }
 
-function getPlatformSteps(id: string, nap: NapRecord): string[] {
+export function getPlatformSteps(id: string, nap: NapRecord): string[] {
   const areas = nap.areaServed.join(", ");
   const steps: Record<string, string[]> = {
     gbp: [
@@ -250,6 +250,90 @@ function getPlatformSteps(id: string, nap: NapRecord): string[] {
       "Visit [Ontario General Contractors Association](https://ogca.ca).",
       "Explore membership or subcontractor/supplier directory eligibility — not a quick citation.",
       "Use association outreach (adapt Chamber template) if contacting about a listing.",
+    ],
+    "411-ca": [
+      "Go to [411.ca](https://www.411.ca/business/add) and create or claim a listing.",
+      "Category: **Excavating contractor** or **Construction company**.",
+      "Paste NAP from field table; use **medium** description.",
+    ],
+    canpages: [
+      "Register at [Canpages](https://www.canpages.ca) and add your business.",
+      "Category: **Excavation Contractors**. Paste NAP; **medium** description.",
+    ],
+    "profile-canada": [
+      "Add business at [ProfileCanada](https://www.profilecanada.com/addbusiness.aspx).",
+      "Category: **Excavating contractor**. Paste NAP from field table.",
+    ],
+    ibegin: [
+      "Add listing at [iBegin](https://www.ibegin.com/directory/add/).",
+      "Category: **Construction**. Paste NAP; **medium** description.",
+    ],
+    tupalo: [
+      "Sign up at [Tupalo](https://www.tupalo.co) and add Barrie/Orillia locations.",
+      "Category: closest to **Excavating contractor**. Paste NAP from field table.",
+    ],
+    showmelocal: [
+      "Add business at [ShowMeLocal](https://www.showmelocal.com/addbusiness.aspx).",
+      "Category: **Excavation contractor**. Paste NAP; **medium** description.",
+    ],
+    ezlocal: [
+      "Add listing at [EZlocal](https://www.ezlocal.com/addbusiness/).",
+      "Category: **Excavating contractor**. Confirm Canada address fields.",
+    ],
+    "find-open": [
+      "Add listing at [FindOpen Canada](https://ca.findopen.ca).",
+      "Category: **Construction**. Paste NAP from field table.",
+    ],
+    "kompass-ca": [
+      "Register at [Kompass Canada](https://ca.kompass.com/register/).",
+      "Position as commercial earthworks / excavation for B2B buyers.",
+      "Paste NAP; use **long** description if space allows.",
+    ],
+    "dnb-canada": [
+      "Request D-U-N-S at [Dun & Bradstreet](https://www.dnb.com/duns-number/get-a-duns.html).",
+      "Use legal name **Ground Level Contracting Inc.** and PO Box address.",
+      "Not a traditional citation — improves B2B trust signals.",
+    ],
+    foursquare: [
+      "Add venue at [Foursquare](https://foursquare.com/venue/add).",
+      "Category: **Construction**. Use service-area model; hide street if offered.",
+    ],
+    alignable: [
+      "Create business profile at [Alignable](https://www.alignable.com/biz).",
+      "Category: **Construction company**. Paste NAP; **medium** description.",
+    ],
+    "homeguide-ca": [
+      "Join as pro at [HomeGuide](https://homeguide.com/pro).",
+      "Category: **Excavation**. Paste NAP; add service areas.",
+    ],
+    renovationfind: [
+      "Apply at [RenovationFind](https://www.renovationfind.com/contractors/join).",
+      "Category: **Excavation** or **Site preparation**. Paste NAP from field table.",
+    ],
+    "midland-chamber": [
+      "Visit [Midland Chamber](https://www.midlandchamber.com).",
+      "Membership may be required for directory link.",
+      "Use Chamber outreach template if contacting about listing.",
+    ],
+    cca: [
+      "Visit [Canadian Construction Association](https://www.cca-acc.com).",
+      "Explore membership or supplier directory — not a quick citation.",
+    ],
+    localsearch411: [
+      "Add business at [LocalSearch411](https://www.localsearch411.com/add-your-business).",
+      "Category: **Excavating contractor**. Paste NAP; **short** or **medium** description.",
+    ],
+    n49: [
+      "Add listing at [n49](https://www.n49.com).",
+      "Category: **Construction**. Paste NAP from field table.",
+    ],
+    "yalwa-ca": [
+      "Add listing at [Yalwa Canada](https://www.yalwa.ca).",
+      "Category: **Excavating contractor**. Paste NAP; **medium** description.",
+    ],
+    "tuugo-ca": [
+      "Add listing at [Tuugo Canada](https://www.tuugo.ca).",
+      "Category: **Construction**. Paste NAP from field table.",
     ],
   };
 
@@ -544,11 +628,11 @@ ${renderBacklinkSection()}
 After each submission, edit [\`seo/listings-tracker.csv\`](./listings-tracker.csv):
 
 \`\`\`csv
-id,type,platform,status,submitted_date,live_url,notes
-gbp,directory,Google Business Profile,submitted,2026-06-15,https://...,verified via postcard
+id,type,platform,status,submitted_date,live_url,notes,last_attempt,agent_notes,verified,backlink_type
+gbp,directory,Google Business Profile,submitted,2026-06-15,https://...,verified via postcard,,,yes,
 \`\`\`
 
-**Status flow:** \`pending\` → \`submitted\` → \`live\` → \`verified\`
+**Status flow:** \`pending\` → \`submitted\` → \`live\` → \`verified\` (via \`npm run seo:verify-listings\`)
 
 Tracker path: \`${TRACKER_PATH.replace(/\\/g, "/")}\`
 
@@ -593,7 +677,13 @@ npm run seo:listing-pack && npm run seo:submission-guide
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isDirectRun =
+  typeof process.argv[1] === "string" &&
+  process.argv[1].replace(/\\/g, "/").endsWith("generate-submission-guide.ts");
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

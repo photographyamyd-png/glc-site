@@ -89,6 +89,18 @@ function isMaintenancePath(pathname: string): boolean {
   return base === "/maintenance" || base.startsWith("/maintenance/");
 }
 
+/** Let search crawlers index real pages even when maintenance parking is on for humans. */
+function isSearchCrawler(request: NextRequest): boolean {
+  const ua = request.headers.get("user-agent")?.toLowerCase() ?? "";
+  return (
+    ua.includes("googlebot") ||
+    ua.includes("bingbot") ||
+    ua.includes("applebot") ||
+    ua.includes("yandexbot") ||
+    ua.includes("duckduckbot")
+  );
+}
+
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const host =
@@ -111,6 +123,10 @@ export function proxy(request: NextRequest) {
   }
 
   if (hasValidBypass(request)) {
+    return NextResponse.next();
+  }
+
+  if (isSearchCrawler(request)) {
     return NextResponse.next();
   }
 

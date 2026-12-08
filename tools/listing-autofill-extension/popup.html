@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GLC Listing Autofill</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        width: 320px;
+        margin: 0;
+        padding: 12px;
+        font-size: 13px;
+      }
+      h1 {
+        font-size: 14px;
+        margin: 0 0 8px;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+        font-weight: 600;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        height: 72px;
+        font-size: 11px;
+        font-family: monospace;
+      }
+      button {
+        margin-top: 8px;
+        width: 100%;
+        padding: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .meta {
+        color: #444;
+        margin: 8px 0;
+        line-height: 1.4;
+      }
+      .ok {
+        color: #0a6;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      .err {
+        color: #c00;
+        font-size: 12px;
+        margin-top: 6px;
+      }
+      code {
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>GLC Listing Autofill</h1>
+    <p class="meta" id="status">Load listing JSON from repo export.</p>
+
+    <label for="json">Listing JSON (paste or load file)</label>
+    <textarea id="json" placeholder='Run: npm run seo:next-listing -- --write'></textarea>
+    <input type="file" id="file" accept=".json,application/json" />
+
+    <button id="save">Save listing data</button>
+    <button id="fill">Fill current page</button>
+
+    <p class="meta">
+      Repo command:<br />
+      <code>npm run seo:next-listing -- --write</code>
+    </p>
+    <div id="message"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>

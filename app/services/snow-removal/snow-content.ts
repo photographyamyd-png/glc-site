@@ -1,0 +1,266 @@
+/**
+ * Single source of truth for /services/snow-removal/ copy.
+ * FAQ UI and FAQ JSON-LD both import SNOW.faq from here.
+ */
+
+export const SNOW_META = {
+  title: "Commercial Snow Removal Barrie & Orillia | Ground Level Contracting",
+  description:
+    "Commercial snow removal in Barrie, Orillia and Simcoe County. Parking lot plowing, salting, ice control and snow hauling for commercial properties. 24/7 dispatch.",
+  canonical: "https://groundlevelcontracting.ca/services/snow-removal/",
+} as const;
+
+export type SnowTestimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  company?: string;
+  source: "Google" | "Direct";
+};
+
+export const SNOW = {
+  phones: {
+    terry: { name: "Terry", display: "(705) 619-4902", tel: "+17056194902" },
+    ramon: { name: "Ramon", display: "(249) 989-2233", tel: "+12499892233" },
+  },
+  email: "groundlevelcontracting@outlook.com",
+  callNow: {
+    label: "Call now",
+    hint: "Call Terry or Ramon",
+  },
+
+  hero: {
+    eyebrow: "Commercial winter operations",
+    h1Line1: "Commercial",
+    h1Line2: "snow removal",
+    h1Line3: "in Barrie & Orillia",
+    sub: "Plowing, salting and snow hauling for plazas, warehouses, offices and multi-site properties. On site before your first shift, with GPS-logged and written visit confirmation.",
+    primaryCta: "Get a free quote",
+    secondaryCta: "Call now",
+    reassurance: "Free site walk. Written price. No obligation.",
+    promise: "",
+    ctvBadge: "Seen on CTV News Barrie",
+  },
+
+  stats: [
+    { value: "24/7", label: "Emergency dispatch" },
+    { value: "$5M+", label: "Liability insurance" },
+    { value: "GPS", label: "Service proof" },
+    { value: "WSIB", label: "Compliant crews" },
+  ],
+
+  ctv: {
+    eyebrow: "As seen on CTV News Barrie",
+    heading: "When Barrie needed winter answers, CTV called us",
+    headingLine1: "When Barrie needed winter answers",
+    headingLine2: "CTV called us",
+    body: "In January 2026, CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving. They did not call a driveway plow. They called a commercial snow operation. Book your plaza, warehouse or office lot now — capacity goes to the properties that call first.",
+    supporting: "Lots that wait are already late.",
+    date: "Jan 8, 2026",
+    articleUrl:
+      "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/",
+    watchCta: "Watch the segment",
+    quoteCta: "Lock in your lot",
+  },
+
+  services: {
+    eyebrow: "What we do",
+    heading: "What we plow, salt and haul",
+    subheading: "Six ways we keep your property open, all winter.",
+    items: [
+      {
+        badge: "Before your first shift",
+        title: "Your lot, cleared before you open",
+        support: "Parking lots and access lanes planned around your opening time.",
+        image: "lot",
+      },
+      {
+        badge: "Proactive ice control",
+        title: "Salted, sanded, safe",
+        support: "Pre-storm treatment and refreeze response for high-risk surfaces.",
+        image: "salt",
+      },
+      {
+        badge: "No more mountains",
+        title: "Piles hauled, not just pushed",
+        support: "Off-site snow hauling when piles block stalls, sightlines, docks or access lanes.",
+        image: "hauling",
+      },
+      {
+        badge: "Storms don't wait",
+        title: "2 a.m. storm? We're already moving",
+        support: "Trigger-based commercial dispatch for overnight snowfall, before your opening time.",
+        image: "emergency",
+      },
+      {
+        badge: "Built for big storms",
+        title: "Heavy snow. No problem.",
+        support: "Loaders keep docks, yards and truck routes usable in deep snow.",
+        image: "heavy",
+      },
+      {
+        badge: "One call, every site",
+        title: "One contact for your whole portfolio",
+        support:
+          "Coordinated winter service, one standard and consolidated invoicing for multi-site properties.",
+        image: "portfolio",
+      },
+    ],
+  },
+
+  sectionCta: { label: "Get a quote for your lot", href: "#quote" },
+  alsoServing: "Also serving retail plazas and office campuses.",
+
+  /** Dark tonal bridge between CTV (light) and services (light) — breaks Visual Flatline. */
+  bridgeCta: {
+    eyebrow: "Book before the next storm",
+    headingLine1: "Lock your commercial lot",
+    headingLine2: "while capacity is open",
+    body: "Free site walk. Written plan and price. GPS-logged visits — owners pick up.",
+    primaryCta: "Get a free quote",
+    primaryHref: "#quote",
+  },
+
+  steps: {
+    eyebrow: "How it works",
+    heading: "How commercial snow removal works in Barrie and Orillia",
+    items: [
+      {
+        title: "Free site walk",
+        text: "We walk your lot and mark hazards, pile areas and priority zones.",
+      },
+      {
+        title: "Written plan and price",
+        text: "Trigger depth, response time and what is included, in writing. Seasonal, per-event or hybrid.",
+      },
+      {
+        title: "We plow. You get proof.",
+        text: "GPS-logged arrival and finish times after each visit. Send it to your insurer or your tenants.",
+      },
+    ],
+    cta: "Book your free site walk",
+  },
+
+  areas: {
+    eyebrow: "Coverage",
+    heading: "Snow removal in Barrie, Orillia and Simcoe County",
+    headingLine1: "Snow removal in Barrie, Orillia",
+    headingLine2: "and Simcoe County",
+    lede: "We provide commercial parking lot snow removal in Barrie and snow removal in Orillia — parking lot snow plowing, ice control and snow hauling for plazas, warehouses, offices and industrial yards.",
+    body: "We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing. Snow and ice management also covers Innisfil, Wasaga Beach, Midland and the rest of Simcoe County.",
+    barrie:
+      "In Barrie we plow and salt plazas, offices and industrial parks from the Bayfield and Dunlop corridors to Mapleview and the Highway 400 business parks.",
+    orillia:
+      "In Orillia, we provide commercial snow removal, parking lot plowing, salting and ice control for plazas, medical sites, office properties and industrial yards along Memorial Avenue, West Street, Coldwater Road and the Highway 11 corridor.",
+    links: [
+      {
+        city: "Barrie",
+        phrase: "Commercial snow removal & parking lot plowing",
+        href: "/locations/commercial-snow-removal-barrie-ontario/",
+        image: "lot",
+      },
+      {
+        city: "Orillia",
+        phrase: "Snow removal, salting & ice control",
+        href: "/locations/commercial-snow-removal-orillia-ontario/",
+        image: "plaza",
+      },
+      {
+        city: "Innisfil",
+        phrase: "Snow and ice control for commercial lots",
+        href: "/locations/commercial-snow-removal-innisfil-ontario/",
+        image: "hauling",
+      },
+      {
+        city: "Midland",
+        phrase: "Commercial snow plowing",
+        href: "/locations/commercial-snow-removal-midland-ontario/",
+        image: "heavy",
+      },
+      {
+        city: "Simcoe County",
+        phrase: "Regional ice management & snow hauling",
+        href: "/locations/commercial-snow-removal-simcoe-county/",
+        image: "campus",
+      },
+    ],
+  },
+
+  faq: {
+    eyebrow: "Frequently asked",
+    heading: "Quick answers",
+    items: [
+      {
+        q: "What does commercial snow removal cost in Barrie, Orillia and Simcoe County?",
+        a: "Pricing depends on property size, parking layout, service hours, trigger depth, ice-control needs, snow hauling and whether you choose a seasonal, per-event or hybrid contract. We complete a free site walk and provide a written scope and price before the first storm.",
+      },
+      {
+        q: "Should I choose a seasonal, per-event or hybrid contract?",
+        a: "Seasonal gives you a fixed cost and reserved capacity, and suits multi-site and high-liability properties. Per-event bills only when we plow, and suits sites with variable use. Hybrid is a seasonal base plus per-event billing for hauling and extreme storms. We will recommend one after the site walk. For portfolios, we use one winter standard, one point of contact and consolidated invoicing.",
+      },
+      {
+        q: "Do you provide 24/7 commercial snow removal in Barrie and Orillia?",
+        a: "Yes. Commercial winter routes are monitored for active weather, and service is dispatched to the trigger depth, priority areas and response terms in your written plan. For urgent site issues, contact Terry or Ramon directly.",
+      },
+      {
+        q: "Are you insured?",
+        a: "Yes. We carry $5M+ commercial liability insurance and our crews are WSIB compliant. We provide certificates when you sign.",
+      },
+      {
+        q: "Do you plow parking lots and provide ice control?",
+        a: "Yes. Parking lot snow removal, commercial snow plowing, ice control and snow hauling are the core of our Barrie and Orillia winter contracts. We salt and sand for freeze-thaw, then haul piles so stalls stay open.",
+      },
+      {
+        q: "What areas do you cover?",
+        a: "We provide snow removal in Barrie and snow removal in Orillia, plus snow and ice management across Innisfil, Wasaga Beach, Midland and Simcoe County. Not sure your site is in range? Call Terry at (705) 619-4902 or Ramon at (249) 989-2233.",
+      },
+      {
+        q: "Can you manage snow removal for multiple commercial properties?",
+        a: "Yes. We build one winter standard across your portfolio, with coordinated service planning, one point of contact and consolidated invoicing for commercial property managers and multi-site operators.",
+      },
+      {
+        q: "How do I get a quote?",
+        a: "Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
+      },
+    ],
+  },
+
+  proof: {
+    eyebrow: "Proof of service",
+    headingLine1: "Commercial winter operations",
+    headingLine2: "backed by proof",
+    items: [
+      "GPS-logged arrival and finish times after each visit",
+      "$5M+ commercial liability insurance",
+      "WSIB-compliant crews",
+      "Written trigger depth and service scope",
+      "Direct access to the owners",
+      "Coverage for Barrie, Orillia and Simcoe County",
+    ],
+    cta: "Get a quote for your lot",
+  },
+
+  quotes: {
+    eyebrow: "Client Feedback",
+    heading: "What property managers say",
+  },
+
+  testimonials: [] as readonly SnowTestimonial[],
+
+  finalCta: {
+    eyebrow: "Get started",
+    heading: "Get a price for your lot",
+    headingLine1: "Get a price",
+    headingLine2: "for your lot",
+    body: "Send your address, property type and opening hours. We'll review the site, map priority areas and provide a written commercial snow-removal quote.",
+    callLabel: "Call now",
+    powerLine: "Owners pick up. 24/7 dispatch.",
+    form: {
+      submit: "Request my free quote",
+    },
+    success: "Thanks. We will call you to book your site walk.",
+    error: "Something went wrong. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233.",
+  },
+
+  marqueePlaces: ["Barrie", "Orillia", "Innisfil", "Wasaga Beach", "Midland", "Simcoe County"],
+} as const;

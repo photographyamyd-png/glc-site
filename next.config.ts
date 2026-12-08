@@ -1,5 +1,10 @@
 import type { NextConfig } from "next";
+import type { Redirect } from "next/dist/lib/load-custom-routes";
 import { FOUNDATIONS_SUB_SLUGS } from "./lib/site/foundations-civil-infrastructure-content";
+import {
+  SNOW_SUBSERVICE_SLUGS,
+  snowSubserviceRedirectDestination,
+} from "./lib/site/snow-subservice-slugs";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.39.132"],
@@ -34,7 +39,16 @@ const nextConfig: NextConfig = {
       ["retaining-walls-barrie", `${canonical}#retaining-walls`],
       ["interlock-patios-barrie", `${canonical}#patios-driveways-steps`],
     ];
-    const out: { source: string; destination: string; permanent: boolean }[] = [];
+    const out: Redirect[] = [];
+
+    // Belt-and-suspenders: apex canonical (Vercel domain redirect should handle www first).
+    out.push({
+      source: "/:path*",
+      has: [{ type: "host", value: "www.groundlevelcontracting.ca" }],
+      destination: "https://groundlevelcontracting.ca/:path*",
+      permanent: true,
+    });
+
     for (const [slug, destination] of marketing) {
       out.push({ source: `/services/${slug}`, destination, permanent: true });
       out.push({ source: `/services/${slug}/`, destination, permanent: true });
@@ -47,6 +61,12 @@ const nextConfig: NextConfig = {
       const dest = `${foundationsHub}${sub}/`;
       out.push({ source: `/foundations-civil-infrastructure/${sub}`, destination: dest, permanent: true });
       out.push({ source: `/foundations-civil-infrastructure/${sub}/`, destination: dest, permanent: true });
+    }
+
+    for (const slug of SNOW_SUBSERVICE_SLUGS) {
+      const destination = snowSubserviceRedirectDestination(slug);
+      out.push({ source: `/services/${slug}`, destination, permanent: true });
+      out.push({ source: `/services/${slug}/`, destination, permanent: true });
     }
 
     const excavationGeo: [string, string][] = [

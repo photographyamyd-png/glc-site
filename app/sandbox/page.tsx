@@ -41,6 +41,25 @@ export default function SandboxPage() {
 
   return (
     <>
+      <div className="border-b border-[color:var(--g200)] bg-[rgb(248_247_244)] px-4 py-3 sm:px-6">
+        <p className="mx-auto max-w-[min(100%,var(--max))] font-sans text-sm text-ink-muted">
+          Sandbox labs ·{" "}
+          <a
+            href="/sandbox/snow-history/"
+            className="font-semibold text-ink underline-offset-2 hover:underline"
+          >
+            Snow hub history (7 ports)
+          </a>
+          {" · "}
+          <a
+            href="/sandbox/snow-commercial-landing/"
+            className="font-semibold text-ink underline-offset-2 hover:underline"
+          >
+            Commercial snow landing
+          </a>
+        </p>
+      </div>
+
       {/* Approved core sections */}
       <GLMarqueeBand />
       <GLFeaturedServices />

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DrainageHardscapingPage } from "@/components/templates/DrainageHardscapingPage";
 import { ExcavationSitePreparationPage } from "@/components/templates/ExcavationSitePreparationPage";
-import { CommercialSnowPage } from "@/components/templates/CommercialSnowPage";
 import { ServicePageTemplate } from "@/components/templates/ServicePageTemplate";
 import { SERVICE_DETAILS } from "@/lib/site/copy";
 import {
@@ -15,7 +14,12 @@ import { buildPageMetadata, getSiteUrl } from "@/lib/site/metadata";
 import { openGraphWithServiceImage } from "@/lib/site/og-images";
 
 export function generateStaticParams() {
-  return ALL_SERVICES.filter((service) => service.slug !== "foundations-civil-infrastructure").map((service) => ({
+  return ALL_SERVICES.filter(
+    (service) =>
+      service.category !== "snow-subservice" &&
+      service.slug !== "foundations-civil-infrastructure" &&
+      service.slug !== "snow-removal",
+  ).map((service) => ({
     slug: service.slug,
   }));
 }
@@ -104,10 +108,6 @@ export default async function ServicePage({
 
   if (service.slug === "drainage-hardscaping") {
     return <DrainageHardscapingPage service={service} related={related} />;
-  }
-
-  if (service.slug === "snow-removal") {
-    return <CommercialSnowPage related={related} />;
   }
 
   return (

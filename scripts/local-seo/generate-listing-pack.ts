@@ -2,7 +2,7 @@
  * Generate copy-paste listing pack for directory submissions.
  * Run: npm run seo:listing-pack
  */
-import { writeFileSync, existsSync, readFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   getListingCategories,
@@ -17,29 +17,29 @@ import {
 import { getSiteUrl } from "@/lib/site/metadata";
 import { DIRECTORY_TARGETS } from "./directories";
 import { BACKLINK_TARGETS, OUTREACH_TEMPLATES } from "./backlink-targets";
-
-const TRACKER_PATH = join(process.cwd(), "seo", "listings-tracker.csv");
+import {
+  TRACKER_PATH,
+  getPendingDirectoryIds,
+  migrateTrackerSchema,
+  seedTrackerRows,
+} from "./tracker";
 
 function ensureTrackerCsv(): void {
-  if (existsSync(TRACKER_PATH)) return;
-  const header =
-    "id,type,platform,status,submitted_date,live_url,notes\n";
-  const rows = DIRECTORY_TARGETS.map(
-    (d) => `${d.id},directory,"${d.platform}",pending,,,`,
-  );
-  const backlinkRows = BACKLINK_TARGETS.map(
-    (b) => `${b.id},backlink,"${b.name}",pending,,,`,
-  );
-  writeFileSync(TRACKER_PATH, header + rows.join("\n") + "\n" + backlinkRows.join("\n") + "\n");
-}
+  migrateTrackerSchema();
 
-function getPendingFromTracker(): string[] {
-  if (!existsSync(TRACKER_PATH)) return [];
-  const lines = readFileSync(TRACKER_PATH, "utf8").split("\n").slice(1);
-  return lines
-    .filter((l) => l.includes(",pending,"))
-    .map((l) => l.split(",")[0])
-    .filter(Boolean);
+  const directoryEntries = DIRECTORY_TARGETS.map((d) => ({
+    id: d.id,
+    type: "directory" as const,
+    platform: d.platform,
+  }));
+
+  const backlinkEntries = BACKLINK_TARGETS.map((b) => ({
+    id: b.id,
+    type: "backlink" as const,
+    platform: b.name,
+  }));
+
+  seedTrackerRows([...directoryEntries, ...backlinkEntries]);
 }
 
 function main(): void {
@@ -54,7 +54,7 @@ function main(): void {
   const links = getMoneyPageLinks();
 
   ensureTrackerCsv();
-  const pending = getPendingFromTracker();
+  const pending = getPendingDirectoryIds();
 
   const pack = `# Ground Level Contracting — Listing Pack
 Generated: ${new Date().toISOString()}
@@ -115,6 +115,12 @@ ${pending
   })
   .join("\n") || "(tracker empty or all submitted)"}
 
+Run \`npm run seo:pilot-session -- --id=canada411\` for a guided pilot workflow.
+
+\`\`\`bash
+npm run seo:next-listing
+\`\`\`
+
 ---
 
 ## Outreach templates
@@ -133,7 +139,8 @@ ${OUTREACH_TEMPLATES.resourcePitch}
   writeFileSync(outPath, pack);
   console.log(`\nListing pack written: ${outPath}`);
   console.log(`Tracker: ${TRACKER_PATH}`);
-  console.log(`Pending items: ${pending.length}\n`);
+  console.log(`Registry: ${DIRECTORY_TARGETS.length} directories`);
+  console.log(`Pending directories: ${pending.length}\n`);
 }
 
 main();

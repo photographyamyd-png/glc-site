@@ -18,6 +18,9 @@ export const ctvSnowFeature = {
   authoritySubShort:
     "See why local news relies on our expertise during peak winter emergencies.",
   segmentTitle: "Municipalities relying on the same resource to manage winter weather",
+  /** Short VideoObject description for rich results (not the long page body). */
+  videoDescription:
+    "CTV News Barrie features Ground Level Contracting on commercial snow removal, road salt and winter operations across Simcoe County.",
   ctvBodyParagraphs: [
     "Road salt is becoming an expensive commodity for private contractors in Simcoe County.",
     "January 08, 2026 at 6:23PM EST",

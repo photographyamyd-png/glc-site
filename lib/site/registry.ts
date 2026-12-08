@@ -93,56 +93,56 @@ export const SNOW_SUB_SERVICES: ServiceDef[] = [
     title: "Commercial Parking Lot Snow Plowing",
     description: "Plowing and lane management for busy commercial lots in Barrie.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-parking-lot",
+    moreHref: "/services/snow-removal/#snow-service-01",
   },
   {
     slug: "industrial-snow-removal-simcoe-county",
     title: "Industrial Snow Removal",
     description: "Industrial winter clearing for yards, loading areas, and heavy-traffic access.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-industrial",
+    moreHref: "/services/snow-removal/#snow-service-05",
   },
   {
     slug: "commercial-ice-management-deicing-simcoe-county",
     title: "Commercial Ice Management & Deicing",
     description: "Deicing programs and hazard-response planning for safer winter operations.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-ice",
+    moreHref: "/services/snow-removal/#snow-service-02",
   },
   {
     slug: "247-emergency-snow-removal-barrie",
     title: "24/7 Emergency Snow Removal",
     description: "Rapid emergency dispatch to recover access during severe weather events.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-emergency",
+    moreHref: "/services/snow-removal/#snow-service-04",
   },
   {
     slug: "commercial-snow-hauling-removal-simcoe-county",
     title: "Commercial Snow Hauling & Removal",
     description: "Snow relocation and hauling where on-site pile storage is not viable.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-hauling",
+    moreHref: "/services/snow-removal/#snow-service-03",
   },
   {
     slug: "retail-plaza-snow-removal-barrie",
     title: "Retail Plaza Snow Removal",
     description: "Retail-oriented snow clearing focused on customer access and safety windows.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-retail",
+    moreHref: "/services/snow-removal/#snow-service-01",
   },
   {
     slug: "property-management-snow-removal-contracts",
     title: "Property Management Snow Contracts",
     description: "Seasonal contract programs for managed portfolios and multi-site operators.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-property-management",
+    moreHref: "/services/snow-removal/#snow-service-06",
   },
   {
     slug: "office-building-corporate-campus-snow-removal-barrie",
     title: "Office & Campus Snow Removal",
     description: "Campus and office winter service balancing access, safety, and tenant continuity.",
     category: "snow-subservice",
-    moreHref: "/services/snow-removal/#svc-office-campus",
+    moreHref: "/services/snow-removal/#snow-service-06",
   },
 ];
 
@@ -156,7 +156,7 @@ export const SEO_TITLES = {
   contact: "Contact | Ground Level Contracting",
   privacy: "Privacy | Ground Level Contracting",
   terms: "Terms | Ground Level Contracting",
-  snowHub: "Commercial Snow Removal Contractors | Barrie, Simcoe County",
+  snowHub: "Commercial Snow Removal Barrie & Orillia | Ground Level Contracting",
   primary: {
     "excavation-site-preparation":
       "Excavation Contractor Barrie & Orillia | Simcoe County Site Prep",
@@ -166,17 +166,19 @@ export const SEO_TITLES = {
       "Drainage & Hardscaping Barrie | Simcoe County | Ground Level Contracting",
     "hauling-site-clearing-logistics":
       "Demolition Hauling & Site Logistics | Barrie, Simcoe County | GLC",
-    "snow-removal": "Commercial Snow Removal Contractors | Barrie, Simcoe County",
+    "snow-removal": "Commercial Snow Removal Barrie & Orillia | Ground Level Contracting",
   } as Record<PrimaryServiceSlug, string>,
   locations: {
     "commercial-snow-removal-barrie-ontario":
-      "Commercial Snow Removal Barrie Ontario | Ground Level Contracting",
+      "Commercial Snow Removal Barrie, ON | Ground Level Contracting",
     "commercial-snow-removal-orillia-ontario":
-      "Commercial Snow Removal Orillia Ontario | Ground Level Contracting",
+      "Commercial Snow Removal Orillia, ON | Ground Level Contracting",
     "commercial-snow-removal-innisfil-ontario":
       "Commercial Snow Removal Innisfil Ontario | Ground Level Contracting",
     "commercial-snow-removal-wasaga-beach-ontario":
       "Commercial Snow Removal Wasaga Beach Ontario | Ground Level Contracting",
+    "commercial-snow-removal-midland-ontario":
+      "Commercial Snow Removal Midland Ontario | Ground Level Contracting",
     "commercial-snow-removal-simcoe-county":
       "Commercial Snow Removal Simcoe County | Ground Level Contracting",
     ...SERVICE_GEO_LOCATION_SEO_TITLES,

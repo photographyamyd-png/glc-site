@@ -386,7 +386,7 @@ export const HOME_COPY: HomeCopy = {
       "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Midland, Orillia, and Simcoe County — no extended mobilization delays.",
     areas: [
       { label: "Barrie — Primary base & dispatch", href: "/locations/commercial-snow-removal-barrie-ontario/" },
-      { label: "Midland — Commercial & industrial sites", href: "/locations/commercial-snow-removal-simcoe-county/" },
+      { label: "Midland — Commercial & industrial sites", href: "/locations/commercial-snow-removal-midland-ontario/" },
       { label: "Orillia — Lake Country corridor", href: "/locations/commercial-snow-removal-orillia-ontario/" },
       { label: "Simcoe County — County-wide coverage", href: "/locations/commercial-snow-removal-simcoe-county/" },
     ],
@@ -546,7 +546,7 @@ export const LOCATION_COPY_MODEL: LocationCopyModel = {
     "Ground Level Contracting provides commercial snow removal and ice management for businesses and institutional sites across {PlaceName}, with SLAs and GPS-tracked service options.",
   supportLine: "Coverage details, highways, and industrial corridors are summarized on the main commercial snow hub.",
   ctas: [
-    { label: "Service area on hub", href: "/services/snow-removal/#chapter-coverage" },
+    { label: "Service area on hub", href: "/services/snow-removal/" },
     { label: "Contact", href: "/contact/" },
   ],
   serviceAreaEyebrow: "Service Area",

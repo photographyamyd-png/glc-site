@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "GLC Listing Autofill",
+  "version": "1.0.0",
+  "description": "One-click NAP autofill for Ground Level Contracting directory submissions",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_title": "GLC Listing Autofill",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["fill-utils.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

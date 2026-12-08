@@ -4,7 +4,13 @@ import { getSiteUrl } from "@/lib/site/metadata";
 /**
  * Page-scoped JSON-LD for snow location landers: WebPage + BreadcrumbList.
  */
-export function SnowLocationJsonLd({ location }: { location: LocationDef }) {
+export function SnowLocationJsonLd({
+  location,
+  faq,
+}: {
+  location: LocationDef;
+  faq?: readonly { q: string; a: string }[];
+}) {
   const siteUrl = getSiteUrl();
   const pageUrl = `${siteUrl}/locations/${location.slug}/`;
   const snowHubUrl = `${siteUrl}/services/snow-removal/`;
@@ -28,9 +34,23 @@ export function SnowLocationJsonLd({ location }: { location: LocationDef }) {
     ],
   };
 
+  const faqPage =
+    faq && faq.length > 0
+      ? {
+          "@type": "FAQPage",
+          "@id": `${pageUrl}#faq`,
+          url: pageUrl,
+          mainEntity: faq.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }
+      : null;
+
   const payload = {
     "@context": "https://schema.org",
-    "@graph": [webPage, breadcrumb],
+    "@graph": faqPage ? [webPage, breadcrumb, faqPage] : [webPage, breadcrumb],
   };
 
   return (

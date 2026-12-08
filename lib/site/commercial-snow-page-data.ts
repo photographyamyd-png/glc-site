@@ -1,4 +1,12 @@
 /**
+ * LEGACY / NON-PRODUCTION copy inventory for older CommercialSnowPage layouts.
+ *
+ * Do NOT import this module into the live hub at `app/services/snow-removal/page.tsx`.
+ * Live hub copy lives in `app/services/snow-removal/snow-content.ts`.
+ * This file retains deep-dive / accordion content for sandbox and template experiments only.
+ * It also contains unverified legacy claims (e.g. “Zero slip-and-fall policy”) that must not
+ * be revived on public routes without owner review.
+ *
  * Commercial snow hub — structured copy for condensed / progressive-disclosure layout.
  * Visible ledes in UI must stay ≤2 sentences; longform lives in accordion/tab bodies (still in DOM).
  */
@@ -19,9 +27,9 @@ export const COMMERCIAL_SNOW_PRIMARY_RASTER_SRC = SNOW_MEDIA.hubDefault.src;
 export const COMMERCIAL_SNOW_PRIMARY_RASTER_ALT = SNOW_MEDIA.hubDefault.alt;
 
 export const COMMERCIAL_SNOW_SEO = {
-  title: "Commercial Snow Removal & Winter Risk Control | Barrie, Simcoe County",
+  title: "Commercial Snow Removal Barrie & Orillia | Ground Level Contracting",
   description:
-    "SLA-backed commercial winter operations for Simcoe County — proactive dispatch, GPS-verified service, and continuity planning for sites where downtime is not an option.",
+    "Commercial plowing, salting and snow hauling for plazas, warehouses and offices in Barrie, Orillia and Simcoe County. 24/7 response. Call (705) 619-4902 for a free quote.",
 } as const;
 
 /** Sticky nav — DOM ids must match `CommercialSnowPage` section anchors. */
@@ -326,7 +334,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
     ],
     propertyTypes:
       "Retail plazas, shopping centres, office buildings, medical facilities, multi-unit commercial complexes, business parks.",
-    learnMoreHref: "/services/commercial-parking-lot-snow-plowing-barrie/",
+    learnMoreHref: "/services/snow-removal/#snow-service-01",
     learnMoreLabel: "Learn more about our commercial parking lot snow removal services",
   },
   {
@@ -342,7 +350,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
     ],
     propertyTypes:
       "Warehouses, distribution centres, manufacturing facilities, industrial parks, logistics hubs, factories.",
-    learnMoreHref: "/services/industrial-snow-removal-simcoe-county/",
+    learnMoreHref: "/services/snow-removal/#snow-service-05",
     learnMoreLabel: "Explore our industrial snow removal services",
   },
   {
@@ -356,7 +364,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Application methods match surface type, environmental constraints, and your risk tolerance — from bulk salt to liquid systems where precision drives efficiency.",
       "Unlimited revisit rules within contract parameters are spelled out so refreeze nights do not become liability gaps.",
     ],
-    learnMoreHref: "/services/commercial-ice-management-deicing-simcoe-county/",
+    learnMoreHref: "/services/snow-removal/#snow-service-02",
     learnMoreLabel: "View our ice management and de-icing solutions",
   },
   {
@@ -369,7 +377,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Weather does not operate on a business schedule, nor do we. Automatic dispatch at your trigger depth—no call required. Priority clients receive on-site response within the windows defined in their SLA.",
       "Storm monitoring and supervisor updates keep route priority honest during widespread regional events.",
     ],
-    learnMoreHref: "/services/247-emergency-snow-removal-barrie/",
+    learnMoreHref: "/services/snow-removal/#snow-service-04",
     learnMoreLabel: "Learn about our 24/7 emergency response capabilities",
   },
   {
@@ -382,7 +390,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Urban commercial properties frequently run out of on-site storage by mid-season. Loader and dump truck operations reclaim parking capacity and eliminate ice hazard concentrations.",
       "Hauling is coordinated with municipal expectations and site logistics so piles do not return as melt-refreeze problems at pedestrian zones.",
     ],
-    learnMoreHref: "/services/commercial-snow-hauling-removal-simcoe-county/",
+    learnMoreHref: "/services/snow-removal/#snow-service-03",
     learnMoreLabel: "Discover our snow hauling and relocation services",
   },
   {
@@ -395,7 +403,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Customer accessibility is the single most critical operational metric for retail businesses during a winter storm. Your property is accessible, professional, and safe before the first customer arrives.",
       "We coordinate corrals, cart returns, and high-foot-traffic paths with store operations where required.",
     ],
-    learnMoreHref: "/services/retail-plaza-snow-removal-barrie/",
+    learnMoreHref: "/services/snow-removal/#snow-service-01",
     learnMoreLabel: "See our retail and plaza snow removal expertise",
   },
   {
@@ -408,7 +416,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Standardized SLAs across your entire portfolio. Centralized billing, consolidated service reporting, and one dedicated account contact for all winter maintenance logistics.",
       "Escalation paths are consistent site-to-site so regional storms do not fragment communication.",
     ],
-    learnMoreHref: "/services/property-management-snow-removal-contracts/",
+    learnMoreHref: "/services/snow-removal/#snow-service-06",
     learnMoreLabel: "Explore our property management snow services",
   },
   {
@@ -421,7 +429,7 @@ export const COMMERCIAL_SNOW_SERVICE_DEEP_DIVES: SnowServiceDeepDive[] = [
       "Your corporate property's first impression is formed before a client steps inside. Professional clearing standards for executive and visitor areas with GPS-verified documentation.",
       "Sidewalk and entrance priorities align with tenant safety expectations and contractual opening times.",
     ],
-    learnMoreHref: "/services/office-building-corporate-campus-snow-removal-barrie/",
+    learnMoreHref: "/services/snow-removal/#snow-service-06",
     learnMoreLabel: "Learn about our office and corporate snow services",
   },
 ];
@@ -593,6 +601,7 @@ export const COMMERCIAL_SNOW_SERVICE_AREA = {
     { label: "serving Orillia businesses", href: "/locations/commercial-snow-removal-orillia-ontario/" },
     { label: "Innisfil commercial properties", href: "/locations/commercial-snow-removal-innisfil-ontario/" },
     { label: "Wasaga Beach business snow services", href: "/locations/commercial-snow-removal-wasaga-beach-ontario/" },
+    { label: "Midland commercial snow plowing", href: "/locations/commercial-snow-removal-midland-ontario/" },
     { label: "throughout Simcoe County", href: "/locations/commercial-snow-removal-simcoe-county/" },
   ],
   figureAriaLabel:
@@ -831,7 +840,7 @@ export const COMMERCIAL_SNOW_RELATED = {
   cards: [
     {
       title: "Commercial Ice Management & De-Icing",
-      href: "/services/commercial-ice-management-deicing-simcoe-county/",
+      href: "/services/snow-removal/#snow-service-02",
       sub: "Related Service",
     },
     {

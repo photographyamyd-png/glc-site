@@ -233,7 +233,11 @@ export function ContactLeadForm({
 
         <div>
           <label htmlFor={`${baseId}-message`} className={labelClass}>
-            {source === "foundations-hub" ? "Project summary" : "How can we help?"}
+            {source === "foundations-hub"
+              ? "Project summary"
+              : source === "snow-commercial-landing"
+                ? "Property / site details"
+                : "How can we help?"}
           </label>
           <textarea
             id={`${baseId}-message`}
