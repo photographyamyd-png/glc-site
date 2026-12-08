@@ -211,36 +211,40 @@ export const SNOW = {
     heading: "Quick answers",
     items: [
       {
-        q: "What does commercial snow removal cost in Barrie, Orillia and Simcoe County?",
-        a: "Pricing depends on property size, parking layout, service hours, trigger depth, ice-control needs, snow hauling and whether you choose a seasonal, per-event or hybrid contract. We complete a free site walk and provide a written scope and price before the first storm.",
+        q: "How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?",
+        a: "It depends on your lot size, how often you need service, whether you want ice control and hauling, and the contract type. We walk your site for free and send a written price before the first storm, so you know your number up front.",
       },
       {
         q: "Should I choose a seasonal, per-event or hybrid contract?",
         a: "Seasonal gives you a fixed cost and reserved capacity, and suits multi-site and high-liability properties. Per-event bills only when we plow, and suits sites with variable use. Hybrid is a seasonal base plus per-event billing for hauling and extreme storms. We will recommend one after the site walk. For portfolios, we use one winter standard, one point of contact and consolidated invoicing.",
       },
       {
-        q: "Do you provide 24/7 commercial snow removal in Barrie and Orillia?",
-        a: "Yes. Commercial winter routes are monitored for active weather, and service is dispatched to the trigger depth, priority areas and response terms in your written plan. For urgent site issues, contact Terry or Ramon directly.",
+        q: "How fast do you respond to a snowfall or ice storm?",
+        a: "Dispatch runs 24/7. Standard accounts are cleared by your agreed opening time. Priority accounts get an on-site response window written into the contract.",
+      },
+      {
+        q: "Do you salt and sand parking lots?",
+        a: "Yes. We pre-treat before a storm when the forecast calls for it, salt and sand for freeze-thaw, and come back for refreeze. The goal is a safe lot with the right amount of salt, not the most.",
+      },
+      {
+        q: "Can you haul snow off my property?",
+        a: "Yes. When piles start taking over your stalls, we load them and haul them off site. Hauling is usually billed per event, and we can build it into a seasonal or hybrid contract.",
+      },
+      {
+        q: "What kinds of properties do you plow?",
+        a: "Plazas, warehouses and industrial yards, office buildings, multi-unit lots and medical sites. We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing.",
+      },
+      {
+        q: "How do I prove you were on site?",
+        a: "Every visit is GPS-logged with arrival and finish times, and we send written confirmation. You can pass it to your insurer or your tenants.",
       },
       {
         q: "Are you insured?",
         a: "Yes. We carry $5M+ commercial liability insurance and our crews are WSIB compliant. We provide certificates when you sign.",
       },
       {
-        q: "Do you plow parking lots and provide ice control?",
-        a: "Yes. Parking lot snow removal, commercial snow plowing, ice control and snow hauling are the core of our Barrie and Orillia winter contracts. We salt and sand for freeze-thaw, then haul piles so stalls stay open.",
-      },
-      {
-        q: "What areas do you cover?",
-        a: "We provide snow removal in Barrie and snow removal in Orillia, plus snow and ice management across Innisfil, Wasaga Beach, Midland and Simcoe County. Not sure your site is in range? Call Terry at (705) 619-4902 or Ramon at (249) 989-2233.",
-      },
-      {
-        q: "Can you manage snow removal for multiple commercial properties?",
-        a: "Yes. We build one winter standard across your portfolio, with coordinated service planning, one point of contact and consolidated invoicing for commercial property managers and multi-site operators.",
-      },
-      {
-        q: "How do I get a quote?",
-        a: "Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
+        q: "What areas do you cover, and how do I get a quote?",
+        a: "We provide snow removal in Barrie and Orillia, plus snow and ice management across Innisfil, Wasaga Beach, Midland and Simcoe County. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
       },
     ],
   },
