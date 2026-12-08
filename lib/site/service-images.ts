@@ -1,6 +1,6 @@
 import type { PrimaryServiceSlug, ServiceDef, SnowSubServiceSlug } from "@/lib/site/registry";
 import { SNOW_SUB_SERVICES } from "@/lib/site/registry";
-import { SNOW_HUB_DEEP_DIVE_RASTERS } from "@/lib/site/snow-removal-media";
+import { SNOW_HUB_DEEP_DIVE_RASTERS, SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 type ServiceImage = {
   src: string;
@@ -38,9 +38,10 @@ const SERVICE_IMAGES: Record<PrimaryServiceSlug, ServiceImage> = {
     src: `/images/services/Hauling/${encodeURIComponent(HAULING_PRIMARY_FILE)}`,
     alt: "Heavy equipment performing professional site grading and hauling on a commercial construction site in Barrie Ontario",
   },
+  /** Same photo and alt as the snow hub hero (single source in snow-removal-media). */
   "snow-removal": {
-    src: "/images/services/Snow%20Removal/commercial-snow-removal-barrie-parking-lot-plow-truck.jpg",
-    alt: "Ground Level Contracting truck clearing a commercial parking lot in Barrie before opening",
+    src: SNOW_HUB_PAGE_IMAGES.hero.src,
+    alt: SNOW_HUB_PAGE_IMAGES.hero.alt,
   },
 };
 

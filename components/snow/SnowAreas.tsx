@@ -90,7 +90,7 @@ export function SnowAreas() {
                   <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
                     <Image
                       src={media.src}
-                      alt=""
+                      alt={media.alt}
                       fill
                       className="object-cover opacity-95 transition-[transform] duration-500 ease-[var(--ease)] group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

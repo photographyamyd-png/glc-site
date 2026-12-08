@@ -251,14 +251,15 @@ export const SNOW_HUB_HERO_LOOP_VIDEO: SnowHubVideo | null = snowVideo(
   posterCtv,
 );
 
-/** Poster for lazy YouTube CTV embed (cinema block) — still from the CTV Barrie segment. */
-export const SNOW_HUB_CTV_POSTER = SNOW_MEDIA.ctvSegmentPoster;
-
 /**
  * Live `/services/snow-removal/` page imagery — every visible raster slot uses a **unique** `src`.
  * Do not reuse the same still across hero, service tiles, coverage tiles, FAQ, proof, or quote.
  */
-/** Authoritative hub rendered alts — prefer these over catalog when wiring the live page. */
+/**
+ * Single source of truth for every rendered alt on `/services/snow-removal/`.
+ * Alts describe what is literally visible in each photo; city names only where the page
+ * copy (not the photo) establishes them. Components must read alts from here, not SNOW_MEDIA.
+ */
 export const SNOW_HUB_PAGE_IMAGES = {
   hero: {
     src: SNOW_MEDIA.hubDefault.src,
@@ -268,23 +269,23 @@ export const SNOW_HUB_PAGE_IMAGES = {
   services: {
     lot: {
       src: SNOW_MEDIA.plazaParkside.src,
-      alt: "Loader and crew clearing snow and treating walkways at a commercial retail plaza",
+      alt: "Wheel loader clearing snow in a retail plaza parking lot while shoppers walk the storefronts",
     },
     salt: {
       src: SNOW_MEDIA.barrieRemoval2.src,
-      alt: "Ground Level plow truck applying salt to a commercial parking lot in Barrie",
+      alt: "Ground Level plow truck with a tailgate salt spreader pushing snow across a commercial parking lot",
     },
     hauling: {
       src: SNOW_MEDIA.industrialG.src,
-      alt: "Loader stacking snow for off-site hauling from a commercial property",
+      alt: "Wheel loader dumping a bucket of snow into a dump truck for off-site hauling",
     },
     emergency: {
       src: SNOW_MEDIA.industrialS.src,
-      alt: "Industrial snow-clearing equipment operating overnight after a storm",
+      alt: "Ground Level skid steer pushing through deep snow",
     },
     heavy: {
       src: SNOW_MEDIA.heavyLoaderDocks.src,
-      alt: "Heavy loader clearing snow from loading docks and truck routes",
+      alt: "Ground Level pickup with a front plow on a cleared lot beside storage buildings",
     },
     portfolio: {
       src: SNOW_MEDIA.officeCampusBarrie.src,
@@ -299,47 +300,56 @@ export const SNOW_HUB_PAGE_IMAGES = {
     src: SNOW_MEDIA.apartmentLot.src,
     alt: "Ground Level loader and plow truck clearing snow from a multi-unit commercial parking lot",
   },
-  /** City coverage cards — hub tiles render alt=""; strings kept for non-hub reuse. */
+  /** City coverage tiles — literal descriptions (photos do not show identifiable locations). */
   areas: {
     lot: {
       src: SNOW_MEDIA.industrialBarrie.src,
-      alt: "Industrial snow equipment on a Barrie commercial winter route",
+      alt: "Ground Level plow truck and skid steer with a snow pusher parked on a plowed lot",
     },
     plaza: {
       src: SNOW_MEDIA.plazaOrillia.src,
-      alt: "Loader and salt truck at an Orillia-area apartment and plaza lot",
+      alt: "Ground Level pickup with a red plow blade and salt spreader on a cleared lot lined with evergreens",
     },
     ice: {
       src: SNOW_MEDIA.iceControlInnisfil.src,
-      alt: "Ice control and salting equipment on an Innisfil commercial lot",
+      alt: "Ground Level pickup raised on a hoist in a service garage",
     },
     hauling: {
       src: SNOW_MEDIA.haulingWasaga.src,
-      alt: "Snow relocation and hauling for a Wasaga Beach commercial property",
+      alt: "Snow-covered skid steer with a plow blade loaded on a flatbed truck at night",
     },
     heavy: {
       src: SNOW_MEDIA.yardMidland.src,
-      alt: "Heavy equipment clearing industrial yards near Midland",
+      alt: "Operator in a Ground Level skid steer working beside a snowbank",
     },
     campus: {
       src: SNOW_MEDIA.skidSteerSimcoe.src,
-      alt: "Skid steer with plow attachment on a Simcoe County commercial site",
+      alt: "Ground Level plow truck and skid steer side by side on a cleared lot under blue sky",
     },
   },
+  /** Desktop FAQ figure; the mobile FAQ background copy of this photo is decorative (alt=""). */
   faq: {
     src: SNOW_MEDIA.brandedPlowLot.src,
-    alt: "Ground Level Contracting plow truck clearing a commercial parking lot during a winter service visit",
+    alt: "Ground Level pickup with a front plow pushing snow across a wide commercial lot near office buildings",
   },
   proof: {
     src: SNOW_MEDIA.industrialProof.src,
-    alt: "Ground Level industrial equipment clearing snow at an active commercial site",
+    alt: "Loader filling a Ground Level dump truck with snow on a lit parking lot at night",
   },
-  /** Decorative on hub — SnowQuote renders alt="" inside aria-hidden atmosphere. */
+  /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
+  ctvPoster: {
+    src: SNOW_MEDIA.ctvSegmentPoster.src,
+    alt: "CTV News Barrie interview with Ground Level Contracting on commercial snow removal and ice control",
+  },
+  /** Decorative only: SnowQuote renders this behind the form with alt="" inside an aria-hidden layer. */
   quote: {
     src: SNOW_MEDIA.barrieSnow2.src,
-    alt: "Snow removal truck and loader staged on a cleared commercial lot",
+    alt: "",
   },
 } as const;
+
+/** Poster for lazy YouTube CTV embed (cinema block) — alias kept for other templates. */
+export const SNOW_HUB_CTV_POSTER = SNOW_HUB_PAGE_IMAGES.ctvPoster;
 
 /** Assert hub page slots never share a src (fails fast in tests / bad edits). */
 export function assertSnowHubPageImagesUnique(): void {

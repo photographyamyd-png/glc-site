@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { ctvSnowFeature } from "@/lib/site/ctv-snow-feature";
-import { SNOW_HUB_CTV_POSTER } from "@/lib/site/snow-removal-media";
+import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema" }) {
   const [playing, setPlaying] = useState(false);
@@ -32,8 +32,8 @@ export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema"
       ) : (
         <>
           <Image
-            src={SNOW_HUB_CTV_POSTER.src}
-            alt={SNOW_HUB_CTV_POSTER.alt}
+            src={SNOW_HUB_PAGE_IMAGES.ctvPoster.src}
+            alt={SNOW_HUB_PAGE_IMAGES.ctvPoster.alt}
             fill
             className="object-cover object-center transition-[transform] duration-500 ease-[var(--ease)] hover:scale-[1.03] motion-reduce:hover:scale-100"
             sizes={variant === "cinema" ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 660px, 100vw"}
