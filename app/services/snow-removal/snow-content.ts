@@ -135,7 +135,7 @@ export const SNOW = {
 
   steps: {
     eyebrow: "How it works",
-    heading: "How commercial snow removal works in Barrie and Orillia",
+    heading: "How a commercial snow contract works in Barrie and Orillia",
     items: [
       {
         title: "Free site walk",
