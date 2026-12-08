@@ -20,8 +20,6 @@ export type GLHeroContent = {
   lede: string;
   stats: readonly GLHeroStat[];
   serviceCoverageLabel: string;
-  /** When set (default variant), renders a full visible coverage sentence instead of the eyebrow label. */
-  serviceCoverageSentence?: string;
   serviceBarLabels?: readonly string[];
   serviceShortcuts?: readonly { label: string; slug: PrimaryServiceSlug; sub?: string }[];
   primaryCta: { label: string; href: string; sub?: string };
@@ -82,10 +80,6 @@ export type GLHeroProps = {
   loopVideoPlaybackRate?: number;
   /** Replaces the secondary CTA when set (e.g. dual-number call control). */
   secondarySlot?: ReactNode;
-  /** Short line rendered directly under the primary CTA (default variant). */
-  primaryCtaNote?: string;
-  /** Compact chip rendered beside the eyebrow (default variant), e.g. press link. */
-  badgeSlot?: ReactNode;
 };
 
 function HeroBackgroundMedia({
@@ -140,8 +134,6 @@ export function GLHero({
   loopVideo,
   loopVideoPlaybackRate,
   secondarySlot,
-  primaryCtaNote,
-  badgeSlot,
 }: GLHeroProps = {}) {
   const c = content ?? defaultHeroContent();
   const marqueeDup = [...c.marqueePhrases, ...c.marqueePhrases];
@@ -355,14 +347,7 @@ export function GLHero({
       <ClaudeLogicWatermark placement="bottom-right" className="z-[1]" />
       <div className="relative z-10 mx-auto flex min-h-[100dvh] max-w-[min(100%,var(--max-bleed))] flex-col justify-end px-7 pb-8 pt-[var(--site-header-offset)] sm:px-10 sm:pb-10 lg:justify-between lg:px-20 lg:pb-8 lg:pt-[var(--site-header-offset)]">
         <div className="max-w-[min(100%,var(--max))] space-y-0 rounded-sm border border-white/10 bg-[rgb(10_12_11/0.45)] p-6 shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-8 lg:max-w-4xl lg:pt-10">
-          {badgeSlot ? (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              <p className="hero-eyebrow label-overline-on-dark mb-0">{c.eyebrow}</p>
-              {badgeSlot}
-            </div>
-          ) : (
-            <p className="hero-eyebrow label-overline-on-dark mb-0">{c.eyebrow}</p>
-          )}
+          <p className="hero-eyebrow label-overline-on-dark mb-0">{c.eyebrow}</p>
           <div className="mt-[var(--s7)]">
             <ThreeActHeadline id={headingId} line1={c.titleLine1} line2={c.titleLine2} line3={c.titleLine3} />
           </div>
@@ -375,13 +360,7 @@ export function GLHero({
               <span key={formatStat(s)}>{formatStat(s)}</span>
             ))}
           </div>
-          {c.serviceCoverageSentence ? (
-            <p className="mt-6 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
-              {c.serviceCoverageSentence}
-            </p>
-          ) : (
-            <p className="mt-6 eyebrow text-white">{c.serviceCoverageLabel}</p>
-          )}
+          <p className="mt-6 eyebrow text-white">{c.serviceCoverageLabel}</p>
           {shortcuts?.length || barLabels?.length ? (
             <ul className="mt-3 flex flex-wrap gap-2" aria-label={c.serviceCoverageLabel}>
               {shortcuts?.length
@@ -408,32 +387,16 @@ export function GLHero({
           ) : null}
         </div>
 
-        <div
-          className={cn(
-            "hero-cta-row mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap",
-            primaryCtaNote ? "sm:items-start" : "sm:items-stretch",
+        <div className="hero-cta-row mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-stretch">
+          {isInternalRoute(c.primaryCta.href) ? (
+            <Link href={c.primaryCta.href} className="cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
+              {c.primaryCta.label}
+            </Link>
+          ) : (
+            <a href={c.primaryCta.href} className="cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]">
+              {c.primaryCta.label}
+            </a>
           )}
-        >
-          {(() => {
-            const primaryClass =
-              "cta-hero-fill inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]";
-            const primary = isInternalRoute(c.primaryCta.href) ? (
-              <Link href={c.primaryCta.href} className={primaryClass}>
-                {c.primaryCta.label}
-              </Link>
-            ) : (
-              <a href={c.primaryCta.href} className={primaryClass}>
-                {c.primaryCta.label}
-              </a>
-            );
-            if (!primaryCtaNote) return primary;
-            return (
-              <div className="flex min-w-0 flex-col gap-2">
-                {primary}
-                <p className="text-center text-xs leading-snug text-white/85 sm:text-left">{primaryCtaNote}</p>
-              </div>
-            );
-          })()}
           {secondarySlot ??
             (isInternalRoute(c.secondaryCta.href) ? (
               <Link

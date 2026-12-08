@@ -1091,3 +1091,9 @@ details.foundations-hub-details[open] {
     @apply font-sans;
   }
 }
+/* Snow hub hero — headline shares the row with the CTV proof card, so it runs smaller than the
+   full-bleed three-act default and never reserves empty height. */
+.snow-hero-copy .three-act-headline {
+  font-size: clamp(46px, 6.4vw, 96px);
+  min-height: 0;
+}

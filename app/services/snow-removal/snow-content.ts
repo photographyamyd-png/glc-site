@@ -41,22 +41,22 @@ export const SNOW = {
     h1Line1: "Commercial",
     h1Line2: "snow removal",
     h1Line3: "in Barrie & Orillia",
-    sub: "Contractor went missing mid-storm last winter? We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch at your trigger depth and GPS-logged proof of every visit.",
+    problem: "Contractor didn't show up in the last storm?",
+    sub: "We plow, salt and haul for plazas, warehouses and offices in Barrie and Orillia, with 24/7 dispatch at your trigger depth and GPS-logged proof of every visit.",
     primaryCta: "Get a free quote",
     secondaryCta: "Call now",
     reassurance: "Free site walk. Written price. No obligation.",
     promise: "",
     ctvBadge: "Seen on CTV News Barrie",
-    /** Visible hero chip linking to the #ctv section (marquee keeps ctvBadge). */
-    ctvChip: "As seen on CTV News Barrie",
+    ctvCaption: "On camera with CTV News Barrie: road salt, ice control and keeping Simcoe County moving.",
     coverageSentence:
       "Serving Barrie, Orillia and the rest of Simcoe County.",
   },
 
   stats: [
-    { value: "24/7", label: "Emergency dispatch" },
-    { value: "$5M+", label: "Liability insurance" },
-    { value: "GPS", label: "Service proof" },
+    { value: "24/7", label: "Dispatch at your trigger depth" },
+    { value: "GPS", label: "Logged arrival and finish times" },
+    { value: "$5M+", label: "Liability, certificates on signing" },
     { value: "WSIB", label: "Compliant crews" },
   ],
 
