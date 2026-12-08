@@ -811,7 +811,7 @@ export const DRAINAGE_TRUST_SIGNALS = {
     { label: "Transparent, Written Quotes", sub: "Line-item pricing with no surprises at invoice" },
     { label: "Licensed for Permits", sub: "We manage permit applications for regulated wall and drainage work" },
     { label: "Real Project Photos", sub: "Before & after documentation from properties across Simcoe County" },
-    { label: "Google Reviewed", sub: "[Rating] stars, [Count] reviews from verified local clients" },
+    // No "Google Reviewed" row until GLC has real Google reviews; never show placeholder rating text.
   ],
 } as const;
 
@@ -854,7 +854,8 @@ export const DRAINAGE_FINAL_CTA = {
   ctaPrimary: "Request a Drainage Assessment",
   ctaSecondary: "Book a Free Site Visit",
   ctaPhone: `Call: ${PHONE_DISPLAY}`,
-  finePrint: "Licensed & insured. WSIB compliant. Serving Simcoe County since [YEAR].",
+  // No founding year on the site (owners confirm "at least 9 to 10 years", not an exact year).
+  finePrint: "Licensed & insured. WSIB compliant. Serving Simcoe County for nearly a decade.",
 } as const;
 
 export const DRAINAGE_JSONLD_FAQ = DRAINAGE_FAQ.items.map((item) => ({

@@ -65,7 +65,7 @@ export const COMMERCIAL_SNOW_HERO = {
   metrics: [
     { value: "200+", label: "Properties Served" },
     { value: "24/7", label: "Emergency Response" },
-    { value: "$5M+", label: "Liability Coverage" },
+    { value: "Insured", label: "Commercial Liability Coverage" },
   ] as const,
   heroImageAriaLabel: SNOW_HUB_SECTION.hero.alt,
   /** Primary = audit entry; secondary = voice; optional text CTA for assessment (not a third button). */
@@ -105,7 +105,7 @@ export const COMMERCIAL_SNOW_TRUST_STRIP_ARIA = "Commercial trust signals";
 
 export const COMMERCIAL_SNOW_TRUST_ITEMS = [
   { label: "24/7 Emergency Response", sub: "Year-Round Dispatch" },
-  { label: "$5M+ Liability Insurance", sub: "Certificates Provided" },
+  { label: "Fully Insured", sub: "Certificates Provided" },
   { label: "GPS-Tracked Fleet", sub: "Every Service Verified" },
   { label: "WSIB Compliant", sub: "Commercial-Ready" },
 ] as const;
@@ -692,8 +692,8 @@ export const COMMERCIAL_SNOW_WHY_CHOOSE = {
       imageAlt: SNOW_HUB_WHY_CHOOSE_RASTERS[3]!.alt,
     },
     {
-      title: "$5 Million Commercial Liability Insurance — Certificates on Request",
-      subtitle: "$5M+ programs with certificates on request.",
+      title: "Fully Insured for Commercial Liability — Certificates on Request",
+      subtitle: "Commercial liability coverage with certificates on request.",
       body: "Certificates are issued to align with your risk and vendor file requirements at contract execution.",
       imageSrc: SNOW_HUB_WHY_CHOOSE_RASTERS[4]!.src,
       imageAlt: SNOW_HUB_WHY_CHOOSE_RASTERS[4]!.alt,
@@ -805,7 +805,7 @@ export const COMMERCIAL_SNOW_CREDENTIALS = {
   badges: [
     { stat: "200+", label: "Commercial Properties Served", detail: "Active commercial accounts across Simcoe County" },
     { stat: "24/7", label: "Emergency Response", detail: "Year-round dispatch, no exceptions" },
-    { stat: "$5M+", label: "Liability Insurance", detail: "Certificates provided at contract execution" },
+    { stat: "Insured", label: "Commercial Liability", detail: "Certificates provided at contract execution" },
     { stat: "GPS", label: "Tracked Fleet", detail: "Every service event time-stamped and logged" },
     { stat: "~90 min", label: "Average Emergency Response", detail: "Priority SLA tier guarantee" },
     { stat: "WSIB", label: "Compliant", detail: "Current clearance on all field personnel" },

@@ -13,7 +13,7 @@ import { getSiteUrl } from "@/lib/site/metadata";
 const TOKEN_PATTERN = /\b(TODO|TBD|FIXME)\b/i;
 const BRACKET_REVIEW_PATTERN = /\[(Rating|Count)\]/;
 const BRACKET_YEAR_PATTERN = /\[YEAR\]/;
-const BRACKET_TOKEN_PATTERN = /\[(YEAR|Rating|Count)\]/;
+const BRACKET_TOKEN_PATTERN = /\[(YEAR|Rating|Count)\]/i;
 
 function collectFlaggedStrings(value: unknown, path = "root", acc: string[] = []) {
   if (typeof value === "string" && TOKEN_PATTERN.test(value)) {
@@ -175,12 +175,11 @@ describe("extended copy hygiene", () => {
     expect(flagged, flagged.join(", ")).toEqual([]);
   });
 
-  it("documents bracket tokens flagged for audit (no removal in this pass)", () => {
-    const reviewPaths = collectBracketReviewTokens(DRAINAGE_TRUST_SIGNALS, "DRAINAGE_TRUST_SIGNALS");
-    const yearPaths = collectBracketYearTokens(DRAINAGE_FINAL_CTA, "DRAINAGE_FINAL_CTA");
-    expect(reviewPaths.length).toBeGreaterThan(0);
-    expect(yearPaths.length).toBeGreaterThan(0);
-    expect(collectAllBracketTokens({ DRAINAGE_TRUST_SIGNALS, DRAINAGE_FINAL_CTA }).length).toBeGreaterThan(0);
+  it("no unfilled [Rating] / [Count] / [Year] placeholders ship in site copy", () => {
+    const paths = collectAllBracketTokens({ DRAINAGE_TRUST_SIGNALS, DRAINAGE_FINAL_CTA, CORE_COPY, SERVICE_DETAILS });
+    expect(paths, paths.join(", ")).toEqual([]);
+    expect(collectBracketReviewTokens(DRAINAGE_TRUST_SIGNALS)).toEqual([]);
+    expect(collectBracketYearTokens(DRAINAGE_FINAL_CTA)).toEqual([]);
   });
 
   it("commercial snow page data exports have no TODO/TBD/FIXME tokens", () => {
@@ -201,12 +200,8 @@ describe("extended copy hygiene", () => {
     expect(empty, `Empty quote(s): ${empty.map((e) => e.attribution).join("; ")}`).toHaveLength(0);
   });
 
-  it("drainage trust signals: review bracket tokens are replaced when public env is set", () => {
-    const paths = collectBracketReviewTokens(DRAINAGE_TRUST_SIGNALS, "DRAINAGE_TRUST_SIGNALS");
-    expect(paths.length).toBeGreaterThan(0);
-    const raw =
-      DRAINAGE_TRUST_SIGNALS.items.find((i) => i.label === "Google Reviewed")?.sub ?? "";
-    expect(raw).toMatch(/\[Rating\]/);
+  it("review placeholder substitution still fills tokens when public env is set", () => {
+    const raw = "[Rating] stars, [Count] reviews";
     const prevScore = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_SCORE;
     const prevCount = process.env.NEXT_PUBLIC_GOOGLE_REVIEW_COUNT;
     process.env.NEXT_PUBLIC_GOOGLE_REVIEW_SCORE = "4.9";

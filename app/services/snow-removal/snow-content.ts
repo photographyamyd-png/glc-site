@@ -58,7 +58,7 @@ export const SNOW = {
   stats: [
     { value: "24/7", label: "Dispatch at your trigger depth" },
     { value: "GPS", label: "Logged times and camera footage" },
-    { value: "$5M+", label: "Liability, certificates on signing" },
+    { value: "Insured", label: "Liability certificates on signing" },
     { value: "WSIB", label: "Compliant crews" },
   ],
 
@@ -259,7 +259,7 @@ export const SNOW = {
       },
       {
         q: "Are you insured?",
-        a: "Yes. We carry $5M+ commercial liability insurance and our crews are WSIB compliant. We provide certificates when you sign.",
+        a: "Yes. We are fully insured with commercial liability coverage and our crews are WSIB compliant. We provide certificates when you sign.",
       },
       {
         q: "What areas do you cover, and how do I get a quote?",

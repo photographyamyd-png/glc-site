@@ -741,7 +741,8 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
         "Residential, Commercial & Industrial — All Project Scales",
         "GPS-Assisted Grading Equipment for Precision Results",
         "Free On-Site Estimates — No Obligation",
-        "Locally Owned & Operated — Serving Simcoe County Since [Year]",
+        // No founding year on the site (owners confirm "at least 9 to 10 years", not an exact year).
+        "Locally Owned & Operated — Serving Simcoe County for Nearly a Decade",
         "All Soil Types & Conditions — Including Rock & High Water Table",
         "Competitive Rates — Reliable Scheduling — Transparent Communication",
       ],
