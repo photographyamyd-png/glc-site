@@ -9,6 +9,7 @@ import { SnowQuote } from "@/components/snow/SnowQuote";
 import { SnowPageNav } from "@/components/snow/SnowPageNav";
 import { SnowSchema } from "@/components/snow/SnowSchema";
 import { SnowServices } from "@/components/snow/SnowServices";
+import { SnowSites } from "@/components/snow/SnowSites";
 import { SnowSteps } from "@/components/snow/SnowSteps";
 import { buildPageMetadata } from "@/lib/site/metadata";
 export const metadata: Metadata = buildPageMetadata({
@@ -36,9 +37,10 @@ export default function SnowRemovalPage() {
     <>
       <SnowSchema />
       <main id="main" className="pb-20 md:pb-0">
-        {/* Problem -> solution in the hero, then: services, process, service area + CTV, FAQ, quote. */}
+        {/* CTA-first video hero, then: who we serve, services, process, service area, CTV, FAQ, quote. */}
         <SnowHero />
         <SnowPageNav />
+        <SnowSites />
         <SnowServices />
         <SnowSteps />
         <SnowAreas />

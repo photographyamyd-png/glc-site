@@ -42,7 +42,9 @@ export const SNOW = {
     h1Line2: "snow removal",
     h1Line3: "in Barrie & Orillia",
     problem: "Contractor didn't show up in the last storm?",
-    sub: "We plow, salt and haul for plazas, warehouses and offices in Barrie and Orillia, with 24/7 dispatch at your trigger depth and GPS-logged proof of every visit.",
+    sub: "We plow, salt and haul for utility and infrastructure sites, national-brand locations, plazas and offices in Barrie and Orillia. 24/7 dispatch at your trigger depth, and every visit GPS-logged and recorded on camera.",
+    ctaPanelTitle: "Book winter coverage before the next storm",
+    ctaPanelCallLead: "Rather talk now? The owners pick up.",
     primaryCta: "Get a free quote",
     secondaryCta: "Call now",
     reassurance: "Free site walk. Written price. No obligation.",
@@ -55,7 +57,7 @@ export const SNOW = {
 
   stats: [
     { value: "24/7", label: "Dispatch at your trigger depth" },
-    { value: "GPS", label: "Logged arrival and finish times" },
+    { value: "GPS", label: "Logged times and camera footage" },
     { value: "$5M+", label: "Liability, certificates on signing" },
     { value: "WSIB", label: "Compliant crews" },
   ],
@@ -76,7 +78,7 @@ export const SNOW = {
 
   services: {
     eyebrow: "What we do",
-    heading: "What we plow, salt and haul",
+    heading: "What we plow, salt and haul in Barrie and Orillia",
     subheading: "Six ways we keep your property open, all winter.",
     items: [
       {
@@ -89,7 +91,7 @@ export const SNOW = {
         badge: "Proactive ice control",
         title: "Salted, sanded, safe",
         support:
-          "Pre-storm anti-icing, salting and sanding plus refreeze visits, so wet pavement never turns into a slip-and-fall claim.",
+          "Pre-storm anti-icing, salting and sanding, plus ice checks and refreeze treatment whenever temperatures drop, not only after it snows.",
         image: "salt",
       },
       {
@@ -124,6 +126,7 @@ export const SNOW = {
 
   /** In-page jump links under the hero (site header nav points at homepage anchors). */
   pageNav: [
+    { label: "Who we serve", href: "#sites" },
     { label: "Services", href: "#services" },
     { label: "How it works", href: "#process" },
     { label: "Service area", href: "#coverage" },
@@ -131,6 +134,34 @@ export const SNOW = {
   ],
   pageNavCta: { label: "Get a quote", href: "#quote" },
   alsoServing: "Also serving retail plazas and office campuses.",
+
+  /** Critical-sites positioning block. Generic descriptions only: no client names or logos. */
+  sites: {
+    eyebrow: "Who we serve",
+    headingLine1: "Snow removal for critical sites",
+    headingLine2: "in Barrie and Orillia",
+    body: "Beyond plazas and offices, we keep winter access open for infrastructure-dependent organizations: utility and critical-infrastructure properties, and national-brand restaurant and retail locations that have to stay open around the clock across Barrie, Orillia and Simcoe County.",
+    points: [
+      {
+        title: "On camera, every visit",
+        text: "Every truck and machine in our fleet carries cameras. Each visit is recorded on video as well as GPS-logged, so you have a record if a claim ever comes up.",
+      },
+      {
+        title: "Out ahead of the storm",
+        text: "Our crews head out early, ahead of the storm, so lots and entrances are being treated before traffic arrives.",
+      },
+      {
+        title: "Ice maintenance, not just snow checks",
+        text: "Slip-and-fall prevention keeps going whenever temperatures drop: ice checks, salting and refreeze treatment between snowfalls.",
+      },
+    ],
+    cta: "Get a free quote",
+    /**
+     * Client names / logos. Leave EMPTY until the client gives written permission to be named.
+     * Nothing renders while this list is empty.
+     */
+    clients: [] as readonly { name: string; logoSrc?: string }[],
+  },
 
 
   steps: {
@@ -153,7 +184,7 @@ export const SNOW = {
       },
       {
         title: "You get proof",
-        text: "GPS-logged arrival and finish times after each visit. Send it to your insurer or your tenants.",
+        text: "GPS-logged arrival and finish times plus camera footage from the equipment on every visit. Send it to your insurer or your tenants.",
       },
     ],
     cta: "Book your free site walk",
@@ -196,7 +227,7 @@ export const SNOW = {
 
   faq: {
     eyebrow: "Frequently asked",
-    heading: "Quick answers",
+    heading: "Barrie and Orillia snow removal FAQ",
     items: [
       {
         q: "How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?",
@@ -220,7 +251,7 @@ export const SNOW = {
       },
       {
         q: "How do I prove you were on site?",
-        a: "Every visit is GPS-logged with arrival and finish times, and we send written confirmation. You can pass it to your insurer or your tenants.",
+        a: "Every visit is GPS-logged with arrival and finish times, and every piece of our equipment carries cameras, so the work is recorded on video too. We send written confirmation you can pass to your insurer or your tenants.",
       },
       {
         q: "Are you insured?",
