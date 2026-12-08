@@ -1,95 +1,81 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
-import { GLDarkRasterFeatureSection } from "@/components/glc-sections/GLDarkRasterFeatureSection";
-import { snowBodyCompactDark, snowStepTitle } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
-const stepGlassCard =
-  "relative overflow-hidden border border-white/12 border-l-4 border-l-[color:var(--y)] bg-[rgb(10_12_11/0.35)] p-5 shadow-[0_12px_32px_rgb(0_0_0/0.22)] backdrop-blur-sm transition-[border-color,background-color] duration-200 hover:border-white/25 hover:bg-[rgb(10_12_11/0.5)]";
-
-function stepStaggerClass(i: number) {
-  if (i % 2 === 1) return "lg:translate-y-4 motion-reduce:lg:translate-y-0";
-  return "";
-}
-
+/**
+ * Process: a bold numbered sequence on the dark field. Yellow number blocks sit on one rail
+ * (vertical on phones, horizontal from lg) so the four steps read as a single path.
+ */
 export function SnowSteps() {
-  const steps = SNOW.steps.items;
+  const { steps, hero } = SNOW;
 
   return (
-    <GLDarkRasterFeatureSection
+    <section
       id="process"
-      className="scroll-mt-2 lg:scroll-mt-[72px]"
-      data-accent-family="process"
-      data-accent-zone="timeline-sequence"
+      className="section-major snow-band band-dark-field relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-steps-h2"
-      imageSrc={SNOW_HUB_PAGE_IMAGES.steps.src}
-      imageAlt={SNOW_HUB_PAGE_IMAGES.steps.alt}
-      scrimPreset="processShowcase"
-      watermark="shard"
-      sizes="(min-width: 1024px) 70vw, 100vw"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-px bg-[color:var(--y)]"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute right-2 top-12 z-[1] font-serif text-[100px] font-semibold leading-none text-white/[0.06] sm:right-6 sm:text-[140px]"
-        aria-hidden
-      >
-        {String(steps.length).padStart(2, "0")}
+      {/* Photo stays as texture only: heavily scrimmed so the type carries the section. */}
+      <div className="absolute inset-0 -z-10" aria-hidden>
+        <Image
+          src={SNOW_HUB_PAGE_IMAGES.steps.src}
+          alt=""
+          fill
+          className="object-cover object-center opacity-30"
+          sizes="100vw"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_12_11/0.92),rgb(10_12_11/0.86)_50%,rgb(10_12_11/0.96))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(160deg,rgb(242_183_5/0.14),transparent_45%)]" />
       </div>
-      <div className="relative z-10 mx-auto flex w-full max-w-[min(100%,var(--max))] flex-col justify-center px-4 py-16 sm:px-6 sm:py-20 lg:px-10">
-        <div className="w-full max-w-6xl border border-white/12 bg-[rgb(10_12_11/0.5)] p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:p-10">
-          <div className="grid gap-6">
-            <div className="max-w-3xl">
-              <p className="eyebrow mb-3 text-white">{SNOW.steps.eyebrow}</p>
-              <h2
-                id="snow-steps-h2"
-                className="mt-3 font-serif text-3xl font-bold uppercase leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[color:var(--y)]" aria-hidden />
+
+      <div className="relative mx-auto max-w-[min(100%,var(--max))] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+        <div className="border-l-4 border-[color:var(--y)] pl-5">
+          <p className="eyebrow text-white">{steps.eyebrow}</p>
+          <h2
+            id="snow-steps-h2"
+            className="mt-2 max-w-[22ch] font-serif text-[clamp(1.875rem,6.4vw,3.5rem)] font-bold uppercase leading-[1] tracking-tight text-white"
+          >
+            <span className="block">{steps.headingLine1}</span>{" "}
+            <span className="mt-1 block text-[color:var(--y)]">{steps.headingLine2}</span>
+          </h2>
+        </div>
+
+        <ol className="relative mt-10 grid gap-8 lg:mt-14 lg:grid-cols-4 lg:gap-8">
+          {/* Rail */}
+          <span
+            className="pointer-events-none absolute bottom-6 left-7 top-6 w-[3px] bg-[color:var(--y)]/35 lg:bottom-auto lg:left-7 lg:right-7 lg:top-[26px] lg:h-[3px] lg:w-auto"
+            aria-hidden
+          />
+          {steps.items.map((step, i) => (
+            <li key={step.title} className="relative grid grid-cols-[56px_1fr] gap-4 lg:block">
+              <span
+                className="relative z-[1] flex size-14 items-center justify-center bg-[color:var(--y)] font-serif text-2xl font-bold text-[color:var(--ink-deep)] shadow-[0_0_0_6px_rgb(10_12_11),0_10px_24px_rgb(0_0_0/0.4)]"
+                aria-hidden
               >
-                {SNOW.steps.heading}
-              </h2>
-              <div className="mt-6 h-px max-w-md bg-[color:var(--y)]/55" aria-hidden />
-            </div>
-          </div>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0 lg:mt-6 lg:pr-2">
+                <h3 className="font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] text-white sm:text-2xl">
+                  {step.title}
+                </h3>
+                <p className="mt-2 font-sans text-[15px] leading-[1.65] text-white/85">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
 
-          <div className="relative mt-10">
-            <div
-              className="pointer-events-none absolute bottom-0 left-[10px] top-0 w-[2px] bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--y)_60%,transparent)_14%,color-mix(in_srgb,var(--y)_70%,transparent)_86%,transparent)] sm:left-[14px] lg:hidden"
-              aria-hidden
-            />
-            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, i) => {
-                const index = String(i + 1).padStart(2, "0");
-                return (
-                  <li key={step.title} className={`${stepGlassCard} ${stepStaggerClass(i)}`}>
-                    <span
-                      className="pointer-events-none absolute bottom-1 right-1 font-serif text-5xl font-semibold leading-none text-white/[0.07] sm:bottom-2 sm:right-2 sm:text-6xl"
-                      aria-hidden
-                    >
-                      {index}
-                    </span>
-                    <div className="relative z-[1]">
-                      <span className="eyebrow text-[color:var(--y)]">{index}</span>
-                      <h3 className={snowStepTitle}>{step.title}</h3>
-                      <p className={`mt-2 ${snowBodyCompactDark}`}>{step.text}</p>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-
-          <div className="mt-8 border border-white/14 bg-[rgb(0_0_0/0.24)] p-4 sm:mt-10">
-            <Link
-              href="#quote"
-              className="cta-hero-fill inline-flex min-h-[44px] min-w-0 items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em]"
-            >
-              {SNOW.steps.cta}
-            </Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6 lg:mt-14">
+          <Link
+            href="#quote"
+            className="cta-hero-fill inline-flex min-h-[52px] items-center justify-center px-8 text-center text-xs font-semibold uppercase tracking-[0.12em]"
+          >
+            {steps.cta}
+          </Link>
+          <p className="text-center text-sm text-white/85 sm:text-left">{hero.reassurance}</p>
         </div>
       </div>
-    </GLDarkRasterFeatureSection>
+    </section>
   );
 }

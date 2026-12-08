@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SnowLocationJsonLd } from "@/components/seo/SnowLocationJsonLd";
 import { SnowCallNow } from "@/components/snow/SnowCallNow";
-import { snowBodyDark, snowBodyLight, snowBodyMuted } from "@/components/snow/snow-ui";
+import { SnowFaqAccordion } from "@/components/snow/SnowFaqAccordion";
+import { snowBodyDark, snowBodyLight } from "@/components/snow/snow-ui";
 import { SNOW_MEDIA } from "@/lib/site/snow-removal-media";
 import { SNOW_LOCATION_BARRIE } from "@/lib/site/snow-location-barrie-content";
 import { SNOW_LOCATION_ORILLIA } from "@/lib/site/snow-location-orillia-content";
@@ -64,13 +65,13 @@ export function SnowLocationPage({ location }: { location: GeoLocationDef }) {
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/services/snow-removal/"
-              className="inline-flex min-h-[46px] items-center border-[3px] border-[color:var(--y)] px-[22px] font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--y)] hover:text-[color:var(--ink-deep)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
+              className="inline-flex min-h-[46px] items-center border-[3px] border-[color:var(--ink-deep)] px-[22px] font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] transition-colors hover:bg-[color:var(--ink-deep)] hover:text-[color:var(--y)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
             >
               Commercial snow removal in Barrie and Orillia
             </Link>
             <Link
               href={copy.sibling.href}
-              className="inline-flex min-h-[46px] items-center border-[3px] border-[color:var(--y)] px-[22px] font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--y)] hover:text-[color:var(--ink-deep)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
+              className="inline-flex min-h-[46px] items-center border-[3px] border-[color:var(--ink-deep)] px-[22px] font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] transition-colors hover:bg-[color:var(--ink-deep)] hover:text-[color:var(--y)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
             >
               {copy.sibling.label}
             </Link>
@@ -92,19 +93,8 @@ export function SnowLocationPage({ location }: { location: GeoLocationDef }) {
           >
             Quick answers
           </h2>
-          <div className="mt-8 max-w-[920px] space-y-3">
-            {copy.faq.map((item) => (
-              <details
-                key={item.q}
-                className="bg-[color:var(--w)]"
-                style={{ borderLeft: "6px solid var(--y)" }}
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-sans text-sm font-medium leading-snug tracking-tight text-ink marker:content-none [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                </summary>
-                <p className={`max-w-[70ch] px-6 pb-5 ${snowBodyMuted}`}>{item.a}</p>
-              </details>
-            ))}
+          <div className="mt-8 max-w-[920px]">
+            <SnowFaqAccordion items={copy.faq} name="snow-location-faq" />
           </div>
         </div>
       </section>

@@ -5,7 +5,6 @@ import { getGeoLocationCopy } from "@/lib/site/geo-locations";
 import { getGeoLocationExtended } from "@/lib/site/geo-location-content";
 import { LocationJsonLd } from "@/components/seo/LocationJsonLd";
 import { LocationGeoExtendedSections } from "@/components/templates/LocationGeoExtendedSections";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { getExcavationGeoImageAlt, getServiceImage } from "@/lib/site/service-images";
 import { getSnowLocationImagery } from "@/lib/site/snow-removal-media";
 
@@ -53,7 +52,6 @@ export function LocationPageTemplate({ location }: { location: GeoLocationDef })
             aria-hidden
           />
         </div>
-        <ClaudeLogicWatermark placement="bottom-right" mode="on-dark" className="z-[1] opacity-[0.14] sm:opacity-[0.17]" />
         <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 py-12 sm:px-6 sm:py-14 lg:px-10">
           <p className="eyebrow text-white">{copy.serviceAreaEyebrow}</p>
           <h1 className="mt-3 font-serif text-3xl font-semibold uppercase tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -68,7 +66,6 @@ export function LocationPageTemplate({ location }: { location: GeoLocationDef })
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgb(242_183_5/0.06),transparent_52%)]"
           aria-hidden
         />
-        <ClaudeLogicWatermark placement="top-right" mode="default" className="z-[1] opacity-[0.08] sm:opacity-[0.1]" />
         <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 sm:px-6 lg:px-10">
           <div className="grid gap-8 lg:grid-cols-12 lg:gap-12 lg:items-stretch">
             <div className="relative min-h-[200px] overflow-hidden border border-[color:var(--g200)] lg:col-span-5 lg:min-h-0">

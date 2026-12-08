@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { GlcFaqDetailsGrid } from "@/components/faq/GlcFaqDetailsGrid";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
+import { SnowFaqAccordion } from "@/components/snow/SnowFaqAccordion";
 import type { GeoLocationExtendedContent } from "@/lib/site/geo-location-content";
 import { getExcavationGeoCrossLink } from "@/lib/site/geo-location-content";
 import type { GeoLocationKind } from "@/lib/site/geo-locations";
@@ -62,7 +61,6 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, kind, ext
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgb(242_183_5/0.08),transparent_45%)]"
           aria-hidden
         />
-        <ClaudeLogicWatermark placement="bottom-left" mode="on-dark" className="z-[1] opacity-[0.12]" />
         <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 sm:px-6 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
@@ -125,7 +123,6 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, kind, ext
         className="section-major band-light relative scroll-mt-[var(--header)] overflow-hidden view-reveal"
         aria-labelledby="geo-faq-heading"
       >
-        <ClaudeLogicWatermark placement="top-right" mode="default" className="z-[1] opacity-[0.08]" />
         <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 sm:px-6 lg:px-10">
           <div className="border-l-4 border-[color:var(--y)] pl-5">
             <p className="eyebrow text-ink">FAQ</p>
@@ -133,12 +130,9 @@ export function LocationGeoExtendedSections({ placeName, locationSlug, kind, ext
               {placeName} {topic} questions
             </h2>
           </div>
-          <GlcFaqDetailsGrid
-            className={cn("mt-8", shell)}
-            groupName="geo-location-faq"
-            tone="light"
-            items={extended.faq}
-          />
+          <div className="mt-8 max-w-[52rem]">
+            <SnowFaqAccordion items={extended.faq} name="geo-location-faq" />
+          </div>
         </div>
       </section>
 

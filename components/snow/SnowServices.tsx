@@ -1,169 +1,109 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
-import {
-  snowBodyCompactDark,
-  snowBodyLight,
-  snowBodyMuted,
-  snowCardTitle,
-} from "@/components/snow/snow-ui";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
-
-const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
-const TILE_SCROLL_MT = "scroll-mt-2 lg:scroll-mt-[72px]";
-const YELLOW_THREAD_VERTICAL =
-  "pointer-events-none absolute left-[19px] top-2 bottom-2 z-0 w-[2px] bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--y)_70%,transparent)_10%,color-mix(in_srgb,var(--y)_70%,transparent)_90%,transparent)] lg:hidden";
 
 const SERVICE_IMAGES: Record<(typeof SNOW.services.items)[number]["image"], SnowHubRaster> =
   SNOW_HUB_PAGE_IMAGES.services;
 
-const BENTO = [
-  { grid: "lg:col-span-4 lg:row-span-2 lg:row-start-1 lg:col-start-1", variant: "hero" as const },
-  { grid: "lg:col-span-2 lg:row-span-1 lg:row-start-1 lg:col-start-5", variant: "satellite" as const },
-  { grid: "lg:col-span-2 lg:row-span-1 lg:row-start-2 lg:col-start-5", variant: "satellite" as const },
-  { grid: "lg:col-span-2 lg:row-span-1 lg:row-start-3 lg:col-start-1", variant: "satellite" as const },
-  { grid: "lg:col-span-2 lg:row-span-1 lg:row-start-3 lg:col-start-3", variant: "satellite" as const },
-  { grid: "lg:col-span-2 lg:row-span-1 lg:row-start-3 lg:col-start-5", variant: "satellite" as const },
-] as const;
-
-function StepNode({ index }: { index: number }) {
-  return (
-    <span
-      className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-transparent bg-[color:var(--ink-deep)] font-serif text-sm font-bold text-white shadow-[0_0_0_4px_rgb(255_255_255/0.92)] transition-[background,border-color,transform] duration-300 ease-[var(--ease)] group-hover:border-[color:var(--y)] group-hover:bg-[color:var(--y)] group-hover:text-[color:var(--ink-deep)]"
-      aria-hidden
-    >
-      {String(index).padStart(2, "0")}
-    </span>
-  );
-}
-
-function SnowServiceTile({
-  item,
-  step,
-  gridClassName,
-  variant,
-  revealDelayMs,
-}: {
-  item: (typeof SNOW.services.items)[number];
-  step: number;
-  gridClassName: string;
-  variant: "hero" | "satellite";
-  revealDelayMs: number;
-}) {
+/**
+ * Six services as one tight grid of tactile cards. Each card sits on the brand's yellow offset
+ * plate (the hero's CTV device); on hover/press the card lifts off the plate. The whole card is
+ * one link to the quote form.
+ */
+function ServiceCard({ item, index }: { item: (typeof SNOW.services.items)[number]; index: number }) {
   const media = SERVICE_IMAGES[item.image];
-  const num = String(step).padStart(2, "0");
-  const isHero = variant === "hero";
-  const tileId = `snow-service-${num}`;
+  const num = String(index + 1).padStart(2, "0");
 
   return (
-    <motion.figure
-      id={tileId}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.55, delay: revealDelayMs / 1000, ease: REVEAL_EASE }}
-      className={`card group relative flex min-h-[280px] min-w-0 flex-1 flex-col overflow-hidden border border-[color:var(--g200)] bg-[color:var(--ink-deep)] text-left shadow-[0_8px_28px_rgb(0_0_0/0.1)] transition-[box-shadow,transform,border-color] duration-300 ease-[var(--ease)] max-lg:hover:-translate-y-0.5 max-lg:hover:shadow-[0_20px_48px_rgb(0_0_0/0.16)] lg:min-w-0 lg:flex-none lg:hover:-translate-y-0 lg:hover:border-[color:var(--y)]/45 lg:hover:shadow-[0_16px_40px_rgb(0_0_0/0.14)] ${
-        isHero ? "lg:min-h-[500px]" : "lg:min-h-[340px]"
-      } motion-reduce:transform-none motion-reduce:hover:transform-none ${gridClassName} ${TILE_SCROLL_MT}`}
-    >
-      <span
-        className="card__num pointer-events-none absolute right-3 top-3 z-[4] select-none font-serif text-[clamp(52px,12vw,64px)] font-bold leading-none tracking-[-0.04em] text-white/[0.11] transition-colors duration-300 ease-[var(--ease)] group-hover:text-[color:var(--y)]/30 sm:right-4 sm:top-4"
-        aria-hidden
-      >
-        {num}
-      </span>
-
-      <div className="card__media pointer-events-none absolute inset-0 z-[1] overflow-hidden">
-        <Image
-          src={media.src}
-          alt={media.alt}
-          fill
-          className="object-cover opacity-95 transition-[transform] duration-500 ease-[var(--ease)] group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-          sizes={isHero ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 1024px) 400px, 100vw"}
-        />
-      </div>
-
-      <div className="card__overlay card__overlay--read pointer-events-none absolute inset-0 z-[2] bg-[rgb(0_0_0/0.32)]" aria-hidden />
+    <li className="group relative pb-2 pr-2">
       <div
-        className="card__overlay card__overlay--read pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[rgb(0_0_0/0.78)] via-[rgb(0_0_0/0.28)] to-transparent"
+        className="absolute bottom-0 left-2 right-0 top-2 bg-[color:var(--y)] transition-opacity duration-200"
         aria-hidden
       />
-      <div
-        className="card__overlay card__overlay--solid pointer-events-none absolute inset-0 z-[2] bg-black opacity-0 transition-opacity duration-300 ease-[var(--ease)] group-hover:opacity-100 motion-reduce:transition-none"
-        aria-hidden
-      />
+      <article className="relative flex h-full flex-col border border-[color:var(--ink-deep)]/15 bg-white shadow-[0_10px_30px_rgb(30_28_26/0.10)] transition-transform duration-200 ease-[var(--ease)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-active:translate-x-0.5 group-active:translate-y-0.5 motion-reduce:transform-none">
+        <div className="relative aspect-[16/10] overflow-hidden bg-[color:var(--ink-deep)]">
+          <Image
+            src={media.src}
+            alt={media.alt}
+            fill
+            className="object-cover transition-transform duration-500 ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[rgb(10_12_11/0.55)] via-transparent to-transparent" aria-hidden />
+          <span className="absolute left-0 top-0 bg-[color:var(--ink-deep)] px-3 py-2 font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)]">
+            {item.badge}
+          </span>
+        </div>
 
-      <figcaption className="relative z-[3] mt-auto flex flex-col px-6 py-7 sm:px-8 sm:py-8">
-        <h3 className={`card__title ${snowCardTitle}`}>{item.title}</h3>
-        <p className={`card__support mt-2 ${snowBodyCompactDark}`}>{item.support}</p>
-        <p className="card__link mt-5 font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] transition-[transform,color] duration-300 ease-[var(--ease)] group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
-          {item.badge}
-        </p>
-      </figcaption>
-    </motion.figure>
+        {/* Number block straddles the photo edge. */}
+        <div className="relative z-[1] h-0">
+          <span
+            className="absolute -top-6 left-5 flex size-12 items-center justify-center bg-[color:var(--y)] font-serif text-xl font-bold text-[color:var(--ink-deep)] shadow-[0_6px_16px_rgb(0_0_0/0.25)] sm:left-6"
+            aria-hidden
+          >
+            {num}
+          </span>
+        </div>
+
+        <div className="flex flex-1 flex-col px-5 pb-5 pt-9 sm:px-6">
+          <h3 className="font-serif text-[1.375rem] font-bold uppercase leading-[1.1] tracking-[0.01em] text-[color:var(--ink-deep)] sm:text-2xl">
+            {item.title}
+          </h3>
+          <p className="mt-2 font-sans text-[15px] leading-[1.6] text-[color:var(--ink-deep)]/85">{item.support}</p>
+          <Link
+            href={SNOW.sectionCta.href}
+            className="mt-auto pt-4 font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] underline decoration-[color:var(--y)] decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--ink-deep)]"
+          >
+            {SNOW.pageNavCta.label}
+            <span className="sr-only">: {item.title}</span>
+          </Link>
+        </div>
+      </article>
+    </li>
   );
 }
 
 export function SnowServices() {
-  const items = SNOW.services.items;
-
   return (
     <section
       id="services"
-      className="section-major band-light relative scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
+      className="section-major snow-band band-light relative scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-services-h2"
     >
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(250_250_250),rgb(255_255_255))]"
-        aria-hidden
-      />
-      <ClaudeLogicWatermark placement="top-left" className="opacity-[0.07]" />
-
-      <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 sm:px-6">
-        <div className="max-w-2xl border-l-4 border-[color:var(--y)] pl-5">
-          <p className="eyebrow mb-3 text-ink">{SNOW.services.eyebrow}</p>
-          <h2
-            id="snow-services-h2"
-            className="font-serif text-3xl font-bold uppercase leading-tight tracking-tight text-ink sm:text-4xl"
-          >
-            {SNOW.services.heading}
-          </h2>
-          <p className={`mt-[var(--s7)] ${snowBodyLight}`}>{SNOW.services.subheading}</p>
-        </div>
-
-
-        <div className="relative mt-[var(--s7)] sm:mt-10">
-          <span className={YELLOW_THREAD_VERTICAL} aria-hidden />
-          <div className="flex flex-col gap-6 lg:grid lg:grid-cols-6 lg:grid-rows-3 lg:gap-4">
-            {items.map((item, i) => (
-              <div key={item.title} className="group relative flex items-stretch gap-4 lg:contents">
-                <div className="relative z-10 flex shrink-0 items-start pt-4 lg:hidden">
-                  <StepNode index={i + 1} />
-                </div>
-                <SnowServiceTile
-                  item={item}
-                  step={i + 1}
-                  gridClassName={BENTO[i].grid}
-                  variant={BENTO[i].variant}
-                  revealDelayMs={i * 70}
-                />
-              </div>
-            ))}
+      <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="border-l-4 border-[color:var(--y)] pl-5">
+            <p className="eyebrow text-ink">{SNOW.services.eyebrow}</p>
+            <h2
+              id="snow-services-h2"
+              className="mt-2 max-w-[16ch] font-serif text-[clamp(2.25rem,8vw,4rem)] font-bold uppercase leading-[0.95] tracking-tight text-[color:var(--ink-deep)]"
+            >
+              {SNOW.services.heading}
+            </h2>
           </div>
+          <p className="max-w-sm font-sans text-lg leading-snug text-[color:var(--ink-deep)] lg:pb-1 lg:text-right">
+            {SNOW.services.subheading}
+          </p>
         </div>
 
-        <div className="mt-10">
+        <ul className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+          {SNOW.services.items.map((item, i) => (
+            <ServiceCard key={item.title} item={item} index={i} />
+          ))}
+        </ul>
+
+        {/* CTA lives in a solid ink strip, not floating in empty space. */}
+        <div className="mt-10 flex flex-col gap-4 border-l-4 border-[color:var(--y)] bg-[color:var(--ink-deep)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:mt-12">
+          <p className="font-serif text-lg font-bold uppercase leading-tight tracking-[0.02em] text-white sm:text-xl">
+            {SNOW.alsoServing}
+          </p>
           <Link
             href={SNOW.sectionCta.href}
-            className="cta-primary inline-block px-8 py-4 text-xs font-semibold uppercase tracking-[0.12em]"
+            className="cta-hero-fill inline-flex min-h-[52px] shrink-0 items-center justify-center px-8 text-center text-xs font-semibold uppercase tracking-[0.12em]"
           >
             {SNOW.sectionCta.label}
           </Link>
-          <p className={`mt-4 ${snowBodyMuted}`}>{SNOW.alsoServing}</p>
         </div>
       </div>
     </section>

@@ -1,117 +1,87 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
-import { snowBodyLight, snowBodyMuted, snowCardTitle } from "@/components/snow/snow-ui";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
-
-const COVERAGE_DETAIL = [SNOW.areas.barrie, SNOW.areas.orillia, SNOW.areas.simcoe] as const;
 
 const TILE_IMAGES: Record<(typeof SNOW.areas.links)[number]["image"], SnowHubRaster> =
   SNOW_HUB_PAGE_IMAGES.areas;
 
+/** Same order as SNOW.areas.links: Barrie, Orillia, Simcoe County. */
+const TOWN_DETAIL = [SNOW.areas.barrie, SNOW.areas.orillia, SNOW.areas.simcoe] as const;
+
+/**
+ * Coverage: three scannable town cards (photo, town name, one local sentence, link to the
+ * town page) instead of paragraphs.
+ */
 export function SnowAreas() {
+  const { areas } = SNOW;
+
   return (
     <section
       id="coverage"
-      className="section-major band-light relative isolate scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
+      className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-areas-h2"
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-px bg-gradient-to-r from-transparent via-[color:var(--y)]/35 to-transparent"
-        aria-hidden
-      />
-      <ClaudeLogicWatermark placement="center-right" className="opacity-[0.07]" />
-
-      <div className="relative z-10 mx-auto grid max-w-[min(100%,var(--max))] lg:grid-cols-12 lg:items-stretch">
-        <figure className="relative min-h-[280px] overflow-hidden sm:min-h-[360px] lg:col-span-7 lg:min-h-[520px]">
-          <Image
-            src={SNOW_HUB_PAGE_IMAGES.areasFeature.src}
-            alt={SNOW_HUB_PAGE_IMAGES.areasFeature.alt}
-            fill
-            className="object-cover object-center transition-[transform] duration-500 ease-[var(--ease)] hover:scale-[1.03] motion-reduce:hover:scale-100"
-            sizes="(min-width: 1024px) 60vw, 100vw"
-          />
-          <div className="absolute inset-0 bg-[rgb(0_0_0/0.32)]" aria-hidden />
-          <div
-            className="absolute inset-0 bg-gradient-to-t from-[rgb(0_0_0/0.78)] via-[rgb(0_0_0/0.28)] to-transparent"
-            aria-hidden
-          />
-          <span
-            className="pointer-events-none absolute right-4 top-4 font-serif text-[clamp(52px,8vw,64px)] font-bold leading-none tracking-[-0.04em] text-white/[0.11]"
-            aria-hidden
-          >
-            05
-          </span>
-          <figcaption className="absolute inset-x-0 bottom-0 z-[1] px-6 py-7 sm:px-8 sm:py-8">
-            <p className="eyebrow text-[color:var(--y)]">{SNOW.areas.eyebrow}</p>
-            <p className="mt-2 font-serif text-lg font-bold uppercase tracking-[0.04em] text-white">
-              {SNOW.areas.headingLine1}
-            </p>
-          </figcaption>
-        </figure>
-
-        <div className="relative flex flex-col justify-center px-4 py-12 sm:px-6 sm:py-14 lg:col-span-5 lg:px-8 lg:py-16">
-          <div className="mb-5 border-l-4 border-[color:var(--y)] pl-5">
-            <p className="eyebrow text-ink">{SNOW.areas.eyebrow}</p>
+      <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 py-14 sm:px-6 sm:py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="border-l-4 border-[color:var(--y)] pl-5 lg:col-span-7">
+            <p className="eyebrow text-ink">{areas.eyebrow}</p>
             <h2
               id="snow-areas-h2"
-              className="mt-2 font-serif text-2xl font-bold uppercase leading-tight tracking-tight text-ink sm:text-3xl lg:text-4xl"
+              className="mt-2 font-serif text-[clamp(2rem,7vw,3.5rem)] font-bold uppercase leading-[1] tracking-tight text-[color:var(--ink-deep)]"
             >
-              <span className="block">{SNOW.areas.headingLine1}</span>
-              <span className="mt-2 block text-[color:var(--y)]">{SNOW.areas.headingLine2}</span>
+              <span className="block">{areas.headingLine1}</span>{" "}
+              <span className="mt-1 block">
+                <span className="bg-[linear-gradient(transparent_58%,var(--y)_58%)] [box-decoration-break:clone] [-webkit-box-decoration-break:clone]">
+                  {areas.headingLine2}
+                </span>
+              </span>
             </h2>
           </div>
-          <p className={snowBodyLight}>{SNOW.areas.lede}</p>
-          <p className={`mt-4 ${snowBodyLight}`}>{SNOW.areas.body}</p>
-          <div className="mt-5 border border-[color:var(--g200)] border-l-4 border-l-[color:var(--y)] bg-[color:var(--brand-canvas)] p-4 shadow-[0_16px_40px_rgb(0_0_0/0.08)]">
-            <ul className="space-y-3">
-              {COVERAGE_DETAIL.map((line) => (
-                <li key={line} className={snowBodyMuted}>
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="font-sans text-[17px] leading-[1.6] text-[color:var(--ink-deep)] lg:col-span-5">
+            {areas.lede}
+          </p>
         </div>
-      </div>
 
-      <div className="relative z-10 mx-auto mt-10 max-w-[min(100%,var(--max))] border-t border-[color:var(--g200)] pt-10 sm:mt-12 sm:pt-12 lg:mt-16 lg:pt-16">
-        {/* Three location tiles: Barrie, Orillia, Simcoe County. */}
-        <ul className="grid gap-6 md:grid-cols-3 lg:gap-8">
-          {SNOW.areas.links.map((link) => {
+        <ul className="mt-10 grid gap-x-6 gap-y-8 md:grid-cols-3 lg:mt-12">
+          {areas.links.map((link, i) => {
             const media = TILE_IMAGES[link.image];
             return (
-              <li key={`${link.city}-${link.href}`}>
-                <Link
-                  href={link.href}
-                  className="card group relative flex min-h-[220px] flex-col overflow-hidden border border-[color:var(--g200)] bg-[color:var(--ink-deep)] shadow-[0_8px_28px_rgb(0_0_0/0.1)] transition-[box-shadow,transform,border-color] duration-300 ease-[var(--ease)] hover:-translate-y-0.5 hover:border-[color:var(--y)]/45 hover:shadow-[0_20px_48px_rgb(0_0_0/0.16)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
-                >
-                  <div className="pointer-events-none absolute inset-0 z-[1] overflow-hidden">
+              <li key={link.href} className="group relative pb-2 pr-2">
+                <div className="absolute bottom-0 left-2 right-0 top-2 bg-[color:var(--ink-deep)]" aria-hidden />
+                <article className="relative flex h-full flex-col border border-[color:var(--ink-deep)]/15 bg-white transition-transform duration-200 ease-[var(--ease)] group-hover:-translate-x-1 group-hover:-translate-y-1 group-active:translate-x-0.5 group-active:translate-y-0.5 motion-reduce:transform-none">
+                  <div className="relative aspect-[16/9] overflow-hidden bg-[color:var(--ink-deep)]">
                     <Image
                       src={media.src}
                       alt={media.alt}
                       fill
-                      className="object-cover opacity-95 transition-[transform] duration-500 ease-[var(--ease)] group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+                      sizes="(min-width: 768px) 32vw, 100vw"
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgb(10_12_11/0.85)] via-[rgb(10_12_11/0.2)] to-transparent" aria-hidden />
+                    <h3 className="absolute bottom-3 left-4 right-4 font-serif text-[2rem] font-bold uppercase leading-none tracking-tight text-white sm:left-5">
+                      {link.city}
+                    </h3>
                   </div>
-                  <div className="pointer-events-none absolute inset-0 z-[2] bg-[rgb(0_0_0/0.32)]" aria-hidden />
-                  <div
-                    className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-[rgb(0_0_0/0.78)] via-[rgb(0_0_0/0.28)] to-transparent"
-                    aria-hidden
-                  />
-                  <span className="relative z-[3] px-6 pt-6 sm:px-8 sm:pt-8">
-                    <span className="eyebrow text-[color:var(--y)]">{link.city}</span>
-                  </span>
-                  <span className="relative z-[3] mt-auto px-6 pb-8 sm:px-8">
-                    <span className={`block ${snowCardTitle}`}>{link.phrase}</span>
-                  </span>
-                </Link>
+                  <div className="flex flex-1 flex-col border-t-4 border-[color:var(--y)] px-4 pb-5 pt-4 sm:px-5">
+                    <p className="font-sans text-[15px] leading-[1.6] text-[color:var(--ink-deep)]">{TOWN_DETAIL[i]}</p>
+                    <Link
+                      href={link.href}
+                      className="mt-auto pt-4 font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] underline decoration-[color:var(--y)] decoration-2 underline-offset-[6px] after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--ink-deep)]"
+                    >
+                      {link.phrase}
+                      <span className="sr-only"> in {link.city}</span>
+                    </Link>
+                  </div>
+                </article>
               </li>
             );
           })}
         </ul>
+
+        <p className="mt-10 border-l-4 border-[color:var(--ink-deep)] bg-white px-5 py-4 font-sans text-base font-semibold leading-snug text-[color:var(--ink-deep)] shadow-[0_8px_24px_rgb(30_28_26/0.08)] sm:text-[17px] lg:mt-12">
+          {areas.body}
+        </p>
       </div>
     </section>
   );
