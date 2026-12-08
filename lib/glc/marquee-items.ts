@@ -2,7 +2,7 @@
 export const GLC_MARQUEE_ITEMS = [
   "Commercial Excavation",
   "Barrie & Simcoe County",
-  "Midland & Orillia",
+  "Orillia",
   "Site Preparation",
   "Foundation Specialists",
   "Grading & Pad Prep",

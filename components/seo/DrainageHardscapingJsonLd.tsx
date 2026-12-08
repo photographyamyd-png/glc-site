@@ -24,13 +24,10 @@ export function DrainageHardscapingJsonLd() {
     areaServed: [
       { "@type": "City", name: "Barrie" },
       { "@type": "City", name: "Orillia" },
-      { "@type": "City", name: "Innisfil" },
-      { "@type": "City", name: "Wasaga Beach" },
       { "@type": "City", name: "Angus" },
       { "@type": "City", name: "Springwater" },
       { "@type": "City", name: "Oro-Medonte" },
       { "@type": "City", name: "New Tecumseth" },
-      { "@type": "City", name: "Midland" },
       { "@type": "City", name: "Penetanguishene" },
       { "@type": "City", name: "Bradford West Gwillimbury" },
       { "@type": "City", name: "Collingwood" },

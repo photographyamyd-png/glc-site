@@ -72,10 +72,10 @@ export function getFoundationsSubImageAlt(slug: FoundationsSubSlug): string {
 export const FOUNDATIONS_HUB_SEO = {
   title: "Foundations & Civil Infrastructure | Barrie, Simcoe County",
   description:
-    "Commercial & civil foundation contractor serving Barrie, Orillia, Innisfil & Simcoe County. Excavation, forming, site servicing & underpinning. Get a quote.",
+    "Commercial & civil foundation contractor serving Barrie, Orillia & Simcoe County. Excavation, forming, site servicing & underpinning. Get a quote.",
   ogTitle: "Foundations & Civil Infrastructure | Barrie & Simcoe County",
   ogDescription:
-    "Licensed foundation and civil infrastructure contractor serving Barrie, Orillia, Wasaga Beach, Innisfil & Simcoe County. Excavation, forming, grade beams, site servicing, underpinning & more.",
+    "Licensed foundation and civil infrastructure contractor serving Barrie, Orillia & Simcoe County. Excavation, forming, grade beams, site servicing, underpinning & more.",
 } as const;
 
 export const FOUNDATIONS_COMPANY = "Ground Level Contracting";
@@ -84,7 +84,7 @@ export const FOUNDATIONS_HUB_HERO = {
   h1: "Foundations & Civil Infrastructure Built to Last — Serving Barrie, Orillia & Simcoe County",
   h2: "From Single-Family Footings to Multi-Storey Groundwork, Subdivision Site Servicing & Municipal Contracts — We Deliver the Structural Integrity Every Project Demands",
   introA:
-    "When a project demands precision from the ground up, builders, developers, engineers, and municipalities across Barrie, Orillia, Innisfil, Wasaga Beach, and Simcoe County turn to Ground Level Contracting.",
+    "When a project demands precision from the ground up, builders, developers, engineers, and municipalities across Barrie, Orillia, and Simcoe County turn to Ground Level Contracting.",
   introB:
     "We specialize in foundations and civil infrastructure at every scale — from concrete footings and grade beams on residential builds, to mass excavation, subdivision site servicing, and full foundation packages for commercial and high-rise developments.",
   introC:
@@ -136,7 +136,7 @@ export const FOUNDATIONS_SERVICES_INTRO =
   "Ground Level Contracting is Simcoe County's civil and foundation contractor of choice for projects that demand more than a residential crew can offer.";
 
 export const FOUNDATIONS_SERVICES_INTRO_B =
-  "We bring heavy equipment, engineering-grade precision, and experienced site management to every job — whether that's a concrete footing package for a custom home in Innisfil, a grade beam contractor Simcoe County industrial clients specify, or municipal infrastructure anywhere in the region.";
+  "We bring heavy equipment, engineering-grade precision, and experienced site management to every job — whether that's a concrete footing package for a custom home in Barrie, a grade beam contractor Simcoe County industrial clients specify, or municipal infrastructure anywhere in the region.";
 
 export const FOUNDATIONS_SERVICE_CARDS: {
   title: string;
@@ -205,17 +205,14 @@ export const FOUNDATIONS_SERVICE_AREA = {
   intro:
     "Ground Level Contracting is based in Simcoe County and operates throughout the region. We are local, we know the soil conditions, the municipalities, and the projects in this area.",
   introB:
-    "Our equipment and teams are available across all of the following communities — foundations and civil infrastructure Barrie projects stay on the same dispatch rhythm as Orillia and Wasaga Beach calls.",
+    "Our equipment and teams are available across all of the following communities — foundations and civil infrastructure Barrie projects stay on the same dispatch rhythm as Orillia and Simcoe County calls.",
   closing: "Working on a project outside these areas? Call us — if it's within reach, we want to hear about it.",
   cities: [
     "Barrie",
     "Orillia",
-    "Innisfil",
-    "Wasaga Beach",
     "Springwater",
     "Angus",
     "Collingwood",
-    "Midland",
     "Penetanguishene",
     "Bradford",
     "Cookstown",
@@ -250,7 +247,7 @@ export const FOUNDATIONS_FAQ = [
   },
   {
     q: "What areas do you serve for foundation and civil work?",
-    a: "We serve Barrie, Orillia, Innisfil, Wasaga Beach, Collingwood, Midland, Bradford, Angus, Springwater, Essa, Oro-Medonte, and throughout Simcoe County and Central Ontario.",
+    a: "We serve Barrie, Orillia, Collingwood, Bradford, Angus, Springwater, Essa, Oro-Medonte, and throughout Simcoe County and Central Ontario.",
   },
 ] as const;
 
@@ -263,10 +260,10 @@ export const FOUNDATIONS_MID_CTA = {
 export const FOUNDATIONS_FINAL_CTA = {
   heading: "Request a Project Quote — We Respond Within 1 Business Day",
   bodyA:
-    "Whether you're a developer planning a subdivision in Innisfil, a GC needing a foundation package for a commercial build in Barrie, an engineer looking for a civil contractor for a municipal contract in Orillia, or a homeowner dealing with a foundation repair in Wasaga Beach — we want to hear about your project.",
+    "Whether you're a developer planning a subdivision in Simcoe County, a GC needing a foundation package for a commercial build in Barrie, an engineer looking for a civil contractor for a municipal contract in Orillia, or a homeowner dealing with a foundation repair in Orillia — we want to hear about your project.",
   bodyB:
     "Call us or send us a message. We provide free consultations, detailed project quotes, and a straight answer on whether we're the right fit for your scope.",
-  tagline: "Proudly serving Barrie, Orillia, Innisfil, Wasaga Beach & Simcoe County, Ontario",
+  tagline: "Proudly serving Barrie, Orillia & Simcoe County, Ontario",
 } as const;
 
 /** Post-hero funnel: pain / solution / proof / CTA (hero copy unchanged on page). */
@@ -424,7 +421,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
     h1Accent: "Barrie, Simcoe County & Surrounding Areas",
     h2: "Precise Digs. Clean Grades. Backfill Done to Spec. Every Time.",
     heroLead:
-      "A precise foundation excavation is the most important first step in any build. Ground Level Contracting provides professional foundation excavation and backfilling for residential, commercial, industrial, and multi-unit developments throughout Barrie, Orillia, Innisfil, Wasaga Beach, and Simcoe County.",
+      "A precise foundation excavation is the most important first step in any build. Ground Level Contracting provides professional foundation excavation and backfilling for residential, commercial, industrial, and multi-unit developments throughout Barrie, Orillia, and Simcoe County.",
     heroMore: [
       "Our operators work from engineered drawings and hold tight grade tolerances while protecting everything around the dig site. We coordinate directly with your structural engineer or general contractor so every dig is to spec before forming starts.",
       "Once the foundation is poured and waterproofed, our team handles all backfill and compaction to Ontario Building Code standards.",
@@ -441,7 +438,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Rock breaking and removal where required",
     ],
     ctaParagraph:
-      "Planning a foundation dig in Barrie, Orillia, Innisfil, or anywhere across Simcoe County? Call Ground Level Contracting for a free on-site consultation and detailed project quote. We respond within 1 business day.",
+      "Planning a foundation dig in Barrie, Orillia, or anywhere across Simcoe County? Call Ground Level Contracting for a free on-site consultation and detailed project quote. We respond within 1 business day.",
     ctaButtonLabel: "Request a Free Project Quote",
   },
   "concrete-footings-walls-pads-grade-beams": {
@@ -469,7 +466,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Concrete curbs, retaining walls, and barrier systems",
     ],
     ctaParagraph:
-      "Need concrete forming in Barrie, Innisfil, Orillia, or Wasaga Beach? Ground Level Contracting provides free project consultations and detailed quotes for all concrete forming work across Simcoe County. Call today or send us your drawings.",
+      "Need concrete forming in Barrie, Orillia or anywhere in Simcoe County? Ground Level Contracting provides free project consultations and detailed quotes for all concrete forming work across Simcoe County. Call today or send us your drawings.",
     ctaButtonLabel: "Request a Free Quote",
   },
   "multi-storey-high-rise-foundations": {
@@ -483,7 +480,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Large-scale building starts at the ground. Ground Level Contracting has the equipment depth, crew experience, and project management capability to execute complete foundation packages for multi-storey residential, mixed-use, and commercial high-rise developments.",
     heroMore: [
       "We coordinate with structural engineers and project owners from pre-construction through to substantial completion of all groundwork — managing excavation, shoring, forming, concrete placement, waterproofing, and backfill as a single-source contractor.",
-      "Developers and general contractors across Barrie, Orillia, Innisfil, and Simcoe County call us when the complexity of a foundation package goes beyond what a residential operator can handle.",
+      "Developers and general contractors across Barrie, Orillia, and Simcoe County call us when the complexity of a foundation package goes beyond what a residential operator can handle.",
     ],
     servicesHeading: "Our Multi-Storey Foundation Capabilities",
     bullets: [
@@ -510,7 +507,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
     heroLead:
       "Turning raw land into a serviced subdivision takes a civil contractor with the capacity, equipment, and technical knowledge to deliver every component of underground infrastructure — on time, on budget, and to municipal standards.",
     heroMore: [
-      "Ground Level Contracting provides complete subdivision site servicing for residential and mixed-use developments across Simcoe County, including Barrie, Orillia, Innisfil, Wasaga Beach, and surrounding municipalities.",
+      "Ground Level Contracting provides complete subdivision site servicing for residential and mixed-use developments across Simcoe County, including Barrie, Orillia, and surrounding municipalities.",
       "We work from civil engineering drawings to install road subgrades, water mains, sanitary sewers, storm sewers, catch basins, manholes, gas utility corridors, and surface drainage systems. Every scope is executed to municipal standards and coordinated directly with your engineers and inspectors.",
     ],
     servicesHeading: "Subdivision Site Servicing — What We Install",
@@ -525,7 +522,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "As-built survey coordination",
     ],
     ctaParagraph:
-      "Developing a residential or mixed-use subdivision in Barrie, Innisfil, Orillia, or anywhere in Simcoe County? Ground Level Contracting provides free project consultations and competitive pricing for full subdivision site servicing packages.",
+      "Developing a residential or mixed-use subdivision in Barrie, Orillia, or anywhere in Simcoe County? Ground Level Contracting provides free project consultations and competitive pricing for full subdivision site servicing packages.",
     ctaParagraphB: "Get in touch early — site servicing planning starts well before ground break.",
     ctaButtonLabel: "Get a Site Servicing Quote",
   },
@@ -537,7 +534,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
     h1Accent: "Barrie, Orillia & Simcoe County",
     h2: "Large-Scale Earth Movement Done Efficiently, Accurately, and On Schedule",
     heroLead:
-      "When a project calls for moving a lot of earth fast and precisely, Ground Level Contracting brings the equipment fleet and experienced operators to get it done. We serve commercial developers, subdivision builders, industrial clients, and municipalities requiring bulk earthworks across Barrie, Orillia, Wasaga Beach, Innisfil, and all of Simcoe County.",
+      "When a project calls for moving a lot of earth fast and precisely, Ground Level Contracting brings the equipment fleet and experienced operators to get it done. We serve commercial developers, subdivision builders, industrial clients, and municipalities requiring bulk earthworks across Barrie, Orillia, and all of Simcoe County.",
     heroMore: [
       "Our earthworks capability covers site stripping, cut-and-fill operations, bulk excavation, subgrade preparation, material haulage, and engineered fill placement. Every earthworks project is completed with grade control and documented compaction — because what we build on top depends entirely on what we do below.",
     ],
@@ -553,7 +550,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Erosion and sediment control installation",
     ],
     ctaParagraph:
-      "Planning a large earthworks scope in Barrie, Orillia, Wasaga Beach, or across Simcoe County? Ground Level Contracting offers free project consultations and equipment-capacity quotes. Contact us to discuss your timeline, volume requirements, and site conditions.",
+      "Planning a large earthworks scope in Barrie, Orillia, or across Simcoe County? Ground Level Contracting offers free project consultations and equipment-capacity quotes. Contact us to discuss your timeline, volume requirements, and site conditions.",
     ctaButtonLabel: "Request a Free Quote",
   },
   "commercial-municipal-foundation-work": {
@@ -580,7 +577,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Prequalified contractor for bid submissions — bonding and insurance documentation available",
     ],
     ctaParagraph:
-      "Working on a commercial or municipal project in Barrie, Orillia, Wasaga Beach, or Simcoe County? Ground Level Contracting is available for tender packages, prequalification submissions, and direct sub-contract discussions.",
+      "Working on a commercial or municipal project in Barrie, Orillia, or Simcoe County? Ground Level Contracting is available for tender packages, prequalification submissions, and direct sub-contract discussions.",
     ctaParagraphB: "Contact our commercial project team to discuss scope, capacity, and scheduling.",
     ctaButtonLabel: "Contact Our Commercial Team",
   },
@@ -594,7 +591,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
     heroLead:
       "Foundation movement, settlement, cracking, or inadequate bearing capacity isn't something you patch and hope for the best. It needs to be assessed properly and fixed correctly.",
     heroMore: [
-      "Ground Level Contracting provides foundation repair and underpinning services for residential, commercial, industrial, and heritage buildings across Barrie, Orillia, Innisfil, Wasaga Beach, and Simcoe County.",
+      "Ground Level Contracting provides foundation repair and underpinning services for residential, commercial, industrial, and heritage buildings across Barrie, Orillia, and Simcoe County.",
       "We work from a structural engineering assessment to design and execute the right repair method for your situation — whether that's mass concrete underpinning, a beam-and-base system, mini-pile solutions, or helical pier installation. Every repair is documented and signed off by the project engineer.",
     ],
     servicesHeading: "Foundation Repair & Underpinning Services",
@@ -623,7 +620,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
     heroLead:
       "Not every foundation situation fits a standard approach. Unstable soils, high groundwater, adjacency to existing structures, tight site constraints, or unusual load requirements all call for engineering-based solutions that go beyond what a standard forming crew is equipped to handle.",
     heroMore: [
-      "Ground Level Contracting works alongside structural engineers and geotechnical consultants to design and install the right deep or complex foundation solution for challenging conditions in Barrie, Orillia, Innisfil, Wasaga Beach, and across Simcoe County.",
+      "Ground Level Contracting works alongside structural engineers and geotechnical consultants to design and install the right deep or complex foundation solution for challenging conditions in Barrie, Orillia, and across Simcoe County.",
       "From helical piles and grade beams to temporary shoring systems and engineered deep foundations — we execute the plan your engineer designs.",
     ],
     servicesHeading: "Engineering-Based Foundation Solutions We Install",

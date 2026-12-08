@@ -210,7 +210,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       {
         heading: "Regional coverage",
         paragraphs: [
-          "Ground Level Contracting supports commercial lots and industrial yards across Barrie, Orillia, Innisfil, Wasaga Beach, and Simcoe County with GPS-tracked service options where required.",
+          "Ground Level Contracting supports commercial lots and industrial yards across Barrie, Orillia, and Simcoe County with GPS-tracked service options where required.",
         ],
       },
     ],
@@ -264,7 +264,7 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       },
       {
         q: "What regions does GLC serve for foundations work?",
-        a: "Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County commercial and institutional sites.",
+        a: "Barrie, Orillia, and Simcoe County commercial and institutional sites.",
       },
     ],
   },

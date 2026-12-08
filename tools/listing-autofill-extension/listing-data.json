@@ -24,9 +24,9 @@
     "Full address (single line)": "PO BOX 193 STN Main, Barrie, ON L4M 4T2",
     "Website": "https://groundlevelcontracting.ca",
     "Short description (~150 chars)": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations…",
-    "Medium description (~300 chars)": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates.",
-    "Long description (~500 chars)": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites.",
-    "Service areas": "Barrie, Midland, Orillia, Innisfil, Wasaga Beach, Simcoe County"
+    "Medium description (~300 chars)": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates.",
+    "Long description (~500 chars)": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites.",
+    "Service areas": "Barrie, Orillia, Simcoe County"
   },
   "autofill": {
     "businessName": "Ground Level Contracting",
@@ -42,16 +42,16 @@
     "fullAddress": "PO BOX 193 STN Main, Barrie, ON L4M 4T2",
     "website": "https://groundlevelcontracting.ca",
     "descriptionShort": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations…",
-    "descriptionMedium": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates.",
-    "descriptionLong": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites.",
-    "serviceAreas": "Barrie, Midland, Orillia, Innisfil, Wasaga Beach, Simcoe County",
+    "descriptionMedium": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates.",
+    "descriptionLong": "Ground Level Contracting — From Concept to Creation. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates. Utility-aware digging, survey-tied grades, disciplined spoils handling, and schedule-critical mobilization for contractors, developers, and institutional sites.",
+    "serviceAreas": "Barrie, Orillia, Simcoe County",
     "primaryCategory": "Excavating contractor"
   },
   "steps": [
     "Open the signup URL below and create or claim a listing.",
     "Paste NAP from the field table exactly.",
     "Pick the suggested category closest to your services.",
-    "Add service areas: Barrie, Midland, Orillia, Innisfil, Wasaga Beach, Simcoe County."
+    "Add service areas: Barrie, Orillia, Simcoe County."
   ],
   "images": [
     "https://groundlevelcontracting.ca/images/services/Excavation/excavation-016.jpg",
@@ -67,10 +67,7 @@
   ],
   "serviceAreas": [
     "Barrie",
-    "Midland",
     "Orillia",
-    "Innisfil",
-    "Wasaga Beach",
     "Simcoe County"
   ],
   "deepLinks": [

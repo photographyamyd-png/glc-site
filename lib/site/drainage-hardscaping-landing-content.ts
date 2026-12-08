@@ -15,7 +15,7 @@ export const DRAINAGE_LANDING_SEO = {
   ogTitle:
     "Drainage Solutions — Barrie & Simcoe County | Ground Level Contracting",
   ogDescription:
-    "Stop ponding and basement symptoms with engineered surface and subsurface drainage — french drains, catch basins, culvert runs, and grades tied to storm. Serving Barrie, Orillia, Wasaga Beach, Innisfil & Simcoe County.",
+    "Stop ponding and basement symptoms with engineered surface and subsurface drainage — french drains, catch basins, culvert runs, and grades tied to storm. Serving Barrie, Orillia & Simcoe County.",
   twitterTitle: "Drainage Solutions — Barrie & Simcoe County | Ground Level Contracting",
   twitterDescription:
     "Culverts, french drains, catch basins, and grading corrections for dry foundations and pavements. Barrie, Orillia & Simcoe County.",
@@ -41,8 +41,8 @@ export const DRAINAGE_IMAGE_ALTS: Record<string, string> = {
     "Exterior weeping tile replacement Simcoe County perforated pipe gravel bedding foundation drainage",
   "04": "Interior drain tile installation Orillia Ontario basement waterproofing sump pit",
   "05": "French drain installation yard drainage Barrie Ontario perforated pipe gravel trench",
-  "06": "Catch basin installation surface drainage Wasaga Beach Ontario",
-  "07": "Corrective grading drainage solution Innisfil Ontario sloped property",
+  "06": "Catch basin installation surface drainage Barrie Ontario",
+  "07": "Corrective grading drainage solution Orillia Ontario sloped property",
   "08": "Site drainage design sloped property Simcoe County Ontario surface and subsurface",
   "09": "Clogged weeping tile replacement Barrie Ontario foundation drain perforated pipe",
   "10": "Armour stone retaining wall Barrie Ontario natural limestone no-mortar construction",
@@ -51,19 +51,19 @@ export const DRAINAGE_IMAGE_ALTS: Record<string, string> = {
   "13": "Tiered retaining wall with interlock patio Barrie Ontario hardscaping integration",
   "14": "Engineered retaining wall sloped property Simcoe County geogrid reinforced",
   "15": "Retaining wall drainage backfill crushed stone weep holes Barrie Ontario",
-  "16": "Waterfront armour stone wall Innisfil Ontario Lake Simcoe shoreline protection",
-  "17": "Concrete retaining wall residential Wasaga Beach Ontario",
+  "16": "Waterfront armour stone wall Lake Simcoe shoreline protection, Simcoe County",
+  "17": "Concrete retaining wall residential Barrie Ontario",
   "18": "Interlock patio installation Barrie Ontario Unilock paving stone",
   "19": "Natural stone flagstone patio Orillia Simcoe County outdoor living",
   "20": "Exposed aggregate driveway Barrie Ontario concrete residential",
-  "21": "Interlock driveway installation Innisfil Ontario paving stone",
+  "21": "Interlock driveway installation Orillia Ontario paving stone",
   "22": "Stamped concrete patio Barrie Ontario outdoor living",
   "23": "Natural stone steps front entrance Simcoe County hardscaping",
   "24": "Armour stone steps walkway Barrie Ontario hardscaping feature",
   "25": "Lakeside hardscaping landscaping drainage retaining wall Simcoe County Ontario",
   "26": "Sloped property hardscape landscape drainage integration Barrie Ontario",
   "27": "High-end outdoor living space hardscaping landscaping Barrie Ontario patio retaining wall",
-  "28": "Drainage retaining wall landscaping integration luxury property Innisfil Ontario",
+  "28": "Drainage retaining wall landscaping integration luxury property Simcoe County Ontario",
 };
 
 /** Section P + numeric fallback to existing repo naming (drainage-hardscaping-NNN.jpg). */
@@ -158,7 +158,7 @@ export const DRAINAGE_SEO_BASEMENT = {
     {
       summary: "Soil saturation and infiltration",
       paragraphs: [
-        "Clay-heavy profiles near Barrie hold pore pressure longer than sandier strips toward Wasaga; seasonal highs change how quickly subsurface drains must pull water away from footings.",
+        "Clay-heavy profiles near Barrie hold pore pressure longer than sandier strips elsewhere in the county; seasonal highs change how quickly subsurface drains must pull water away from footings.",
         "Saturation rates inform trench depth, stone volume, and whether interceptors belong upgradient of the structure. Geotechnical input and OBC exposure assumptions govern design — we execute to that brief.",
       ],
     },
@@ -224,7 +224,7 @@ export const DRAINAGE_INTRO_EXPAND = `The 3/4" clear stone going into your frenc
 
 Many homeowners searching for a landscaping company in Barrie or Simcoe County discover that what they actually need first is a drainage solution. We approach every inquiry that way: drainage informs the grade, the grade defines the hardscape, and the hardscape creates the canvas for the landscape.
 
-We serve Barrie, Orillia, Wasaga Beach, Innisfil, Angus, Springwater, Oro-Medonte, New Tecumseth, and surrounding communities throughout Simcoe County and Central Ontario.
+We serve Barrie, Orillia, Angus, Springwater, Oro-Medonte, New Tecumseth, and surrounding communities throughout Simcoe County and Central Ontario.
 
 Whether your project starts with a drainage problem or a design vision, it ends with a permanent solution.`;
 
@@ -368,7 +368,7 @@ export const DRAINAGE_SITE_DRAINAGE = {
     "Ground Level Contracting designs drainage for surface flow, subsurface movement, and outlet strategy in one engineered plan.",
     "We install french drains, swales, catch basins, channel drains, and grading that stop pooling, erosion, and uncontrolled runoff.",
     "When drainage pairs with hardscape or landscape, we design it in from the start — not bolted on later.",
-    "Across Barrie, Wasaga Beach, Innisfil, and rural Simcoe County we match soil, frost, clay, and municipal standards to what survives a full winter cycle.",
+    "Across Barrie, Orillia and rural Simcoe County we match soil, frost, clay, and municipal standards to what survives a full winter cycle.",
   ] as const,
   whatsIncludedHeader: "What's Included in a Custom Drainage Design:",
   whatsIncluded: [
@@ -546,7 +546,7 @@ export const DRAINAGE_INTEGRATION = {
   h2: "Hardscape & Landscape Integration — Drainage-First Design for Lakeside, High-Grade & High-End Properties",
   visibleParas: [
     `Not every property is a flat, easy build.`,
-    `Some of the most striking properties in Simcoe County — lakefront homes on Lake Simcoe, hillside properties in Oro-Medonte, sloped rural lots near Wasaga Beach and Innisfil — present real engineering and design challenges. These are the projects we approach with the most enthusiasm.`,
+    `Some of the most striking properties in Simcoe County — lakefront homes on Lake Simcoe, hillside properties in Oro-Medonte, sloped rural lots across Simcoe County — present real engineering and design challenges. These are the projects we approach with the most enthusiasm.`,
     `When a site has significant grade changes, drainage complexity, or waterfront conditions, the integration of drainage systems, retaining walls, terraced hardscaping, and planting zones must be designed as a single cohesive system — not assembled from separate contractor scopes that don't communicate with each other.`,
   ],
   listLeadIn: "What We Deliver on Challenging Properties:",
@@ -610,7 +610,7 @@ export const DRAINAGE_WHY_CHOOSE = {
       summary: "Simcoe County soils and topography — experience that changes what we specify.",
       expandTrigger: "Read more →",
       bodyParas: [
-        "Clay near Barrie, sandier profiles toward Wasaga, rocky till in Oro-Medonte — each responds differently under footings and to drainage fixes.",
+        "Clay near Barrie, sandier profiles elsewhere in the county, rocky till in Oro-Medonte — each responds differently under footings and to drainage fixes.",
         "We have worked lakefront to hillside across that range, and that history changes what we specify and how we phase work.",
       ] as const,
     },
@@ -717,16 +717,14 @@ export const DRAINAGE_SERVICE_AREAS = {
   primaryHeading: "Primary Service Areas",
   primary: [
     { city: "Barrie, Ontario", note: "Full service. All drainage, hardscaping, and landscaping services." },
-    { city: "Innisfil, Ontario", note: "Residential, lakefront, and waterfront properties." },
     { city: "Orillia, Ontario", note: "Drainage, retaining walls, interlock, and hardscaping." },
-    { city: "Wasaga Beach, Ontario", note: "Drainage and hardscaping in residential and cottage-area settings." },
     { city: "Angus / Essa Township", note: "Residential drainage and hardscaping services." },
     { city: "Springwater Township", note: "Rural residential drainage, hardscaping, and landscaping." },
     { city: "Oro-Medonte", note: "Lakeside, hillside, and rural estate properties." },
   ],
   extendedHeading: "Extended Service Areas",
   extendedInline:
-    "New Tecumseth / Alliston, Midland & Penetanguishene, Bradford West Gwillimbury, Collingwood & The Blue Mountains, Ramara & surrounding Simcoe County townships",
+    "New Tecumseth / Alliston, Penetanguishene, Bradford West Gwillimbury, Collingwood & The Blue Mountains, Ramara & surrounding Simcoe County townships",
   lakesideParas: [
     "We work lakefront and seasonal properties across Lake Simcoe, Kempenfelt Bay, and the cottage belt.",
     "Shoreline armour stone, seasonal drainage, and hardscape plus landscape on steep lake grades stay in our wheelhouse.",
@@ -789,7 +787,7 @@ export const DRAINAGE_FAQ = {
     {
       q: "What areas do you serve for drainage, hardscaping and landscaping?",
       aParas: [
-        "We cover Barrie, Orillia, Wasaga Beach, Innisfil, Angus, Springwater, Oro-Medonte, New Tecumseth, Midland, Penetanguishene, Bradford West Gwillimbury, and nearby Central Ontario townships.",
+        "We cover Barrie, Orillia, Angus, Springwater, Oro-Medonte, New Tecumseth, Penetanguishene, Bradford West Gwillimbury, and nearby Central Ontario townships.",
         "Unsure on your address? Call or request a quote and we will confirm coverage.",
       ],
     },
@@ -853,7 +851,7 @@ export const DRAINAGE_FINAL_CTA = {
   line1: "Stop the Water. Fix the Grade.",
   line2: "Build Something Exceptional.",
   subParas: [
-    "Complete drainage, hardscaping, and landscaping for Barrie, Orillia, Simcoe County, Wasaga Beach, and Innisfil.",
+    "Complete drainage, hardscaping, and landscaping for Barrie, Orillia and Simcoe County.",
     "Every project starts with a free site assessment and a written quote.",
   ],
   ctaPrimary: "Request a Drainage Assessment",

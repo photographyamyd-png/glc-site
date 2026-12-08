@@ -197,7 +197,7 @@ export const COMMERCIAL_SNOW_VALUE_PROP = {
     "Ground Level Contracting is Simcoe County's dedicated commercial snow and ice contractor — retail to industrial, SLA-backed, GPS-verified. We specialize exclusively in commercial operations, not residential routes.",
   detailsSummary: "Read the full commercial positioning statement",
   paragraphs: [
-    "Ground Level Contracting is Simcoe County's dedicated commercial snow removal and ice management contractor, serving businesses in Barrie, Orillia, Innisfil, Wasaga Beach, and throughout the region. Unlike competitors who divide their attention between residential driveways and commercial accounts, we specialize exclusively in commercial, industrial, and institutional snow removal—from retail plazas and office complexes to warehouses, distribution centres, and manufacturing facilities.",
+    "Ground Level Contracting is Simcoe County's dedicated commercial snow removal and ice management contractor, serving businesses in Barrie, Orillia, and throughout the region. Unlike competitors who divide their attention between residential driveways and commercial accounts, we specialize exclusively in commercial, industrial, and institutional snow removal—from retail plazas and office complexes to warehouses, distribution centres, and manufacturing facilities.",
     "Our 24/7 emergency response team ensures your parking lots, loading docks, and access routes remain clear and operational for employees, customers, and incoming shipments—regardless of the hour or the severity of the storm. Every service is backed by written service level agreements, GPS-verified completion records, and comprehensive commercial liability coverage.",
     "Business operations cannot afford a snow removal contractor who shows up when it's convenient. With Ground Level Contracting, your Simcoe County commercial property receives guaranteed response times, industrial-grade equipment, and the accountability of a formal SLA—not a verbal commitment.",
   ],
@@ -588,20 +588,15 @@ export const COMMERCIAL_SNOW_CONTRACTS = {
 
 export const COMMERCIAL_SNOW_SERVICE_AREA = {
   visibleLede:
-    "Commercial dispatch across Barrie, Orillia, Innisfil, Wasaga Beach, and Simcoe County — centralized reporting and consistent SLAs for regional portfolios.",
+    "Commercial dispatch across Barrie, Orillia, and Simcoe County — centralized reporting and consistent SLAs for regional portfolios.",
   h2: "Serving Commercial Properties Throughout Barrie, Orillia and Simcoe County",
   paragraphs: [
     "Our commercial snow removal operations are headquartered to support fast dispatch across Barrie and surrounding Simcoe County business corridors.",
     "Orillia and lake-country commercial zones receive the same SLA discipline and equipment standards as core Barrie accounts.",
-    "Innisfil and growth-corridor properties benefit from route designs that account for commuter timing and retail peaks.",
-    "Wasaga Beach and seasonal commercial footprints receive scoped programs that align ice management with tourism and access patterns.",
   ],
   links: [
     { label: "commercial snow removal in Barrie", href: "/locations/commercial-snow-removal-barrie-ontario/" },
     { label: "serving Orillia businesses", href: "/locations/commercial-snow-removal-orillia-ontario/" },
-    { label: "Innisfil commercial properties", href: "/locations/commercial-snow-removal-innisfil-ontario/" },
-    { label: "Wasaga Beach business snow services", href: "/locations/commercial-snow-removal-wasaga-beach-ontario/" },
-    { label: "Midland commercial snow plowing", href: "/locations/commercial-snow-removal-midland-ontario/" },
     { label: "throughout Simcoe County", href: "/locations/commercial-snow-removal-simcoe-county/" },
   ],
   figureAriaLabel:

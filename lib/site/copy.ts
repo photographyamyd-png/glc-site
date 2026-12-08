@@ -213,7 +213,7 @@ export const SERVICE_PAGE_CHROME = {
   heroEyebrow: "Service overview",
   commercialOnlyLine: "Built exclusively for commercial operators across Simcoe County.",
   serviceCoverageEyebrow: "Service Coverage",
-  coverageTags: ["Barrie", "Midland", "Orillia", "Simcoe County"] as const,
+  coverageTags: ["Barrie", "Orillia", "Simcoe County"] as const,
   requestDispatchFallback: "Request Dispatch",
   snowHubSecondaryCta: "Open Snow Hub Section",
   viewServiceScopeCta: "View service scope",
@@ -242,9 +242,9 @@ export const SERVICE_PAGE_CHROME = {
   serviceAreaEyebrow: "Service area",
   serviceAreaHeading: "Barrie and Simcoe County coverage",
   serviceAreaBody:
-    "Ground Level Contracting serves Barrie, Midland, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.",
+    "Ground Level Contracting serves Barrie, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.",
   coverageListEyebrow: "Coverage list",
-  coveragePlaces: ["Barrie", "Midland", "Orillia", "Innisfil", "Wasaga Beach", "Simcoe County"] as const,
+  coveragePlaces: ["Barrie", "Orillia", "Simcoe County"] as const,
   relatedEyebrow: "Related services",
   relatedHeading: "Related service lines",
   requestVisitEyebrow: "Request site visit",
@@ -259,7 +259,7 @@ export const HOME_COPY: HomeCopy = {
     eyebrow: "Commercial Excavation & Civil Infrastructure",
     titleLines: ["From", "Concept", "To Creation"],
     lede:
-      "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure exclusively for commercial project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County.",
+      "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure exclusively for commercial project managers and site supervisors across Barrie, Orillia, and Simcoe County.",
     primaryCta: { label: "Request a Quote", href: PHONE_HREF },
     secondaryCta: { label: "View Services", href: "/#services" },
     stats: [
@@ -267,7 +267,7 @@ export const HOME_COPY: HomeCopy = {
       { value: "500+", label: "Commercial Projects Completed" },
     ],
     coverageLabel: "Service Coverage",
-    coverageTags: ["Barrie", "Midland", "Orillia", "Simcoe County"],
+    coverageTags: ["Barrie", "Orillia", "Simcoe County"],
     serviceBarTitles: [
       "Excavation & Site Prep",
       "Site Prep & Grading",
@@ -280,7 +280,7 @@ export const HOME_COPY: HomeCopy = {
   marquee: [
     "Commercial Excavation",
     "Barrie & Simcoe County",
-    "Midland & Orillia",
+    "Orillia",
     "Site Preparation",
     "Foundation Specialists",
     "Grading & Pad Prep",
@@ -293,13 +293,13 @@ export const HOME_COPY: HomeCopy = {
     heading: "The baseline we bring to",
     headingAccent: "every mobilization",
     intro:
-      "Track record our estimators and site supers use when they scope windows, crews, and equipment — across Barrie, Midland, Orillia, and Simcoe County.",
+      "Track record our estimators and site supers use when they scope windows, crews, and equipment — across Barrie, Orillia, and Simcoe County.",
   },
   accordion: {
     eyebrow: "What We Do",
     heading: "Six Core Service Lines",
     intro:
-      "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Midland, Orillia, and Simcoe County.",
+      "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Orillia, and Simcoe County.",
     cta: { label: "Request a Quote", href: PHONE_HREF },
   },
   positioning: {
@@ -313,7 +313,7 @@ export const HOME_COPY: HomeCopy = {
     eyebrow: "Who We Are",
     heading: "Built On Ground Level — Trusted From Below Up",
     body:
-      "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
+      "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
     credentials: [
       "Geotechnical Solutions — Complex site challenges",
       "On-Schedule Delivery — Built around your timeline",
@@ -328,7 +328,7 @@ export const HOME_COPY: HomeCopy = {
   stats: [
     { value: "15+", label: "Years of Experience", sub: "Field-proven expertise" },
     { value: "500+", label: "Projects Completed", sub: "Commercial builds" },
-    { value: "4 Areas", label: "Service Coverage", sub: "Barrie, Midland, Orillia & Simcoe" },
+    { value: "3 Areas", label: "Service Coverage", sub: "Barrie, Orillia & Simcoe" },
     { value: "100%", label: "Project Satisfaction", sub: "On time, every time" },
   ],
   why: {
@@ -381,12 +381,11 @@ export const HOME_COPY: HomeCopy = {
   },
   coverage: {
     eyebrow: "Service Territory",
-    heading: "Serving Barrie, Midland, Orillia & Simcoe County",
+    heading: "Serving Barrie, Orillia & Simcoe County",
     body:
-      "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Midland, Orillia, and Simcoe County — no extended mobilization delays.",
+      "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Orillia, and Simcoe County — no extended mobilization delays.",
     areas: [
       { label: "Barrie — Primary base & dispatch", href: "/locations/commercial-snow-removal-barrie-ontario/" },
-      { label: "Midland — Commercial & industrial sites", href: "/locations/commercial-snow-removal-midland-ontario/" },
       { label: "Orillia — Lake Country corridor", href: "/locations/commercial-snow-removal-orillia-ontario/" },
       { label: "Simcoe County — County-wide coverage", href: "/locations/commercial-snow-removal-simcoe-county/" },
     ],
@@ -404,7 +403,7 @@ export const HOME_COPY: HomeCopy = {
       {
         quote:
           "\"We brought them in on a challenging Simcoe County site with heavy rock. They diagnosed the issue, adjusted their approach same day, and kept us on schedule. Exactly who you want on complex ground.\"",
-        by: "Diane P., Site Supervisor — General Contractor, Midland",
+        by: "Diane P., Site Supervisor — General Contractor",
       },
       {
         quote:
@@ -433,7 +432,7 @@ export const HOME_COPY: HomeCopy = {
   ctaBand: {
     eyebrow: "Ready to Build?",
     heading: "Start With a Site Consultation",
-    sub: "Commercial projects across Barrie, Midland, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
+    sub: "Commercial projects across Barrie, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
     phoneLabel: "Call Direct",
     phone: { label: SITE.telephoneDisplay, href: PHONE_HREF },
     email: { label: "Email Us", href: `mailto:${SITE.email}` },
@@ -458,10 +457,10 @@ export const CORE_COPY: CorePageCopy = {
   contact: {
     eyebrow: "Ready to Build?",
     heading: "Start With a Site Consultation",
-    leadIntro: "Commercial projects across Barrie, Midland, Orillia, and Simcoe County.",
+    leadIntro: "Commercial projects across Barrie, Orillia, and Simcoe County.",
     leadClosing: "Affordable, reliable, satisfaction guaranteed.",
     lead:
-      "Commercial projects across Barrie, Midland, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
+      "Commercial projects across Barrie, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
     phoneHeading: "Call direct",
     emailHeading: "Email",
     phone: { label: SITE.telephoneDisplay, href: PHONE_HREF },
@@ -492,7 +491,7 @@ export const CORE_COPY: CorePageCopy = {
     heroLede:
       "Commercial excavation, grading, civil infrastructure, drainage, hauling, and snow operations for schedule-critical sites across Simcoe County.",
     lede:
-      "Commercial excavation, site grading, civil infrastructure, drainage, hauling, and winter snow operations — across Barrie, Midland, Orillia, and Simcoe County.",
+      "Commercial excavation, site grading, civil infrastructure, drainage, hauling, and winter snow operations — across Barrie, Orillia, and Simcoe County.",
     cardCtaLabel: SERVICE_CARD_LINK_LABEL,
     cardDescription:
       "Detailed scope, deliverables, and how we support PMs and site supers.",
@@ -568,7 +567,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       body: [
         "Serving contractors, developers & homeowners across all of Simcoe County with precision excavation and site preparation.",
         "Licensed, insured and locally trusted — delivering exceptional results on residential, commercial and industrial projects of all scales.",
-        "When your project demands precision, experience and reliable equipment, you need an excavation partner who knows the soils, topography and permit requirements of Simcoe County inside and out. We provide professional excavation and site preparation services across Barrie, Orillia, Wasaga Beach, Innisfil, Midland, Collingwood, Bradford and surrounding communities — handling everything from residential lot clearing and pool digs to large-scale commercial site prep and heavy civil grading.",
+        "When your project demands precision, experience and reliable equipment, you need an excavation partner who knows the soils, topography and permit requirements of Simcoe County inside and out. We provide professional excavation and site preparation services across Barrie, Orillia, Collingwood, Bradford and surrounding communities — handling everything from residential lot clearing and pool digs to large-scale commercial site prep and heavy civil grading.",
         "Whether you're a homeowner planning a new build, a custom home builder working a complex sloped lot, or a developer breaking ground on a multi-lot subdivision, our experienced operators and modern equipment fleet deliver the grading accuracy, compaction quality and project timelines your job demands.",
         "We operate under a strict standard of workmanship, safety and communication — because in this industry, the groundwork you lay at the start determines everything that gets built on top of it.",
       ],
@@ -629,7 +628,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We coordinate directly with engineers, developers and municipal inspectors to ensure every phase meets subdivision control requirements.",
         ],
         closing:
-          "Serving subdivision developers in Barrie, Innisfil, Bradford, Angus, Midland, Penetanguishene, Wasaga Beach and throughout Simcoe County.",
+          "Serving subdivision developers in Barrie, Bradford, Angus, Penetanguishene and throughout Simcoe County.",
       },
       {
         id: "custom-home-grading",
@@ -639,7 +638,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We handle complex topography including steep slopes, rock outcroppings, tight setbacks and finished grade coordination with retaining walls, pool decks, driveways and landscaping elements.",
         ],
         closing:
-          "Serving custom home builders and owners in Barrie, Collingwood, Wasaga Beach, Oro-Medonte, Springwater, Innisfil and throughout Simcoe County.",
+          "Serving custom home builders and owners in Barrie, Collingwood, Oro-Medonte, Springwater and throughout Simcoe County.",
       },
       {
         id: "pool-excavation",
@@ -648,7 +647,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "An inground pool starts with the right excavation — and in Simcoe County's varied soils, that means working with an operator who understands clay subsoil, high water tables and tight residential lots.",
           "Our pool excavation service includes precise depth control, side-slope stability, proper soil management and spoil removal so your pool contractor steps in to a clean, accurate dig.",
         ],
-        closing: "Pool excavation in Barrie, Innisfil, Wasaga Beach, Angus, Oro-Medonte, Orillia and surrounding Simcoe County areas.",
+        closing: "Pool excavation in Barrie, Angus, Oro-Medonte, Orillia and surrounding Simcoe County areas.",
       },
       {
         id: "trenching-utilities",
@@ -658,7 +657,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We provide trenching services across Simcoe County for water mains, sanitary sewer lines, storm drains, hydro conduit, gas line installations and communication ducts.",
         ],
         closing:
-          "Trenching for residential, commercial and municipal projects in Barrie, Orillia, Collingwood, Midland, Wasaga Beach, Innisfil, Bradford and across Simcoe County.",
+          "Trenching for residential, commercial and municipal projects in Barrie, Orillia, Collingwood, Bradford and across Simcoe County.",
       },
       {
         id: "site-preparation",
@@ -668,7 +667,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Our site prep services cover the full pre-construction scope: clearing, topsoil stripping, rough grading, subgrade preparation, compaction and drainage establishment.",
         ],
         closing:
-          "Full site preparation for developers, builders and GCs across Barrie, Orillia, Wasaga Beach, Innisfil, Angus, Midland, Penetanguishene and all of Simcoe County.",
+          "Full site preparation for developers, builders and GCs across Barrie, Orillia, Angus, Penetanguishene and all of Simcoe County.",
       },
       {
         id: "lot-land-clearing",
@@ -678,7 +677,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We provide complete lot and land clearing across Simcoe County, removing trees, stumps, brush, demolition debris, surface vegetation and organic materials.",
         ],
         closing:
-          "Lot clearing and land clearing for residential builders, landowners and developers in Barrie, Innisfil, Wasaga Beach, Oro-Medonte, Springwater, Midland, Bradford and throughout Simcoe County.",
+          "Lot clearing and land clearing for residential builders, landowners and developers in Barrie, Oro-Medonte, Springwater, Bradford and throughout Simcoe County.",
       },
       {
         id: "hydrovac-excavation",
@@ -688,7 +687,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Hydrovac is the industry standard for utility locating, slot trenching, daylighting buried pipes, exposing conduit and working in congested utility corridors.",
         ],
         closing:
-          "Hydrovac excavation across Barrie, Orillia, Wasaga Beach, Innisfil and Simcoe County for utility contractors, municipalities, arborists, engineers and general contractors.",
+          "Hydrovac excavation across Barrie, Orillia and Simcoe County for utility contractors, municipalities, arborists, engineers and general contractors.",
       },
       {
         id: "heavy-civil-site-prep",
@@ -698,7 +697,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We handle heavy civil site preparation projects across Simcoe County — including mass grading, road base preparation, parking lot sub-base, structural fill placement and large-scale drainage system installation.",
         ],
         closing:
-          "Heavy civil site prep for commercial, institutional and industrial projects in Barrie, Orillia, Angus, Bradford, Midland, Collingwood and across Simcoe County.",
+          "Heavy civil site prep for commercial, institutional and industrial projects in Barrie, Orillia, Angus, Bradford, Collingwood and across Simcoe County.",
       },
       {
         id: "backfilling-compaction",
@@ -708,7 +707,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Our service ensures every void, trench and excavated area is filled with the correct material, placed in proper lifts, and compacted to required density.",
         ],
         closing:
-          "Backfill and compaction for residential, commercial, municipal and industrial projects across Barrie, Orillia, Innisfil, Wasaga Beach and all of Simcoe County.",
+          "Backfill and compaction for residential, commercial, municipal and industrial projects across Barrie, Orillia and all of Simcoe County.",
       },
       {
         id: "final-subgrade-lot-grading",
@@ -718,13 +717,13 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Our team reads grading plans, works to survey benchmarks, and delivers precise finished grades that pass the first time.",
         ],
         closing:
-          "Final lot grading and subgrade preparation across Barrie, Orillia, Innisfil, Wasaga Beach, Angus, Midland, Bradford, Springwater, Oro-Medonte and all of Simcoe County.",
+          "Final lot grading and subgrade preparation across Barrie, Orillia, Angus, Bradford, Springwater, Oro-Medonte and all of Simcoe County.",
       },
     ],
     faq: [
       { q: "How much does excavation cost in Barrie, Ontario?", a: "Excavation costs in Barrie vary by scope, soil, access, depth, and export volume. We provide free on-site estimates with transparent pricing for commercial and institutional sites." },
       { q: "Do you provide excavation in Orillia?", a: "Yes — we serve Orillia commercial, industrial, and institutional projects with full excavation and site preparation scope, including trenching, footing digs, and survey-tied grading." },
-      { q: "Do you serve areas outside of Barrie?", a: "Yes — we operate throughout Simcoe County including Orillia, Wasaga Beach, Innisfil, Collingwood, Midland, and surrounding communities." },
+      { q: "Do you serve areas outside of Barrie?", a: "Yes — we operate throughout Simcoe County including Orillia, Collingwood, and surrounding communities." },
       { q: "Are you licensed and insured for excavation work in Ontario?", a: "Yes. We are fully licensed, insured, and compliant with Ontario excavation and grading requirements." },
       { q: "How far in advance do I need to book?", a: "Lead times vary by season; spring through fall is busiest. Contact us 3–6 weeks ahead where possible." },
       { q: "What is the difference between rough grading and final grading?", a: "Rough grading sets base elevations. Final grading brings the lot to permit-ready finished grades for drainage and landscaping." },
@@ -749,9 +748,9 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
     },
   },
   "site-preparation-grading": {
-    seoTitle: "Commercial Site Grading & Pad Prep | Barrie, Midland, Orillia | GLC",
+    seoTitle: "Commercial Site Grading & Pad Prep | Barrie, Orillia | GLC",
     seoDescription:
-      "The foundation of a perfect site is level — commercial grading, laser and GPS finish, and build-ready pads across Barrie, Midland, Orillia, and Simcoe County. Start your grading project.",
+      "The foundation of a perfect site is level — commercial grading, laser and GPS finish, and build-ready pads across Barrie, Orillia, and Simcoe County. Start your grading project.",
     hero: {
       breadcrumbParent: "Services",
       titleBefore: "Site Preparation",
@@ -760,7 +759,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
         "Rough and fine grading, structural fills, and building pad preparation tied to survey, geotech, and civil IFC.",
       body: [
         "We translate civil drawings into field grades that concrete, utility, and paving crews can trust — managing moisture, compaction, and spoils so your schedule is not lost to re-work.",
-        "From mass grading through GPS or laser finish work, our operators coordinate inspection holds across Barrie, Midland, Orillia, and Simcoe County.",
+        "From mass grading through GPS or laser finish work, our operators coordinate inspection holds across Barrie, Orillia, and Simcoe County.",
       ],
     },
     hubStats: [
@@ -813,7 +812,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       { q: "Can you work directly from our civil 3D model or GPS files?", a: "Yes — with control points and current model issues, we align machine guidance and field checks to reduce rework." },
       { q: "How do you handle unsuitable soils discovered during grading?", a: "We isolate soft zones, document extents, and execute geotech-directed undercuts or replacement before continuing." },
       { q: "Do you coordinate compaction testing?", a: "We stage lifts and notify testing firms so results reflect real production moisture and compaction." },
-      { q: "What regions do you cover for grading scope?", a: "Barrie, Midland, Orillia, and Simcoe County for commercial sites requiring disciplined earthwork." },
+      { q: "What regions do you cover for grading scope?", a: "Barrie, Orillia, and Simcoe County for commercial sites requiring disciplined earthwork." },
     ],
     ctaOverride: {
       heading: "Book a grading walkthrough",
@@ -825,7 +824,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       gradingLane: {
         displayH1: "The Foundation of a Perfect Site is Level.",
         heroKeywordLine:
-          "Commercial site grading, pad prep, laser and GPS finish — Barrie, Midland, Orillia, and Simcoe County.",
+          "Commercial site grading, pad prep, laser and GPS finish — Barrie, Orillia, and Simcoe County.",
         painHeading: "Poor grading is a hidden tax on your build.",
         painIntro:
           "Wrong cross-slopes and low points steer runoff toward foundations, loading doors, and finished paving. Wasted fall on a tight lot can erase parking stalls, yard storage, and usable setbacks — then trades burn hours shimming to fake grades that were never true.",
@@ -876,7 +875,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
   "foundations-civil-infrastructure": {
     seoTitle: "Foundations & Civil Infrastructure | Barrie, Simcoe County",
     seoDescription:
-      "Commercial & civil foundation contractor serving Barrie, Orillia, Innisfil & Simcoe County. Excavation, forming, site servicing & underpinning. Get a quote.",
+      "Commercial & civil foundation contractor serving Barrie, Orillia & Simcoe County. Excavation, forming, site servicing & underpinning. Get a quote.",
     hero: {
       breadcrumbParent: "Services",
       titleBefore: "Commercial Foundation & Civil Infrastructure Excavation —",
@@ -885,7 +884,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
         "IFC-driven footing trenches, frost walls, shoring, site servicing, and structural backfill for commercial GCs, developers, and consultants across Simcoe County.",
       body: [
         "Ground Level excavates to structural drawings with tight tolerances for footings, elevator pits, and mechanical trenches. We coordinate penetrations and backfill schedules with your structural and MEP trades so concrete, steel, and underground scopes stay on schedule.",
-        "From site servicing to storm and sanitary laterals, we install the underground infrastructure your build depends on — documented, compacted, and inspection-ready across Barrie, Midland, Orillia, and Simcoe County.",
+        "From site servicing to storm and sanitary laterals, we install the underground infrastructure your build depends on — documented, compacted, and inspection-ready across Barrie, Orillia, and Simcoe County.",
       ],
     },
     hubStats: [
@@ -941,7 +940,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       { q: "Can you work directly from structural IFC drawings?", a: "Yes. We plan dig, trench, and backfill from the latest IFC issue, RFIs, and geotech reports." },
       { q: "How do you manage inspection holds?", a: "We coordinate windows, keep trenches accessible, and stage lifts for required testing." },
       { q: "Do you provide documentation for consultants and owners?", a: "Yes. Elevation records, photos, and as-built notes can be organized for turnover traceability." },
-      { q: "What regions do you serve?", a: "Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County." },
+      { q: "What regions do you serve?", a: "Barrie, Orillia, and Simcoe County." },
     ],
     ctaOverride: {
       heading: "Book a foundations walkthrough",
@@ -962,7 +961,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
   "drainage-hardscaping": {
     seoTitle: "Drainage & Hardscaping | Ground Level Contracting",
     seoDescription:
-      "Drainage & Hardscaping — commercial excavation and civil services for Barrie, Midland, Orillia, and Simcoe County.",
+      "Drainage & Hardscaping — commercial excavation and civil services for Barrie, Orillia, and Simcoe County.",
     hero: {
       breadcrumbParent: "Services",
       titleBefore: "Drainage &",
@@ -970,7 +969,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       lede: "Surface grading, storm infrastructure, and hardscape prep for commercial lots and exteriors.",
       body: [
         "We establish positive drainage away from structures, install catch basins and storm pipe runs, and prepare subgrades for pavers, asphalt, and retaining walls.",
-        "Armor stone, interlock, and segmental retaining walls are supported by proper excavation, geotextile, and drainage detail — executed to engineer drawings across Barrie, Midland, Orillia, and Simcoe County.",
+        "Armor stone, interlock, and segmental retaining walls are supported by proper excavation, geotextile, and drainage detail — executed to engineer drawings across Barrie, Orillia, and Simcoe County.",
       ],
     },
     hubStats: [
@@ -1023,7 +1022,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       { q: "Can you tie into existing municipal storm?", a: "Yes — we coordinate depths, easements, and connection details with your civil engineer and municipality." },
       { q: "Do you install geotextile and drainage aggregate?", a: "We place separation fabrics, clear stone, and drainage layers per specification." },
       { q: "How do you protect adjacent pavement during trenching?", a: "We saw-cut, support, and backfill carefully at interfaces; staging plates when needed." },
-      { q: "What regions do you cover for drainage scope?", a: "Barrie, Midland, Orillia, and Simcoe County for commercial sites, plazas, and industrial yards." },
+      { q: "What regions do you cover for drainage scope?", a: "Barrie, Orillia, and Simcoe County for commercial sites, plazas, and industrial yards." },
     ],
     ctaOverride: {
       heading: "Book a drainage review",
@@ -1036,7 +1035,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
         eyebrow: "Field execution",
         title: "Drainage & hardscape integration",
         subtitle:
-          "Storm conveyance, wall drainage, and paver-ready subgrades sequenced for commercial sites across Barrie, Midland, Orillia, and Simcoe County.",
+          "Storm conveyance, wall drainage, and paver-ready subgrades sequenced for commercial sites across Barrie, Orillia, and Simcoe County.",
         imageAlt:
           "Commercial drainage and hardscape civil work catch basins trenching Simcoe County Ontario",
       },
@@ -1045,7 +1044,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
   "hauling-site-clearing-logistics": {
     seoTitle: "Demolition Hauling & Site Logistics | Barrie & Simcoe County | Ground Level Contracting",
     seoDescription:
-      "Professional hauling for demolition and active commercial sites — reliable truck windows, debris streams under control, and logistics that protect your schedule across Barrie, Midland, Orillia, and Simcoe County.",
+      "Professional hauling for demolition and active commercial sites — reliable truck windows, debris streams under control, and logistics that protect your schedule across Barrie, Orillia, and Simcoe County.",
     hero: {
       breadcrumbParent: "Services",
       titleBefore: "Clean Sites. Clear Timelines.",
@@ -1202,7 +1201,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       { q: "Can you haul to specific certified fills or tips?", a: "Yes — provide approved sources and tipping requirements; we route trucks and documentation accordingly." },
       { q: "Do you handle night or weekend loads?", a: "Where bylaws and site rules allow, we schedule off-hours hauling for critical path support." },
       { q: "Can you separate clean fill from contaminated spoils?", a: "We segregate streams per environmental plans and haul to the appropriate facilities." },
-      { q: "What coverage area do you haul in?", a: "Barrie, Midland, Orillia, and Simcoe County." },
+      { q: "What coverage area do you haul in?", a: "Barrie, Orillia, and Simcoe County." },
     ],
     ctaOverride: {
       heading: "Schedule your haul today",

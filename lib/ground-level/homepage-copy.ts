@@ -29,11 +29,11 @@ export const HERO = {
   titleLine2: "Concept",
   titleLine3: "To Creation",
   lede:
-    "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure for project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County.",
+    "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure for project managers and site supervisors across Barrie, Orillia, and Simcoe County.",
   primaryCta: "Request a Quote",
   secondaryCta: "View Services",
   stats: ["15+ Years of Field Experience", "500+ Commercial Projects Completed"] as const,
-  serviceCoverageLabel: "Service Coverage — Barrie, Midland, Orillia, Simcoe County",
+  serviceCoverageLabel: "Service Coverage — Barrie, Orillia, Simcoe County",
   serviceBarLabels: [
     "Excavation & Site Prep",
     "Site Prep & Grading",
@@ -47,7 +47,7 @@ export const HERO = {
 export const MARQUEE_PHRASES = [
   "Commercial Excavation",
   "Barrie & Simcoe County",
-  "Midland & Orillia",
+  "Orillia",
   "Site Preparation",
   "Foundation Specialists",
   "Grading & Pad Prep",
@@ -60,7 +60,7 @@ export const FEATURED_SERVICES = {
   eyebrow: "What We Do",
   heading: "Six Core / Service Lines",
   intro:
-    "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Midland, Orillia, and Simcoe County.",
+    "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Orillia, and Simcoe County.",
   cta: "Request a Quote",
 } as const;
 
@@ -74,7 +74,7 @@ export const ABOUT = {
   eyebrow: "Who We Are",
   heading: "Built On Ground Level — Trusted From Below Up",
   body:
-    "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
+    "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
   credentials: [
     "Geotechnical Solutions — Complex site challenges",
     "On-Schedule Delivery — Built around your timeline",
@@ -89,7 +89,7 @@ export const ABOUT = {
 export const STATS_LINES = [
   "15+ Years of Experience — Field-proven expertise",
   "500+ Projects Completed — Commercial builds",
-  "4 Areas Service Coverage — Barrie, Midland, Orillia & Simcoe",
+  "3 Areas Service Coverage — Barrie, Orillia & Simcoe",
   "100% Project Satisfaction — On time, every time",
 ] as const;
 
@@ -146,12 +146,11 @@ export const PROCESS = {
 
 export const COVERAGE = {
   eyebrow: "Service Territory",
-  heading: "Serving Barrie, Midland, Orillia & Simcoe County",
+  heading: "Serving Barrie, Orillia & Simcoe County",
   body:
-    "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Midland, Orillia, and Simcoe County — no extended mobilization delays.",
+    "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Orillia, and Simcoe County — no extended mobilization delays.",
   areas: [
     "Barrie — Primary base & dispatch",
-    "Midland — Commercial & industrial sites",
     "Orillia — Lake Country corridor",
     "Simcoe County — County-wide coverage",
   ] as const,
@@ -168,7 +167,7 @@ export const TESTIMONIALS = {
         "Mobilization was tight and the pad schedule did not have slack. Ground Level kept turnover predictable — clear handoffs, documented sign-off, and no surprises on scope.",
     },
     {
-      attribution: "Diane P., Site Supervisor — General Contractor, Midland",
+      attribution: "Diane P., Site Supervisor — General Contractor",
       quote:
         "We needed a crew that could read civil drawings and execute without babysitting. Communication from dispatch to the field was consistent, and the site stayed production-safe.",
     },
@@ -186,7 +185,7 @@ export const CTA_BAND = {
   /** Substring of `heading` rendered in `--y` for typographic contrast. */
   headingAccentKey: "Site Consultation",
   sub:
-    "Commercial projects across Barrie, Midland, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
+    "Commercial projects across Barrie, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
   phoneLabel: `Call Direct — ${PHONE_DISPLAY}`,
   emailCta: "Email Us",
 } as const;

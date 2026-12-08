@@ -326,7 +326,7 @@ function CoverageMapCandidate({ tone }: { tone: Tone }) {
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(300px,0.9fr)_minmax(0,1.1fr)] lg:items-center">
         <div className={`border border-[color:var(--g200)] border-l-[5px] border-l-[color:var(--y)] p-6 ${panelTone}`}>
           <p className="eyebrow text-[color:var(--y)]">Service territory</p>
-          <p className="mt-2 font-sans text-xl font-semibold uppercase">Barrie, Midland, Orillia, Simcoe County</p>
+          <p className="mt-2 font-sans text-xl font-semibold uppercase">Barrie, Orillia, Simcoe County</p>
           <ul className={`mt-4 space-y-2 text-sm ${tone === "light" ? "text-ink-muted" : "text-white/78"}`}>
             <li>Rapid dispatch lanes</li>
             <li>Commercial-first scheduling</li>

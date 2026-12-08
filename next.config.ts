@@ -78,6 +78,18 @@ const nextConfig: NextConfig = {
       out.push({ source: `/services/${slug}/`, destination, permanent: true });
     }
 
+    // Retired out-of-area location pages. Service area is Barrie, Orillia and Simcoe County only.
+    const retiredLocations: [string, string][] = [
+      ["commercial-snow-removal-innisfil-ontario", "/services/snow-removal/"],
+      ["commercial-snow-removal-wasaga-beach-ontario", "/services/snow-removal/"],
+      ["commercial-snow-removal-midland-ontario", "/services/snow-removal/"],
+      ["site-preparation-grading-midland-ontario", "/services/site-preparation-grading/"],
+    ];
+    for (const [slug, destination] of retiredLocations) {
+      out.push({ source: `/locations/${slug}`, destination, permanent: true });
+      out.push({ source: `/locations/${slug}/`, destination, permanent: true });
+    }
+
     return out;
   },
 };

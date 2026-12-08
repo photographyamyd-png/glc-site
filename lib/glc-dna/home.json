@@ -10,7 +10,7 @@
           "line3": "To Creation",
           "emphasizeLine": 2
         },
-        "lede": "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure for project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County.",
+        "lede": "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure for project managers and site supervisors across Barrie, Orillia, and Simcoe County.",
         "primaryCta": { "label": "Request a Quote", "href": "tel:+17056194902" },
         "secondaryCta": { "label": "View Services", "href": "/#services" },
         "stats": [
@@ -19,7 +19,7 @@
         ],
         "coverage": {
           "label": "Service Coverage",
-          "tags": ["Barrie", "Midland", "Orillia", "Simcoe County"]
+          "tags": ["Barrie", "Orillia", "Simcoe County"]
         },
         "serviceBarSlugTitles": [
           { "slug": "excavation-site-preparation", "title": "Excavation & Site Prep" },
@@ -37,7 +37,7 @@
         "items": [
           "Commercial Excavation",
           "Barrie & Simcoe County",
-          "Midland & Orillia",
+          "Orillia",
           "Site Preparation",
           "Foundation Specialists",
           "Grading & Pad Prep",
@@ -53,7 +53,7 @@
         "eyebrow": "What We Do",
         "headingLine1": "Six Core",
         "headingLine2": "Service Lines",
-        "intro": "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Midland, Orillia, and Simcoe County.",
+        "intro": "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Orillia, and Simcoe County.",
         "cta": { "label": "Request a Quote", "href": "tel:+17056194902" },
         "items": [
           {
@@ -96,7 +96,7 @@
         "headingBefore": "Built On ",
         "headingAccent": "Ground Level",
         "headingAfter": " — Trusted From Below Up",
-        "body": "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
+        "body": "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
         "credentials": [
           { "title": "Geotechnical Solutions", "sub": "Complex site challenges" },
           { "title": "On-Schedule Delivery", "sub": "Built around your timeline" },
@@ -117,7 +117,7 @@
         "eyebrow": "What We Do",
         "headingLine1": "Six Core",
         "headingLine2": "Service Lines",
-        "intro": "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Midland, Orillia, and Simcoe County."
+        "intro": "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Orillia, and Simcoe County."
       }
     },
     {
@@ -143,7 +143,7 @@
             "afterNumber": " Areas",
             "format": " Areas",
             "label": "Service Coverage",
-            "sub": "Barrie, Midland, Orillia & Simcoe"
+            "sub": "Barrie, Orillia & Simcoe"
           },
           {
             "target": 100,
@@ -227,12 +227,11 @@
       "props": {
         "eyebrow": "Service Territory",
         "headingBefore": "Serving ",
-        "headingEmphasis": "Barrie, Midland, Orillia & Simcoe County",
+        "headingEmphasis": "Barrie, Orillia & Simcoe County",
         "headingAfter": "",
-        "body": "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Midland, Orillia, and Simcoe County — no extended mobilization delays.",
+        "body": "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Orillia, and Simcoe County — no extended mobilization delays.",
         "areas": [
           { "name": "Barrie", "sub": "Primary base & dispatch" },
-          { "name": "Midland", "sub": "Commercial & industrial sites" },
           { "name": "Orillia", "sub": "Lake Country corridor" },
           { "name": "Simcoe County", "sub": "County-wide coverage" }
         ]
@@ -255,7 +254,7 @@
           {
             "quote": "We brought them in on a challenging Simcoe County site with heavy rock. They diagnosed the issue, adjusted their approach same day, and kept us on schedule. Exactly who you want on complex ground.",
             "name": "Diane P.",
-            "role": "Site Supervisor — General Contractor, Midland"
+            "role": "Site Supervisor — General Contractor"
           },
           {
             "quote": "Professional, communicative, and thorough. The drainage install was clean, documented properly, and the final grading passed inspection first time. Will be using Ground Level on all our Simcoe County projects going forward.",
@@ -272,7 +271,7 @@
         "headingLine1": "Start With a",
         "headingLine2": "Site ",
         "headingEmphasis": "Consultation",
-        "sub": "Commercial projects across Barrie, Midland, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
+        "sub": "Commercial projects across Barrie, Orillia, and Simcoe County. Affordable, reliable, satisfaction guaranteed.",
         "phoneLabel": "Call Direct",
         "phone": "(705) 619-4902",
         "phoneHref": "tel:+17056194902",

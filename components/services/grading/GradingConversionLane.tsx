@@ -70,7 +70,7 @@ export function GradingConversionLane({ service, related, detail }: Props) {
             </div>
             <p className="mt-6 eyebrow text-ink">Service coverage</p>
             <ul className="mt-3 flex flex-wrap gap-2" aria-label="Service coverage">
-              {["Barrie", "Midland", "Orillia", "Simcoe County"].map((tag) => (
+              {["Barrie", "Orillia", "Simcoe County"].map((tag) => (
                 <li key={tag} className="eyebrow border border-[color:var(--g200)] bg-white px-3 py-1.5 text-ink shadow-sm">
                   {tag}
                 </li>
@@ -241,13 +241,13 @@ export function GradingConversionLane({ service, related, detail }: Props) {
               <p className="eyebrow text-ink">Service area</p>
               <h2 className="mt-3 font-serif text-3xl font-bold uppercase tracking-tight text-ink sm:text-4xl">Barrie and Simcoe County coverage</h2>
               <p className="mt-[var(--s7)] text-[15px] leading-[1.72] text-ink sm:text-base">
-                Ground Level Contracting serves Barrie, Midland, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.
+                Ground Level Contracting serves Barrie, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.
               </p>
             </div>
             <div className="bespoke-surface panel-machined border border-[color:var(--g200)] bg-white p-5 sm:p-8">
               <p className="eyebrow text-ink-muted">Coverage list</p>
               <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {["Barrie", "Midland", "Orillia", "Innisfil", "Wasaga Beach", "Simcoe County"].map((place) => (
+                {["Barrie", "Orillia", "Simcoe County"].map((place) => (
                   <li key={place} className="text-[15px] leading-[1.72] text-ink sm:text-base">
                     {place}
                   </li>

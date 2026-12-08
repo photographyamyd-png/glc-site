@@ -28,7 +28,7 @@
     "postalCode": "L4M 4T2",
     "addressCountry": "CA"
   },
-  "areaServed": ["Barrie", "Midland", "Orillia", "Innisfil", "Wasaga Beach", "Simcoe County"],
+  "areaServed": ["Barrie", "Orillia", "Simcoe County"],
   "locale": "en-CA",
   "copyrightYear": 2026
 }

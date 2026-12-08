@@ -16,7 +16,7 @@ import navigation from "@/lib/glc-dna/navigation.json";
 import { CTA_BAND, EMAIL_MAILTO, PHONE_DISPLAY, PHONE_TEL } from "@/lib/ground-level/homepage-copy";
 
 const SERVICE_AREA_BODY =
-  "Ground Level Contracting serves Barrie, Midland, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.";
+  "Ground Level Contracting serves Barrie, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.";
 
 const HAULING_WHY_TITLES = ["Throughput", "Interfaces", "Dispatch clarity", "Site proof"] as const;
 
@@ -102,7 +102,7 @@ export function buildHaulingGlcDnaLaneProps(input: {
     primaryCta: { label: detail.ctaOverride.buttonLabel, href: "/contact/" },
     secondaryCta: { label: "View service scope", href: "#scope" },
     stats,
-    coverage: { label: "Service coverage", tags: ["Barrie", "Midland", "Orillia", "Simcoe County"] },
+    coverage: { label: "Service coverage", tags: ["Barrie", "Orillia", "Simcoe County"] },
     serviceBarSlugTitles: serviceBarFromNav(),
     parallaxBackgroundImage: heroImageSrc,
     sectionId: "overview",
@@ -252,10 +252,7 @@ export function buildHaulingGlcDnaLaneProps(input: {
     body: SERVICE_AREA_BODY,
     areas: [
       { name: "Barrie", sub: "Core dispatch" },
-      { name: "Midland", sub: "Commercial corridors" },
       { name: "Orillia", sub: "Urban interfaces" },
-      { name: "Innisfil", sub: "Growth corridors" },
-      { name: "Wasaga Beach", sub: "Seasonal demand" },
       { name: "Simcoe County", sub: "Regional reach" },
     ],
   };

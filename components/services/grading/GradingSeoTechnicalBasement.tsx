@@ -8,7 +8,7 @@ type Props = {
 };
 
 const SERVICE_AREA_BODY =
-  "Ground Level Contracting serves Barrie, Midland, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.";
+  "Ground Level Contracting serves Barrie, Orillia, and surrounding Simcoe County municipalities with commercial-focused dispatch and reliable field coordination.";
 
 /** Grading-only SEO basement — full keyword copy in DOM via details/summary. */
 export function GradingSeoTechnicalBasement({ detail }: Props) {

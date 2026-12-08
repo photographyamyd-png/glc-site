@@ -1,12 +1,12 @@
 {
   "utility": {
-    "locationLine": "Barrie • Midland • Orillia • Simcoe County",
+    "locationLine": "Barrie • Orillia • Simcoe County",
     "phoneDisplay": "(705) 619-4902",
     "phoneHref": "tel:+17056194902"
   },
   "utilityRotator": [
     "Available for Site Dispatch — Commercial Projects",
-    "Licensed & Insured — Barrie, Midland, Orillia & Simcoe County",
+    "Licensed & Insured — Barrie, Orillia & Simcoe County",
     "From Concept to Creation"
   ],
   "primary": [
@@ -17,7 +17,7 @@
   ],
   "megaMenu": {
     "kicker": "What we do",
-    "intro": "Six core service lines for commercial excavation, civil infrastructure, site logistics, and winter operations across Barrie, Midland, Orillia, and Simcoe County.",
+    "intro": "Six core service lines for commercial excavation, civil infrastructure, site logistics, and winter operations across Barrie, Orillia, and Simcoe County.",
     "viewAllHref": "/services/",
     "viewAllLabel": "View all services",
     "cards": [
@@ -67,7 +67,7 @@
         "title": "Snow Removal",
         "description": "Commercial plowing & salting",
         "gridTitle": ["Snow Removal", "Services"],
-        "gridDescription": "Commercial snow plowing, salting, and site management contracts for parking lots, roadways, and commercial properties across Barrie, Midland, Orillia, and Simcoe County."
+        "gridDescription": "Commercial snow plowing, salting, and site management contracts for parking lots, roadways, and commercial properties across Barrie, Orillia, and Simcoe County."
       }
     ]
   },
@@ -110,7 +110,7 @@
     ]
   },
   "footer": {
-    "tagline": "\"From Concept to Creation\" — excavation and civil infrastructure for commercial builds across Barrie, Midland, Orillia, and Simcoe County.",
+    "tagline": "\"From Concept to Creation\" — excavation and civil infrastructure for commercial builds across Barrie, Orillia, and Simcoe County.",
     "columns": [
       {
         "title": "Services",
@@ -156,7 +156,6 @@
         "title": "Coverage",
         "links": [
           { "label": "Barrie, ON", "href": "/locations/commercial-snow-removal-barrie-ontario/" },
-          { "label": "Midland", "href": "/locations/commercial-snow-removal-midland-ontario/" },
           { "label": "Orillia", "href": "/locations/commercial-snow-removal-orillia-ontario/" },
           { "label": "Simcoe County", "href": "/locations/commercial-snow-removal-simcoe-county/" }
         ]

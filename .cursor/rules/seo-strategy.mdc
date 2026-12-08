@@ -13,7 +13,7 @@ alwaysApply: false
 
 ## Metadata (Next.js App Router)
 
-- **Central titles:** Use `SEO_TITLES` from `@/lib/site/registry` for static routes (home, services index, about, contact, privacy, terms). Keep naming pattern: primary keywords + geography where appropriate (e.g. home title includes Barrie / Simcoe / Orillia / Innisfil).
+- **Central titles:** Use `SEO_TITLES` from `@/lib/site/registry` for static routes (home, services index, about, contact, privacy, terms). Keep naming pattern: primary keywords + geography where appropriate (e.g. home title includes Barrie / Orillia / Simcoe County).
 - **Dynamic services:** `app/services/[slug]/page.tsx` uses `generateMetadata`: primary services prefer `SERVICE_DETAILS[slug].seoTitle` / `seoDescription`, else `SEO_TITLES.primary[slug]` and registry `description`; non-primary uses ``${service.title} | Ground Level Contracting`` and `service.description`.
 - **Locations:** Snow location pages use `SEO_TITLES.locations[slug]` from registry.
 - **Root layout:** `app/layout.tsx` sets default `metadata` (title, description, `openGraph`, `twitter` with `summary_large_image`). Child routes may override via `export const metadata` or `generateMetadata`.

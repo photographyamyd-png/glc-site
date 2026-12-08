@@ -156,7 +156,7 @@ export function CommercialSnowPage({ related }: Props) {
 
               <p className="mt-3 eyebrow text-[11px] text-white sm:mt-4 sm:text-[12px]">{COMMERCIAL_SNOW_HERO.coverageEyebrow}</p>
               <ul className="mt-1.5 flex flex-wrap gap-1 sm:mt-2 sm:gap-1.5" aria-label="Service coverage">
-                {["Barrie", "Orillia", "Innisfil", "Wasaga Beach", "Simcoe County"].map((tag) => (
+                {["Barrie", "Orillia", "Simcoe County"].map((tag) => (
                   <li key={tag} className="eyebrow border border-white/15 bg-[rgb(255_255_255/0.06)] px-1.5 py-0.5 text-[9px] text-white sm:px-2 sm:py-1 sm:text-[10px]">
                     {tag}
                   </li>

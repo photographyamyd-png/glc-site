@@ -60,7 +60,7 @@ function trimToLength(text: string, max: number): string {
 export function getListingDescriptions(): { short: string; medium: string; long: string } {
   const nap = getNap();
   const base =
-    `${nap.name} — ${nap.slogan}. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, Innisfil, Wasaga Beach, Midland, and Simcoe County. Licensed and insured. Free estimates.`;
+    `${nap.name} — ${nap.slogan}. Commercial excavation, site grading, foundations, drainage, hauling, and winter snow operations across Barrie, Orillia, and Simcoe County. Licensed and insured. Free estimates.`;
 
   return {
     short: trimToLength(base, 150),
@@ -81,7 +81,7 @@ const GBP_DESCRIPTION_MAX = 750;
  */
 export function getGbpDescription(): string {
   const nap = getNap();
-  const text = `${nap.name} — ${nap.slogan}. A commercial construction company providing excavation, site grading, foundations, drainage, hauling, and civil infrastructure across Barrie, Orillia, Innisfil, Midland, Wasaga Beach, and Simcoe County. We support general contractors, developers, and institutional clients with site preparation, utility-aware digging, survey-tied grades, and disciplined spoils handling.
+  const text = `${nap.name} — ${nap.slogan}. A commercial construction company providing excavation, site grading, foundations, drainage, hauling, and civil infrastructure across Barrie, Orillia, and Simcoe County. We support general contractors, developers, and institutional clients with site preparation, utility-aware digging, survey-tied grades, and disciplined spoils handling.
 
 The company also performs commercial snow removal for Barrie and Orillia properties, including lots, laneways, docks, and priority winter access routes. Earthworks and winter operations are planned around project schedules throughout Central Ontario.`;
 

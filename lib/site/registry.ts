@@ -160,7 +160,7 @@ export const SEO_TITLES = {
   primary: {
     "excavation-site-preparation":
       "Excavation Contractor Barrie & Orillia | Simcoe County Site Prep",
-    "site-preparation-grading": "Commercial Site Grading & Pad Prep | Barrie, Midland, Orillia | GLC",
+    "site-preparation-grading": "Commercial Site Grading & Pad Prep | Barrie, Orillia | GLC",
     "foundations-civil-infrastructure": "Foundations & Civil Infrastructure | Barrie, Simcoe County",
     "drainage-hardscaping":
       "Drainage & Hardscaping Barrie | Simcoe County | Ground Level Contracting",
@@ -173,12 +173,6 @@ export const SEO_TITLES = {
       "Commercial Snow Removal Barrie, ON | Ground Level Contracting",
     "commercial-snow-removal-orillia-ontario":
       "Commercial Snow Removal Orillia, ON | Ground Level Contracting",
-    "commercial-snow-removal-innisfil-ontario":
-      "Commercial Snow Removal Innisfil Ontario | Ground Level Contracting",
-    "commercial-snow-removal-wasaga-beach-ontario":
-      "Commercial Snow Removal Wasaga Beach Ontario | Ground Level Contracting",
-    "commercial-snow-removal-midland-ontario":
-      "Commercial Snow Removal Midland Ontario | Ground Level Contracting",
     "commercial-snow-removal-simcoe-county":
       "Commercial Snow Removal Simcoe County | Ground Level Contracting",
     ...SERVICE_GEO_LOCATION_SEO_TITLES,
@@ -189,12 +183,12 @@ import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site/site-contact";
 
 export const NAV_LINKS = {
   utility: {
-    location: "Barrie • Midland • Orillia • Simcoe County",
+    location: "Barrie • Orillia • Simcoe County",
     phoneDisplay: SITE_PHONE_DISPLAY,
     phoneHref: SITE_PHONE_TEL,
     rotator: [
       "Available for Site Dispatch — Commercial Projects",
-      "Licensed & Insured — Barrie, Midland, Orillia & Simcoe County",
+      "Licensed & Insured — Barrie, Orillia & Simcoe County",
       "From Concept to Creation",
     ],
   },

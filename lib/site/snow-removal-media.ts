@@ -126,16 +126,16 @@ export const SNOW_MEDIA = {
     "apartment-plaza-snow-removal-orillia.jpg",
     "Ground Level plow truck with a salt spreader on a cleared commercial lot in Orillia",
   ),
-  iceControlInnisfil: snowRaster(
-    "commercial-ice-control-salting-innisfil.jpg",
+  fleetMaintenance: snowRaster(
+    "snow-plow-truck-fleet-maintenance.jpg",
     "Ground Level pickup raised on a hoist in a service garage",
   ),
-  haulingWasaga: snowRaster(
-    "snow-hauling-commercial-wasaga.jpg",
+  haulingFlatbed: snowRaster(
+    "commercial-snow-hauling-skid-steer-flatbed.jpg",
     "Snow-covered skid steer with a plow blade loaded on a flatbed truck at night",
   ),
-  yardMidland: snowRaster(
-    "industrial-yard-snow-clearing-midland.jpg",
+  yardSkidSteer: snowRaster(
+    "industrial-yard-snow-clearing-skid-steer.jpg",
     "Operator in a Ground Level skid steer working beside a snowbank",
   ),
   skidSteerSimcoe: snowRaster(
@@ -173,11 +173,11 @@ export const SNOW_REMOVAL_HUB_GALLERY: readonly SnowHubRaster[] = [
   SNOW_MEDIA.ctvBarrieMain,
   SNOW_MEDIA.ctvComma,
   SNOW_MEDIA.industrialBarrie,
-  SNOW_MEDIA.iceControlInnisfil,
+  SNOW_MEDIA.fleetMaintenance,
   SNOW_MEDIA.industrial(2),
   SNOW_MEDIA.industrial(3),
-  SNOW_MEDIA.haulingWasaga,
-  SNOW_MEDIA.yardMidland,
+  SNOW_MEDIA.haulingFlatbed,
+  SNOW_MEDIA.yardSkidSteer,
   SNOW_MEDIA.heavyLoaderDocks,
   SNOW_MEDIA.industrialProof,
   SNOW_MEDIA.plazaOrillia,
@@ -208,9 +208,9 @@ export const SNOW_HUB_SECTION = {
 export const SNOW_HUB_DEEP_DIVE_RASTERS: readonly SnowHubRaster[] = [
   SNOW_MEDIA.hubDefault,
   SNOW_MEDIA.industrial(3),
-  SNOW_MEDIA.iceControlInnisfil,
+  SNOW_MEDIA.fleetMaintenance,
   SNOW_MEDIA.industrialProof,
-  SNOW_MEDIA.haulingWasaga,
+  SNOW_MEDIA.haulingFlatbed,
   SNOW_MEDIA.excavatorPiles,
   SNOW_MEDIA.apartmentLot,
   SNOW_MEDIA.bedrock3,
@@ -233,7 +233,7 @@ export const SNOW_HUB_WHY_CHOOSE_RASTERS: readonly SnowHubRaster[] = [
   SNOW_MEDIA.ctvBarrie(5),
   SNOW_MEDIA.bedrock2,
   SNOW_MEDIA.hubDefault,
-  SNOW_MEDIA.haulingWasaga,
+  SNOW_MEDIA.haulingFlatbed,
   SNOW_MEDIA.industrial(2),
   SNOW_MEDIA.ctvBarrie(6),
   SNOW_MEDIA.industrialBarrie,
@@ -346,42 +346,6 @@ export const SNOW_HUB_FIELD_VIDEOS: readonly SnowHubVideo[] = [
 
 /** Distinct rasters for thin snow city landers (Barrie/Orillia use SnowLocationPage). */
 export function getSnowLocationImagery(slug: string): { hero: SnowHubRaster; split: SnowHubRaster } {
-  if (slug === "commercial-snow-removal-innisfil-ontario") {
-    return {
-      hero: {
-        src: SNOW_MEDIA.plazaParkside.src,
-        alt: "Loader and crew clearing a commercial plaza lot — Innisfil and south Simcoe winter operations",
-      },
-      split: {
-        src: SNOW_MEDIA.barrieRemoval2.src,
-        alt: "Salt spreader on a commercial parking lot serving Innisfil Highway 400-south properties",
-      },
-    };
-  }
-  if (slug === "commercial-snow-removal-wasaga-beach-ontario") {
-    return {
-      hero: {
-        src: SNOW_MEDIA.barrieSnow2.src,
-        alt: "Commercial snow removal truck and loader on a cleared lot for Wasaga Beach businesses",
-      },
-      split: {
-        src: SNOW_MEDIA.heavyLoaderDocks.src,
-        alt: "Branded plow truck with salt spreader staged for Wasaga Beach commercial winter routes",
-      },
-    };
-  }
-  if (slug === "commercial-snow-removal-midland-ontario") {
-    return {
-      hero: {
-        src: SNOW_MEDIA.industrialG.src,
-        alt: "Loader and heavy equipment clearing an industrial yard — Midland commercial snow removal",
-      },
-      split: {
-        src: SNOW_MEDIA.industrial(3).src,
-        alt: "Industrial snow clearing for Midland harbour-corridor yards and truck routes",
-      },
-    };
-  }
   if (slug === "commercial-snow-removal-simcoe-county") {
     return {
       hero: {

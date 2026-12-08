@@ -397,7 +397,7 @@ function CoverageVariant({ concept, variant, toneMode }: { concept: Concept; var
           </h3>
           <p className={`mt-3 text-sm leading-relaxed ${c.body}`}>{concept.body}</p>
           <div className="mt-5 flex flex-wrap gap-2">
-            {["Barrie", "Innisfil", "Orillia", "Midland"].map((city) => (
+            {["Barrie", "Orillia"].map((city) => (
               <span key={`${id}-${city}`} className={`border border-[color:var(--g200)] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${toneMode === "light" ? "bg-white text-[color:var(--y)]" : "bg-[rgb(29_32_30/0.86)] text-[color:var(--y)]"}`}>
                 {city}
               </span>

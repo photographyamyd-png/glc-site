@@ -25,13 +25,10 @@ export function FoundationsHubJsonLd() {
     areaServed: [
       { "@type": "City", name: "Barrie" },
       { "@type": "City", name: "Orillia" },
-      { "@type": "City", name: "Wasaga Beach" },
-      { "@type": "City", name: "Innisfil" },
       { "@type": "AdministrativeArea", name: "Simcoe County" },
       { "@type": "City", name: "Springwater" },
       { "@type": "City", name: "Collingwood" },
       { "@type": "City", name: "Bradford" },
-      { "@type": "City", name: "Midland" },
       { "@type": "City", name: "Angus" },
     ],
     hasOfferCatalog: {

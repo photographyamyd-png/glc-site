@@ -38,7 +38,7 @@ export const COMMERCIAL_SNOW_FAQS: CommercialSnowFaq[] = [
   },
   {
     q: "What areas do you serve for commercial snow removal?",
-    a: "We serve commercial properties across Barrie, Orillia, Innisfil, Wasaga Beach, and throughout Simcoe County, with dispatch coordinated from our commercial winter operations workflow.",
+    a: "We serve commercial properties across Barrie, Orillia, and throughout Simcoe County, with dispatch coordinated from our commercial winter operations workflow.",
   },
   {
     q: "What equipment do you use for commercial snow removal?",

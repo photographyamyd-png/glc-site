@@ -121,7 +121,7 @@ export function HaulingSeoTechnicalBasement({ detail }: Props) {
             </summary>
             <p className="mt-3 text-[15px] leading-[1.72] text-[color:var(--text-600)] sm:text-base">{SERVICE_AREA_BODY}</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {["Barrie", "Midland", "Orillia", "Innisfil", "Wasaga Beach", "Simcoe County"].map((place) => (
+              {["Barrie", "Orillia", "Simcoe County"].map((place) => (
                 <li key={place} className="text-[15px] leading-[1.72] text-ink sm:text-base">
                   {place}
                 </li>

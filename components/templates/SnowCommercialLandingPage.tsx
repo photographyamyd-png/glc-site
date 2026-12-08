@@ -402,10 +402,6 @@ export function SnowCommercialLandingPage() {
                 <text x="392" y="155" fill="rgb(255 255 255 / 0.85)" fontSize="12" fontFamily="system-ui,sans-serif">
                   Orillia
                 </text>
-                <circle cx="220" cy="250" r="5" fill="rgb(255 255 255 / 0.85)" />
-                <text x="232" y="255" fill="rgb(255 255 255 / 0.85)" fontSize="12" fontFamily="system-ui,sans-serif">
-                  Innisfil
-                </text>
               </svg>
               <p className="absolute bottom-3 left-3 right-3 font-label text-[10px] font-semibold uppercase tracking-[0.14em] text-white/70">
                 Territory overlay · Simcoe County commercial dispatch

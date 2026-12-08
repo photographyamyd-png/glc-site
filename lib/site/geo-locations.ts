@@ -12,13 +12,10 @@ export type GeoLocationDef = {
   serviceHubLabel: string;
 };
 
-/** Snow location slugs (legacy). */
+/** Snow location slugs. Service area is Barrie, Orillia and Simcoe County only. */
 export type SnowLocationSlug =
   | "commercial-snow-removal-barrie-ontario"
   | "commercial-snow-removal-orillia-ontario"
-  | "commercial-snow-removal-innisfil-ontario"
-  | "commercial-snow-removal-wasaga-beach-ontario"
-  | "commercial-snow-removal-midland-ontario"
   | "commercial-snow-removal-simcoe-county";
 
 export type ServiceGeoLocationSlug =
@@ -27,7 +24,6 @@ export type ServiceGeoLocationSlug =
   | "excavation-site-preparation-simcoe-county"
   | "site-preparation-grading-barrie-ontario"
   | "site-preparation-grading-orillia-ontario"
-  | "site-preparation-grading-midland-ontario"
   | "foundations-civil-infrastructure-barrie-ontario"
   | "foundations-civil-infrastructure-orillia-ontario"
   | "foundations-civil-infrastructure-simcoe-county";
@@ -52,36 +48,6 @@ export const SNOW_GEO_LOCATIONS: GeoLocationDef[] = [
       "Commercial plowing, salting and snow hauling for plazas, medical sites and industrial yards in Orillia. Call (705) 619-4902 for a free site walk.",
     kind: "snow",
     placeName: "Orillia",
-    serviceSlug: "snow-removal",
-    serviceHubLabel: "Commercial Snow Removal",
-  },
-  {
-    slug: "commercial-snow-removal-innisfil-ontario",
-    title: "Commercial Snow Removal — Innisfil, Ontario",
-    description:
-      "Commercial plowing, salting and ice control for Innisfil plazas, Alcona lots and Highway 400-south yards. Call (705) 619-4902 for a free site walk.",
-    kind: "snow",
-    placeName: "Innisfil",
-    serviceSlug: "snow-removal",
-    serviceHubLabel: "Commercial Snow Removal",
-  },
-  {
-    slug: "commercial-snow-removal-wasaga-beach-ontario",
-    title: "Commercial Snow Removal — Wasaga Beach, Ontario",
-    description:
-      "Commercial parking lot snow removal and ice control for Wasaga Beach plazas, lodging lots and year-round businesses. Call (705) 619-4902 for a free site walk.",
-    kind: "snow",
-    placeName: "Wasaga Beach",
-    serviceSlug: "snow-removal",
-    serviceHubLabel: "Commercial Snow Removal",
-  },
-  {
-    slug: "commercial-snow-removal-midland-ontario",
-    title: "Commercial Snow Removal — Midland, Ontario",
-    description:
-      "Commercial snow plowing, salting and ice control for Midland plazas, industrial yards and harbour-corridor lots. Call (705) 619-4902 for a free site walk.",
-    kind: "snow",
-    placeName: "Midland",
     serviceSlug: "snow-removal",
     serviceHubLabel: "Commercial Snow Removal",
   },
@@ -145,16 +111,6 @@ export const SERVICE_GEO_LOCATIONS: GeoLocationDef[] = [
       "Laser and GPS finish grading, compaction, and trade-ready pads for commercial sites in Orillia.",
     kind: "grading",
     placeName: "Orillia",
-    serviceSlug: "site-preparation-grading",
-    serviceHubLabel: "Site Preparation & Grading",
-  },
-  {
-    slug: "site-preparation-grading-midland-ontario",
-    title: "Commercial Site Grading — Midland, Ontario",
-    description:
-      "Precision earthwork and pad prep aligned to civil IFC drawings for Midland commercial and industrial projects.",
-    kind: "grading",
-    placeName: "Midland",
     serviceSlug: "site-preparation-grading",
     serviceHubLabel: "Site Preparation & Grading",
   },
@@ -264,8 +220,6 @@ export const SERVICE_GEO_LOCATION_SEO_TITLES: Record<ServiceGeoLocationSlug, str
     "Commercial Grading Barrie Ontario | Ground Level Contracting",
   "site-preparation-grading-orillia-ontario":
     "Commercial Grading Orillia Ontario | Ground Level Contracting",
-  "site-preparation-grading-midland-ontario":
-    "Commercial Grading Midland Ontario | Ground Level Contracting",
   "foundations-civil-infrastructure-barrie-ontario":
     "Foundation Contractor Barrie Ontario | Ground Level Contracting",
   "foundations-civil-infrastructure-orillia-ontario":

@@ -9,7 +9,7 @@ import { SNOW_MEDIA, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 export const SNOW_LANDING_HERO = {
   eyebrow: "Commercial snow · Barrie & Simcoe County",
   h1: "Zero-tolerance snow removal for commercial properties",
-  lede: "24/7 storm response across Barrie, Orillia, Innisfil, and Simcoe County — SLA-backed clearing for lots, docks, and pedestrian entries.",
+  lede: "24/7 storm response across Barrie, Orillia, and Simcoe County — SLA-backed clearing for lots, docks, and pedestrian entries.",
   primaryCta: { label: "Get a Quote", href: "#quote" },
   secondaryCta: { label: "Call storm line", href: "tel:+17056194902" },
   trustStrip: [
@@ -139,7 +139,7 @@ export const SNOW_LANDING_COVERAGE = {
   prompt: "Enter a commercial site address for a coverage check and quote follow-up.",
   submitLabel: "Check coverage",
   mapAriaLabel: "Simcoe County commercial snow service territory",
-  towns: ["Barrie", "Orillia", "Innisfil", "Wasaga Beach", "Midland", "Simcoe County"],
+  towns: ["Barrie", "Orillia", "Simcoe County"],
 } as const;
 
 export const SNOW_LANDING_PROOF = {
@@ -156,7 +156,7 @@ export const SNOW_LANDING_PROOF = {
       quote:
         "Industrial yards and docks stay usable through shift change. Dedicated account contact beats chasing a plow driver at 3 a.m.",
       name: "Facilities Lead",
-      propertyType: "Industrial park · Innisfil",
+      propertyType: "Industrial park · Simcoe County",
     },
     {
       quote:
