@@ -26,10 +26,6 @@ export function FoundationsHubJsonLd() {
       { "@type": "City", name: "Barrie" },
       { "@type": "City", name: "Orillia" },
       { "@type": "AdministrativeArea", name: "Simcoe County" },
-      { "@type": "City", name: "Springwater" },
-      { "@type": "City", name: "Collingwood" },
-      { "@type": "City", name: "Bradford" },
-      { "@type": "City", name: "Angus" },
     ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",

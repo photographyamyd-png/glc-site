@@ -224,7 +224,7 @@ export const DRAINAGE_INTRO_EXPAND = `The 3/4" clear stone going into your frenc
 
 Many homeowners searching for a landscaping company in Barrie or Simcoe County discover that what they actually need first is a drainage solution. We approach every inquiry that way: drainage informs the grade, the grade defines the hardscape, and the hardscape creates the canvas for the landscape.
 
-We serve Barrie, Orillia, Angus, Springwater, Oro-Medonte, New Tecumseth, and surrounding communities throughout Simcoe County and Central Ontario.
+We serve Barrie, Orillia, and surrounding communities throughout Simcoe County.
 
 Whether your project starts with a drainage problem or a design vision, it ends with a permanent solution.`;
 
@@ -316,7 +316,7 @@ export const DRAINAGE_DRAIN_TILE = {
   h3WhatIs: "What Is Foundation Drain Tile (Weeping Tile / Sub Drain)?",
   whatIsParas: [
     "Your foundation's first line of defence is a properly functioning drain tile system. Also called weeping tile or sub drain, perforated pipe runs around footings to intercept groundwater and redirect it before structural damage, mould, or flooding.",
-    "Hydrostatic pressure — saturated soil pushing water against foundation walls — drives much of the basement infiltration we see across Central Ontario. A properly installed drain tile system relieves that pressure continuously and protects the foundation from the outside in.",
+    "Hydrostatic pressure — saturated soil pushing water against foundation walls — drives much of the basement infiltration we see across Simcoe County. A properly installed drain tile system relieves that pressure continuously and protects the foundation from the outside in.",
     "At Ground Level Contracting, we install and replace interior and exterior foundation drain tile throughout Barrie, Orillia, and Simcoe County.",
     "Whether you have failed clay tile, a clogged perforated run, or a foundation that was never drained correctly, we specify sock-wrapped perforated PVC, washed gravel bedding, and a correctly sized sump or daylight outlet — built to last decades.",
     "Where drain tile ties into yard drainage or landscaping, we coordinate the full scope as one system.",
@@ -432,7 +432,7 @@ export const DRAINAGE_RETAINING_WALLS = {
   tabs: [
     {
       label: "Armour Stone",
-      summary: `Armour stone retaining walls are among the most durable and visually compelling options available in Central Ontario. Each large natural limestone or granite stone — typically weighing hundreds to thousands of kilograms — is set precisely to lock the wall together without mortar, distributing load evenly and allowing natural drainage through the structure.`,
+      summary: `Armour stone retaining walls are among the most durable and visually compelling options available in Simcoe County. Each large natural limestone or granite stone — typically weighing hundreds to thousands of kilograms — is set precisely to lock the wall together without mortar, distributing load evenly and allowing natural drainage through the structure.`,
       expandTrigger: "Read the full armour stone detail →",
       expand: `The result is a wall that will not shift, will not sag, and looks better with every passing year as it weathers into the landscape.
 
@@ -546,7 +546,7 @@ export const DRAINAGE_INTEGRATION = {
   h2: "Hardscape & Landscape Integration — Drainage-First Design for Lakeside, High-Grade & High-End Properties",
   visibleParas: [
     `Not every property is a flat, easy build.`,
-    `Some of the most striking properties in Simcoe County — lakefront homes on Lake Simcoe, hillside properties in Oro-Medonte, sloped rural lots across Simcoe County — present real engineering and design challenges. These are the projects we approach with the most enthusiasm.`,
+    `Some of the most striking properties in Simcoe County — lakefront homes on Lake Simcoe, hillside and sloped rural lots across Simcoe County — present real engineering and design challenges. These are the projects we approach with the most enthusiasm.`,
     `When a site has significant grade changes, drainage complexity, or waterfront conditions, the integration of drainage systems, retaining walls, terraced hardscaping, and planting zones must be designed as a single cohesive system — not assembled from separate contractor scopes that don't communicate with each other.`,
   ],
   listLeadIn: "What We Deliver on Challenging Properties:",
@@ -610,7 +610,7 @@ export const DRAINAGE_WHY_CHOOSE = {
       summary: "Simcoe County soils and topography — experience that changes what we specify.",
       expandTrigger: "Read more →",
       bodyParas: [
-        "Clay near Barrie, sandier profiles elsewhere in the county, rocky till in Oro-Medonte — each responds differently under footings and to drainage fixes.",
+        "Clay near Barrie, sandier profiles and rocky till elsewhere in the county — each responds differently under footings and to drainage fixes.",
         "We have worked lakefront to hillside across that range, and that history changes what we specify and how we phase work.",
       ] as const,
     },
@@ -712,19 +712,16 @@ export const DRAINAGE_PROCESS = {
 
 export const DRAINAGE_SERVICE_AREAS = {
   eyebrow: "WHERE WE WORK",
-  h2: "Areas We Serve Across Central Ontario",
+  h2: "Areas We Serve: Barrie, Orillia & Simcoe County",
   intro: `Ground Level Contracting serves drainage, hardscaping, and landscaping from a Barrie base across Simcoe County and nearby communities.`,
   primaryHeading: "Primary Service Areas",
   primary: [
     { city: "Barrie, Ontario", note: "Full service. All drainage, hardscaping, and landscaping services." },
     { city: "Orillia, Ontario", note: "Drainage, retaining walls, interlock, and hardscaping." },
-    { city: "Angus / Essa Township", note: "Residential drainage and hardscaping services." },
-    { city: "Springwater Township", note: "Rural residential drainage, hardscaping, and landscaping." },
-    { city: "Oro-Medonte", note: "Lakeside, hillside, and rural estate properties." },
   ],
   extendedHeading: "Extended Service Areas",
   extendedInline:
-    "New Tecumseth / Alliston, Penetanguishene, Bradford West Gwillimbury, Collingwood & The Blue Mountains, Ramara & surrounding Simcoe County townships",
+    "Surrounding Simcoe County townships",
   lakesideParas: [
     "We work lakefront and seasonal properties across Lake Simcoe, Kempenfelt Bay, and the cottage belt.",
     "Shoreline armour stone, seasonal drainage, and hardscape plus landscape on steep lake grades stay in our wheelhouse.",
@@ -787,7 +784,7 @@ export const DRAINAGE_FAQ = {
     {
       q: "What areas do you serve for drainage, hardscaping and landscaping?",
       aParas: [
-        "We cover Barrie, Orillia, Angus, Springwater, Oro-Medonte, New Tecumseth, Penetanguishene, Bradford West Gwillimbury, and nearby Central Ontario townships.",
+        "We cover Barrie, Orillia, and nearby Simcoe County townships.",
         "Unsure on your address? Call or request a quote and we will confirm coverage.",
       ],
     },

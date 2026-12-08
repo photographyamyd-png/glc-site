@@ -26,7 +26,7 @@ Ground Level Contracting — From Concept to Creation. Commercial excavation, si
 ### Google Business Profile (750 chars max — use only on GBP)
 Ground Level Contracting — From Concept to Creation. A commercial construction company providing excavation, site grading, foundations, drainage, hauling, and civil infrastructure across Barrie, Orillia, and Simcoe County. We support general contractors, developers, and institutional clients with site preparation, utility-aware digging, survey-tied grades, and disciplined spoils handling.
 
-The company also performs commercial snow removal for Barrie and Orillia properties, including lots, laneways, docks, and priority winter access routes. Earthworks and winter operations are planned around project schedules throughout Central Ontario.
+The company also performs commercial snow removal for Barrie and Orillia properties, including lots, laneways, docks, and priority winter access routes. Earthworks and winter operations are planned around project schedules throughout Barrie, Orillia and Simcoe County.
 
 _Char count: 676 / 750. Factual copy only — no phone, URLs, or promotional offers in this field._
 

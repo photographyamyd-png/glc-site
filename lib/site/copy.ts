@@ -567,7 +567,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
       body: [
         "Serving contractors, developers & homeowners across all of Simcoe County with precision excavation and site preparation.",
         "Licensed, insured and locally trusted — delivering exceptional results on residential, commercial and industrial projects of all scales.",
-        "When your project demands precision, experience and reliable equipment, you need an excavation partner who knows the soils, topography and permit requirements of Simcoe County inside and out. We provide professional excavation and site preparation services across Barrie, Orillia, Collingwood, Bradford and surrounding communities — handling everything from residential lot clearing and pool digs to large-scale commercial site prep and heavy civil grading.",
+        "When your project demands precision, experience and reliable equipment, you need an excavation partner who knows the soils, topography and permit requirements of Simcoe County inside and out. We provide professional excavation and site preparation services across Barrie, Orillia and surrounding communities — handling everything from residential lot clearing and pool digs to large-scale commercial site prep and heavy civil grading.",
         "Whether you're a homeowner planning a new build, a custom home builder working a complex sloped lot, or a developer breaking ground on a multi-lot subdivision, our experienced operators and modern equipment fleet deliver the grading accuracy, compaction quality and project timelines your job demands.",
         "We operate under a strict standard of workmanship, safety and communication — because in this industry, the groundwork you lay at the start determines everything that gets built on top of it.",
       ],
@@ -575,7 +575,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
     hubStats: [
       { value: "500+", label: "Projects", sub: "Commercial scale" },
       { value: "15+", label: "Years", sub: "Field leadership" },
-      { value: "4", label: "Regions", sub: "Central Ontario" },
+      { value: "3", label: "Service areas", sub: "Barrie, Orillia, Simcoe County" },
     ],
     process: {
       eyebrow: "Field process",
@@ -628,7 +628,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We coordinate directly with engineers, developers and municipal inspectors to ensure every phase meets subdivision control requirements.",
         ],
         closing:
-          "Serving subdivision developers in Barrie, Bradford, Angus, Penetanguishene and throughout Simcoe County.",
+          "Serving subdivision developers in Barrie and throughout Simcoe County.",
       },
       {
         id: "custom-home-grading",
@@ -638,7 +638,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We handle complex topography including steep slopes, rock outcroppings, tight setbacks and finished grade coordination with retaining walls, pool decks, driveways and landscaping elements.",
         ],
         closing:
-          "Serving custom home builders and owners in Barrie, Collingwood, Oro-Medonte, Springwater and throughout Simcoe County.",
+          "Serving custom home builders and owners in Barrie and throughout Simcoe County.",
       },
       {
         id: "pool-excavation",
@@ -647,7 +647,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "An inground pool starts with the right excavation — and in Simcoe County's varied soils, that means working with an operator who understands clay subsoil, high water tables and tight residential lots.",
           "Our pool excavation service includes precise depth control, side-slope stability, proper soil management and spoil removal so your pool contractor steps in to a clean, accurate dig.",
         ],
-        closing: "Pool excavation in Barrie, Angus, Oro-Medonte, Orillia and surrounding Simcoe County areas.",
+        closing: "Pool excavation in Barrie, Orillia and surrounding Simcoe County areas.",
       },
       {
         id: "trenching-utilities",
@@ -657,7 +657,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We provide trenching services across Simcoe County for water mains, sanitary sewer lines, storm drains, hydro conduit, gas line installations and communication ducts.",
         ],
         closing:
-          "Trenching for residential, commercial and municipal projects in Barrie, Orillia, Collingwood, Bradford and across Simcoe County.",
+          "Trenching for residential, commercial and municipal projects in Barrie, Orillia and across Simcoe County.",
       },
       {
         id: "site-preparation",
@@ -667,7 +667,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Our site prep services cover the full pre-construction scope: clearing, topsoil stripping, rough grading, subgrade preparation, compaction and drainage establishment.",
         ],
         closing:
-          "Full site preparation for developers, builders and GCs across Barrie, Orillia, Angus, Penetanguishene and all of Simcoe County.",
+          "Full site preparation for developers, builders and GCs across Barrie, Orillia and all of Simcoe County.",
       },
       {
         id: "lot-land-clearing",
@@ -677,7 +677,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We provide complete lot and land clearing across Simcoe County, removing trees, stumps, brush, demolition debris, surface vegetation and organic materials.",
         ],
         closing:
-          "Lot clearing and land clearing for residential builders, landowners and developers in Barrie, Oro-Medonte, Springwater, Bradford and throughout Simcoe County.",
+          "Lot clearing and land clearing for residential builders, landowners and developers in Barrie and throughout Simcoe County.",
       },
       {
         id: "hydrovac-excavation",
@@ -697,7 +697,7 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "We handle heavy civil site preparation projects across Simcoe County — including mass grading, road base preparation, parking lot sub-base, structural fill placement and large-scale drainage system installation.",
         ],
         closing:
-          "Heavy civil site prep for commercial, institutional and industrial projects in Barrie, Orillia, Angus, Bradford, Collingwood and across Simcoe County.",
+          "Heavy civil site prep for commercial, institutional and industrial projects in Barrie, Orillia and across Simcoe County.",
       },
       {
         id: "backfilling-compaction",
@@ -717,13 +717,13 @@ export const SERVICE_DETAILS: Record<PrimaryServiceSlug, ServiceDetailCopy> = {
           "Our team reads grading plans, works to survey benchmarks, and delivers precise finished grades that pass the first time.",
         ],
         closing:
-          "Final lot grading and subgrade preparation across Barrie, Orillia, Angus, Bradford, Springwater, Oro-Medonte and all of Simcoe County.",
+          "Final lot grading and subgrade preparation across Barrie, Orillia and all of Simcoe County.",
       },
     ],
     faq: [
       { q: "How much does excavation cost in Barrie, Ontario?", a: "Excavation costs in Barrie vary by scope, soil, access, depth, and export volume. We provide free on-site estimates with transparent pricing for commercial and institutional sites." },
       { q: "Do you provide excavation in Orillia?", a: "Yes — we serve Orillia commercial, industrial, and institutional projects with full excavation and site preparation scope, including trenching, footing digs, and survey-tied grading." },
-      { q: "Do you serve areas outside of Barrie?", a: "Yes — we operate throughout Simcoe County including Orillia, Collingwood, and surrounding communities." },
+      { q: "Do you serve areas outside of Barrie?", a: "Yes — we operate throughout Simcoe County including Orillia and surrounding communities." },
       { q: "Are you licensed and insured for excavation work in Ontario?", a: "Yes. We are fully licensed, insured, and compliant with Ontario excavation and grading requirements." },
       { q: "How far in advance do I need to book?", a: "Lead times vary by season; spring through fall is busiest. Contact us 3–6 weeks ahead where possible." },
       { q: "What is the difference between rough grading and final grading?", a: "Rough grading sets base elevations. Final grading brings the lot to permit-ready finished grades for drainage and landscaping." },

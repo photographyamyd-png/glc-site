@@ -83,7 +83,7 @@ export function getGbpDescription(): string {
   const nap = getNap();
   const text = `${nap.name} — ${nap.slogan}. A commercial construction company providing excavation, site grading, foundations, drainage, hauling, and civil infrastructure across Barrie, Orillia, and Simcoe County. We support general contractors, developers, and institutional clients with site preparation, utility-aware digging, survey-tied grades, and disciplined spoils handling.
 
-The company also performs commercial snow removal for Barrie and Orillia properties, including lots, laneways, docks, and priority winter access routes. Earthworks and winter operations are planned around project schedules throughout Central Ontario.`;
+The company also performs commercial snow removal for Barrie and Orillia properties, including lots, laneways, docks, and priority winter access routes. Earthworks and winter operations are planned around project schedules throughout Barrie, Orillia and Simcoe County.`;
 
   if (text.length <= GBP_DESCRIPTION_MAX) return text;
   return trimToLength(text, GBP_DESCRIPTION_MAX);

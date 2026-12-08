@@ -24,13 +24,6 @@ export function DrainageHardscapingJsonLd() {
     areaServed: [
       { "@type": "City", name: "Barrie" },
       { "@type": "City", name: "Orillia" },
-      { "@type": "City", name: "Angus" },
-      { "@type": "City", name: "Springwater" },
-      { "@type": "City", name: "Oro-Medonte" },
-      { "@type": "City", name: "New Tecumseth" },
-      { "@type": "City", name: "Penetanguishene" },
-      { "@type": "City", name: "Bradford West Gwillimbury" },
-      { "@type": "City", name: "Collingwood" },
       { "@type": "AdministrativeArea", name: "Simcoe County" },
     ],
   };

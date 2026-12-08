@@ -201,7 +201,7 @@ export const FOUNDATIONS_WHY = [
 ] as const;
 
 export const FOUNDATIONS_SERVICE_AREA = {
-  heading: "Foundation & Civil Infrastructure Services Across Simcoe County & Central Ontario",
+  heading: "Foundation & Civil Infrastructure Services Across Barrie, Orillia & Simcoe County",
   intro:
     "Ground Level Contracting is based in Simcoe County and operates throughout the region. We are local, we know the soil conditions, the municipalities, and the projects in this area.",
   introB:
@@ -210,15 +210,7 @@ export const FOUNDATIONS_SERVICE_AREA = {
   cities: [
     "Barrie",
     "Orillia",
-    "Springwater",
-    "Angus",
-    "Collingwood",
-    "Penetanguishene",
-    "Bradford",
     "Cookstown",
-    "Essa",
-    "Oro-Medonte",
-    "New Tecumseth",
     "Alcona",
     "Stroud",
     "Thornton",
@@ -247,7 +239,7 @@ export const FOUNDATIONS_FAQ = [
   },
   {
     q: "What areas do you serve for foundation and civil work?",
-    a: "We serve Barrie, Orillia, Collingwood, Bradford, Angus, Springwater, Essa, Oro-Medonte, and throughout Simcoe County and Central Ontario.",
+    a: "We serve Barrie, Orillia and all of Simcoe County.",
   },
 ] as const;
 
@@ -344,7 +336,7 @@ export const FOUNDATIONS_TECHNICAL_BASEMENT = {
   paragraphs: [
     "Specified concrete strength (MPa / PSI class), exposure classification, and air-entrainment follow the structural engineer’s mix designs and Ontario Building Code tables for the building’s use and environment. Field targets always defer to signed drawings—not marketing tables.",
     "Reinforcement grades, bar sizes, spacing, laps, mechanical splices, and cover are set per structural drawings and reviewed before each pour, including slab, wall, and beam schedules.",
-    "Foundation depth, frost protection, and drainage strategy depend on local authority requirements, climate data, and geotechnical recommendations for your site. Simcoe County and Central Ontario projects are designed per OBC and the Chief Building Official’s direction—never a one-line “frost depth” substitute for engineering.",
+    "Foundation depth, frost protection, and drainage strategy depend on local authority requirements, climate data, and geotechnical recommendations for your site. Barrie, Orillia and Simcoe County projects are designed per OBC and the Chief Building Official’s direction—never a one-line “frost depth” substitute for engineering.",
   ],
 } as const;
 
@@ -472,9 +464,9 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
   "multi-storey-high-rise-foundations": {
     seoTitle: "High-Rise & Multi-Storey Foundations | Simcoe County ON",
     seoDescription:
-      "Full-scope foundation packages for multi-storey and high-rise buildings in Barrie & Central Ontario. Engineered, single-source, scalable. Contact us today.",
+      "Full-scope foundation packages for multi-storey and high-rise buildings in Barrie, Orillia & Simcoe County. Engineered, single-source, scalable. Contact us today.",
     h1Lead: "Multi-Storey & High-Rise Foundation Contractor — ",
-    h1Accent: "Barrie & Central Ontario",
+    h1Accent: "Barrie & Simcoe County",
     h2: "When the Scale Exceeds What a Residential Crew Can Deliver — Call Us",
     heroLead:
       "Large-scale building starts at the ground. Ground Level Contracting has the equipment depth, crew experience, and project management capability to execute complete foundation packages for multi-storey residential, mixed-use, and commercial high-rise developments.",
@@ -635,7 +627,7 @@ export const FOUNDATIONS_SUBPAGE_COPY: Record<FoundationsSubSlug, FoundationsSub
       "Foundation load transfer and underpinning for structural modifications",
     ],
     ctaParagraph:
-      "Have a foundation challenge in Barrie, Simcoe County, or Central Ontario that doesn't fit the standard playbook? Ground Level Contracting works alongside your structural engineer to find the right solution and execute it precisely.",
+      "Have a foundation challenge in Barrie, Orillia or Simcoe County that doesn't fit the standard playbook? Ground Level Contracting works alongside your structural engineer to find the right solution and execute it precisely.",
     ctaParagraphB: "Contact us for a free consultation on complex scope.",
     ctaButtonLabel: "Discuss Your Project",
   },

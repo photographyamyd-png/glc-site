@@ -23,7 +23,7 @@ export async function generateMetadata({
   if (!location) {
     return buildPageMetadata({
       title: "Location | Ground Level Contracting",
-      description: "Ground Level Contracting service coverage across Central Ontario.",
+      description: "Ground Level Contracting service coverage across Barrie, Orillia and Simcoe County.",
       path: "/locations/",
     });
   }

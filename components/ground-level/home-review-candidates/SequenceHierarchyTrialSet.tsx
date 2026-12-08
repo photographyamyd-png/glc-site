@@ -87,7 +87,7 @@ function KineticSpineHero({ tone }: { tone: Tone }) {
 
 function PedigreeLedger({ tone }: { tone: Tone }) {
   const c = toneClasses(tone);
-  const logos = ["Barrie", "Orillia", "Muskoka", "Simcoe", "Collingwood"];
+  const logos = ["Barrie", "Orillia", "Muskoka", "Simcoe"];
   return (
     <Shell id="sequence-pedigree-ledger" tone={tone} title="The Pedigree Ledger" kicker="02 Sequence section">
       <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
