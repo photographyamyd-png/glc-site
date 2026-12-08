@@ -13,17 +13,13 @@ import { SnowSchema } from "@/components/snow/SnowSchema";
 import { SnowServices } from "@/components/snow/SnowServices";
 import { SnowSteps } from "@/components/snow/SnowSteps";
 import { buildPageMetadata } from "@/lib/site/metadata";
-import { openGraphWithServiceImage } from "@/lib/site/og-images";
-
-const social = openGraphWithServiceImage("snow-removal");
-
 export const metadata: Metadata = buildPageMetadata({
   title: SNOW_META.title,
   description: SNOW_META.description,
   path: "/services/snow-removal/",
   canonicalUrl: SNOW_META.canonical,
   openGraphExtra: {
-    ...social.openGraph,
+    images: [SNOW_META.ogImage],
     title: SNOW_META.title,
     description: SNOW_META.description,
     url: SNOW_META.canonical,
@@ -31,7 +27,7 @@ export const metadata: Metadata = buildPageMetadata({
     locale: "en_CA",
   },
   twitterExtra: {
-    ...social.twitter,
+    images: [{ url: SNOW_META.ogImage.url, alt: SNOW_META.ogImage.alt }],
     title: SNOW_META.title,
     description: SNOW_META.description,
   },

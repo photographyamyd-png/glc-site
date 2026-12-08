@@ -6,8 +6,15 @@
 export const SNOW_META = {
   title: "Commercial Snow Removal Barrie & Orillia | Ground Level Contracting",
   description:
-    "Commercial snow removal in Barrie, Orillia and Simcoe County. Parking lot plowing, salting, ice control and snow hauling for commercial properties. 24/7 dispatch.",
+    "Commercial snow removal in Barrie, Orillia and Simcoe County. Parking lot plowing, salting, ice control and snow hauling. 24/7 dispatch. Free site walk.",
   canonical: "https://groundlevelcontracting.ca/services/snow-removal/",
+  /** 1200x630 social crop of the hub hero photo (public/images/og/). */
+  ogImage: {
+    url: "/images/og/commercial-snow-removal-barrie-orillia-plow-truck.jpg",
+    width: 1200,
+    height: 630,
+    alt: "Ground Level Contracting plow truck clearing a commercial parking lot in Barrie during winter operations",
+  },
 } as const;
 
 export type SnowTestimonial = {
