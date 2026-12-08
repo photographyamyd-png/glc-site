@@ -42,7 +42,7 @@ export const SNOW_MEDIA = {
   /** Canonical hub / registry thumbnail — plow clearing a commercial lot. */
   hubDefault: snowRaster(
     "commercial-snow-removal-barrie-parking-lot-plow-truck.jpg",
-    "Ground Level Contracting truck clearing a commercial parking lot in Barrie before opening",
+    "Ground Level Contracting plow truck clearing a commercial parking lot in Barrie",
   ),
   barrieSnow2: snowRaster(
     "snow-removal-truck-loader-commercial-lot.jpg",
@@ -50,7 +50,7 @@ export const SNOW_MEDIA = {
   ),
   barrieRemoval2: snowRaster(
     "commercial-salting-plow-truck-barrie.jpg",
-    "Ground Level plow truck applying salt to a commercial parking lot in Barrie",
+    "Ground Level plow truck with a tailgate salt spreader pushing snow across a commercial parking lot",
   ),
   bedrock2: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (2).JPG",
@@ -95,15 +95,15 @@ export const SNOW_MEDIA = {
     ),
   industrialG: snowRaster(
     "commercial-snow-hauling-loader-simcoe.jpg",
-    "Loader stacking snow for off-site hauling from a commercial property",
+    "Wheel loader dumping a bucket of snow into a dump truck for off-site hauling",
   ),
   industrialS: snowRaster(
     "emergency-night-snow-clearing-industrial.jpg",
-    "Industrial snow-clearing equipment operating overnight after a storm",
+    "Ground Level skid steer pushing through deep snow",
   ),
   plazaParkside: snowRaster(
     "retail-plaza-snow-removal-parkside-loader.png",
-    "Loader and crew clearing snow and treating walkways at a commercial retail plaza",
+    "Wheel loader clearing snow in a retail plaza parking lot while shoppers walk the storefronts",
   ),
   officeCampusBarrie: snowRaster(
     "office-campus-snow-removal-barrie.png",
@@ -120,39 +120,39 @@ export const SNOW_MEDIA = {
   ),
   industrialBarrie: snowRaster(
     "industrial-snow-equipment-barrie.jpg",
-    "Industrial snow equipment on a Barrie commercial winter route",
+    "Ground Level plow truck and skid steer with a snow pusher parked on a plowed lot",
   ),
   plazaOrillia: snowRaster(
     "apartment-plaza-snow-removal-orillia.jpg",
-    "Loader and salt truck at an Orillia-area apartment and plaza lot",
+    "Ground Level pickup with a red plow blade and salt spreader on a cleared lot lined with evergreens",
   ),
   iceControlInnisfil: snowRaster(
     "commercial-ice-control-salting-innisfil.jpg",
-    "Ice control and salting equipment on an Innisfil commercial lot",
+    "Ground Level pickup raised on a hoist in a service garage",
   ),
   haulingWasaga: snowRaster(
     "snow-hauling-commercial-wasaga.jpg",
-    "Snow relocation and hauling for a Wasaga Beach commercial property",
+    "Snow-covered skid steer with a plow blade loaded on a flatbed truck at night",
   ),
   yardMidland: snowRaster(
     "industrial-yard-snow-clearing-midland.jpg",
-    "Heavy equipment clearing industrial yards near Midland",
+    "Operator in a Ground Level skid steer working beside a snowbank",
   ),
   skidSteerSimcoe: snowRaster(
     "skid-steer-snow-plow-simcoe.jpg",
-    "Skid steer with plow attachment on a Simcoe County commercial site",
+    "Ground Level plow truck and skid steer side by side on a cleared lot under blue sky",
   ),
   brandedPlowLot: snowRaster(
     "branded-plow-truck-commercial-lot-barrie.jpg",
-    "Ground Level Contracting plow truck clearing a commercial parking lot during a winter service visit",
+    "Ground Level pickup with a front plow pushing snow across a wide commercial lot near office buildings",
   ),
   industrialProof: snowRaster(
     "commercial-snow-clearing-industrial-proof.jpg",
-    "Ground Level industrial equipment clearing snow at an active commercial site",
+    "Loader filling a Ground Level dump truck with snow on a lit parking lot at night",
   ),
   heavyLoaderDocks: snowRaster(
     "industrial-snow-removal-loader-docks.jpg",
-    "Heavy loader clearing snow from loading docks and truck routes",
+    "Ground Level pickup with a front plow on a cleared lot beside storage buildings",
   ),
 } as const;
 
@@ -258,89 +258,36 @@ export const SNOW_HUB_HERO_LOOP_VIDEO: SnowHubVideo | null = snowVideo(
 /**
  * Single source of truth for every rendered alt on `/services/snow-removal/`.
  * Alts describe what is literally visible in each photo; city names only where the page
- * copy (not the photo) establishes them. Components must read alts from here, not SNOW_MEDIA.
+ * copy (not the photo) establishes them. Each slot points at its SNOW_MEDIA entry, so the
+ * catalog alt and the rendered alt are always the same string. Components read from here.
  */
 export const SNOW_HUB_PAGE_IMAGES = {
-  hero: {
-    src: SNOW_MEDIA.hubDefault.src,
-    alt: "Ground Level Contracting plow truck clearing a commercial parking lot in Barrie",
-  },
+  hero: SNOW_MEDIA.hubDefault,
   /** Six service bento cards — order matches `SNOW.services.items` image keys. */
   services: {
-    lot: {
-      src: SNOW_MEDIA.plazaParkside.src,
-      alt: "Wheel loader clearing snow in a retail plaza parking lot while shoppers walk the storefronts",
-    },
-    salt: {
-      src: SNOW_MEDIA.barrieRemoval2.src,
-      alt: "Ground Level plow truck with a tailgate salt spreader pushing snow across a commercial parking lot",
-    },
-    hauling: {
-      src: SNOW_MEDIA.industrialG.src,
-      alt: "Wheel loader dumping a bucket of snow into a dump truck for off-site hauling",
-    },
-    emergency: {
-      src: SNOW_MEDIA.industrialS.src,
-      alt: "Ground Level skid steer pushing through deep snow",
-    },
-    heavy: {
-      src: SNOW_MEDIA.heavyLoaderDocks.src,
-      alt: "Ground Level pickup with a front plow on a cleared lot beside storage buildings",
-    },
-    portfolio: {
-      src: SNOW_MEDIA.officeCampusBarrie.src,
-      alt: "Plow truck and loader clearing the entrance to a multi-building office campus",
-    },
+    lot: SNOW_MEDIA.plazaParkside,
+    salt: SNOW_MEDIA.barrieRemoval2,
+    hauling: SNOW_MEDIA.industrialG,
+    emergency: SNOW_MEDIA.industrialS,
+    heavy: SNOW_MEDIA.heavyLoaderDocks,
+    portfolio: SNOW_MEDIA.officeCampusBarrie,
   },
-  steps: {
-    src: SNOW_MEDIA.excavatorPiles.src,
-    alt: "Excavator breaking up compacted snow piles for removal from a commercial site",
-  },
-  areasFeature: {
-    src: SNOW_MEDIA.apartmentLot.src,
-    alt: "Ground Level loader and plow truck clearing snow from a multi-unit commercial parking lot",
-  },
+  steps: SNOW_MEDIA.excavatorPiles,
+  areasFeature: SNOW_MEDIA.apartmentLot,
   /** City coverage tiles — literal descriptions (photos do not show identifiable locations). */
   areas: {
-    lot: {
-      src: SNOW_MEDIA.industrialBarrie.src,
-      alt: "Ground Level plow truck and skid steer with a snow pusher parked on a plowed lot",
-    },
-    plaza: {
-      src: SNOW_MEDIA.plazaOrillia.src,
-      alt: "Ground Level pickup with a red plow blade and salt spreader on a cleared lot lined with evergreens",
-    },
-    ice: {
-      src: SNOW_MEDIA.iceControlInnisfil.src,
-      alt: "Ground Level pickup raised on a hoist in a service garage",
-    },
-    hauling: {
-      src: SNOW_MEDIA.haulingWasaga.src,
-      alt: "Snow-covered skid steer with a plow blade loaded on a flatbed truck at night",
-    },
-    heavy: {
-      src: SNOW_MEDIA.yardMidland.src,
-      alt: "Operator in a Ground Level skid steer working beside a snowbank",
-    },
-    campus: {
-      src: SNOW_MEDIA.skidSteerSimcoe.src,
-      alt: "Ground Level plow truck and skid steer side by side on a cleared lot under blue sky",
-    },
+    lot: SNOW_MEDIA.industrialBarrie,
+    plaza: SNOW_MEDIA.plazaOrillia,
+    ice: SNOW_MEDIA.iceControlInnisfil,
+    hauling: SNOW_MEDIA.haulingWasaga,
+    heavy: SNOW_MEDIA.yardMidland,
+    campus: SNOW_MEDIA.skidSteerSimcoe,
   },
   /** Desktop FAQ figure; the mobile FAQ background copy of this photo is decorative (alt=""). */
-  faq: {
-    src: SNOW_MEDIA.brandedPlowLot.src,
-    alt: "Ground Level pickup with a front plow pushing snow across a wide commercial lot near office buildings",
-  },
-  proof: {
-    src: SNOW_MEDIA.industrialProof.src,
-    alt: "Loader filling a Ground Level dump truck with snow on a lit parking lot at night",
-  },
+  faq: SNOW_MEDIA.brandedPlowLot,
+  proof: SNOW_MEDIA.industrialProof,
   /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
-  ctvPoster: {
-    src: SNOW_MEDIA.ctvSegmentPoster.src,
-    alt: "CTV News Barrie interview with Ground Level Contracting on commercial snow removal and ice control",
-  },
+  ctvPoster: SNOW_MEDIA.ctvSegmentPoster,
   /** Decorative only: SnowQuote renders this behind the form with alt="" inside an aria-hidden layer. */
   quote: {
     src: SNOW_MEDIA.barrieSnow2.src,
