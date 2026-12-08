@@ -66,7 +66,7 @@ export function SnowLocationPage({ location }: { location: GeoLocationDef }) {
               href="/services/snow-removal/"
               className="inline-flex min-h-[46px] items-center border-[3px] border-[color:var(--y)] px-[22px] font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--y)] hover:text-[color:var(--ink-deep)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
             >
-              Commercial snow removal hub
+              Commercial snow removal in Barrie and Orillia
             </Link>
             <Link
               href={copy.sibling.href}

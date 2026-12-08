@@ -1,10 +1,14 @@
 import Image from "next/image";
+import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowCallNow } from "@/components/snow/SnowCallNow";
 import { SnowQuoteForm } from "@/components/snow/SnowQuoteForm";
 import { snowBodyDark } from "@/components/snow/snow-ui";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
+
+const inlineLink =
+  "text-[color:var(--y)] underline decoration-[color:var(--y)]/50 underline-offset-4 hover:decoration-[color:var(--y)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
 
 export function SnowQuote() {
   return (
@@ -45,6 +49,21 @@ export function SnowQuote() {
             <div className="mt-10">
               <SnowCallNow tone="fill" />
             </div>
+            <p className={`mt-6 max-w-xl ${snowBodyDark}`}>
+              {SNOW.finalCta.talkFirst.lead}{" "}
+              <Link href={SNOW.finalCta.talkFirst.aboutHref} className={inlineLink}>
+                {SNOW.finalCta.talkFirst.aboutLabel}
+              </Link>{" "}
+              {SNOW.finalCta.talkFirst.contactLead}{" "}
+              <Link href={SNOW.finalCta.talkFirst.contactHref} className={inlineLink}>
+                {SNOW.finalCta.talkFirst.contactLabel}
+              </Link>
+              . {SNOW.finalCta.yearRound.lead}{" "}
+              <Link href={SNOW.finalCta.yearRound.href} className={inlineLink}>
+                {SNOW.finalCta.yearRound.label}
+              </Link>
+              .
+            </p>
           </div>
         </div>
         <aside className="lg:col-span-5">

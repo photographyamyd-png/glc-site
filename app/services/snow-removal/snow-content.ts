@@ -279,6 +279,20 @@ export const SNOW = {
     body: "Send your address, property type and opening hours. We'll review the site, map priority areas and provide a written commercial snow-removal quote.",
     callLabel: "Call now",
     powerLine: "Owners pick up. 24/7 dispatch.",
+    /** Internal links under the call buttons (rendered as one short line). */
+    talkFirst: {
+      lead: "Prefer to talk first? See how we work on our",
+      aboutLabel: "about page",
+      aboutHref: "/about/",
+      contactLead: "or reach us through the",
+      contactLabel: "contact page",
+      contactHref: "/contact/",
+    },
+    yearRound: {
+      lead: "Outside snow season we also handle",
+      label: "commercial excavation and site preparation",
+      href: "/services/excavation-site-preparation/",
+    },
     form: {
       submit: "Request my free quote",
     },
