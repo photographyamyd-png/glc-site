@@ -8,8 +8,7 @@ const stepGlassCard =
   "relative overflow-hidden border border-white/12 border-l-4 border-l-[color:var(--y)] bg-[rgb(10_12_11/0.35)] p-5 shadow-[0_12px_32px_rgb(0_0_0/0.22)] backdrop-blur-sm transition-[border-color,background-color] duration-200 hover:border-white/25 hover:bg-[rgb(10_12_11/0.5)]";
 
 function stepStaggerClass(i: number) {
-  if (i === 1) return "lg:-translate-y-4 motion-reduce:lg:translate-y-0";
-  if (i === 2) return "lg:translate-y-4 motion-reduce:lg:translate-y-0";
+  if (i % 2 === 1) return "lg:translate-y-4 motion-reduce:lg:translate-y-0";
   return "";
 }
 
@@ -59,7 +58,7 @@ export function SnowSteps() {
               className="pointer-events-none absolute bottom-0 left-[10px] top-0 w-[2px] bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--y)_60%,transparent)_14%,color-mix(in_srgb,var(--y)_70%,transparent)_86%,transparent)] sm:left-[14px] lg:hidden"
               aria-hidden
             />
-            <ol className="grid gap-6 lg:grid-cols-3">
+            <ol className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, i) => {
                 const index = String(i + 1).padStart(2, "0");
                 return (

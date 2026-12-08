@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { useCallback, useState, type MouseEvent } from "react";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import {
   snowBodyCompactDark,
@@ -111,21 +110,10 @@ function SnowServiceTile({
 
 export function SnowServices() {
   const items = SNOW.services.items;
-  const [selected, setSelected] = useState(0);
-
-  const onShortcutClick = useCallback((e: MouseEvent<HTMLAnchorElement>, index: number) => {
-    const id = `snow-service-${String(index + 1).padStart(2, "0")}`;
-    const target = document.getElementById(id);
-    if (!target) return;
-    e.preventDefault();
-    setSelected(index);
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-    e.currentTarget.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    history.replaceState(null, "", `#${id}`);
-  }, []);
 
   return (
     <section
+      id="services"
       className="section-major band-light relative scroll-mt-[var(--header)] overflow-hidden view-reveal"
       aria-labelledby="snow-services-h2"
     >
@@ -147,35 +135,8 @@ export function SnowServices() {
           <p className={`mt-[var(--s7)] ${snowBodyLight}`}>{SNOW.services.subheading}</p>
         </div>
 
-        <nav
-          aria-label="Snow service shortcuts"
-          className="sticky top-[var(--header)] z-20 -mx-4 mt-10 w-full min-w-0 border-y border-[color:var(--g200)] bg-[color:var(--brand-canvas)]/95 backdrop-blur-sm sm:-mx-6 sm:mt-12"
-        >
-          <ul className="grid w-full min-w-0 list-none gap-1.5 px-4 py-3 [grid-template-columns:repeat(auto-fit,minmax(min(100%,8.75rem),1fr))] sm:gap-2 sm:px-6">
-            {items.map((item, i) => {
-              const isSel = selected === i;
-              return (
-                <li key={item.title} className="min-w-0">
-                  <a
-                    href={`#snow-service-${String(i + 1).padStart(2, "0")}`}
-                    aria-current={isSel ? "true" : undefined}
-                    aria-label={`${item.title} — jump to section on this page`}
-                    onClick={(e) => onShortcutClick(e, i)}
-                    className={`box-border flex min-h-11 w-full items-center justify-center px-2.5 py-2 text-center font-label text-[length:clamp(0.6875rem,0.45rem+1.05vw,0.8125rem)] font-semibold uppercase tracking-[0.08em] transition-[background,color,box-shadow] sm:px-3 sm:tracking-[0.1em] md:px-3.5 ${
-                      isSel
-                        ? "bg-[color:var(--ink-deep)] text-white shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)]"
-                        : "border border-[color:var(--g200)] bg-white/80 text-ink hover:border-[color:var(--y)]/45"
-                    }`}
-                  >
-                    <span className="block w-full leading-snug [overflow-wrap:anywhere] line-clamp-2">{item.badge}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
 
-        <div className="relative mt-10 sm:mt-12">
+        <div className="relative mt-[var(--s7)] sm:mt-10">
           <span className={YELLOW_THREAD_VERTICAL} aria-hidden />
           <div className="flex flex-col gap-6 lg:grid lg:grid-cols-6 lg:grid-rows-3 lg:gap-4">
             {items.map((item, i) => (

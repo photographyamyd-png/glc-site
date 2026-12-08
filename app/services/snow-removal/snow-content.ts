@@ -41,7 +41,7 @@ export const SNOW = {
     h1Line1: "Commercial",
     h1Line2: "snow removal",
     h1Line3: "in Barrie & Orillia",
-    sub: "Plowing, salting and snow hauling for plazas, warehouses, offices and multi-site properties. On site before your first shift, with GPS-logged and written visit confirmation.",
+    sub: "Contractor went missing mid-storm last winter? We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch at your trigger depth and GPS-logged proof of every visit.",
     primaryCta: "Get a free quote",
     secondaryCta: "Call now",
     reassurance: "Free site walk. Written price. No obligation.",
@@ -121,17 +121,17 @@ export const SNOW = {
   },
 
   sectionCta: { label: "Get a quote for your lot", href: "#quote" },
+
+  /** In-page jump links under the hero (site header nav points at homepage anchors). */
+  pageNav: [
+    { label: "Services", href: "#services" },
+    { label: "How it works", href: "#process" },
+    { label: "Service area", href: "#coverage" },
+    { label: "FAQ", href: "#faq" },
+  ],
+  pageNavCta: { label: "Get a quote", href: "#quote" },
   alsoServing: "Also serving retail plazas and office campuses.",
 
-  /** Dark tonal bridge between CTV (light) and services (light) — breaks Visual Flatline. */
-  bridgeCta: {
-    eyebrow: "Book before the next storm",
-    headingLine1: "Lock your commercial lot",
-    headingLine2: "while capacity is open",
-    body: "Free site walk. Written plan and price. GPS-logged visits — owners pick up.",
-    primaryCta: "Get a free quote",
-    primaryHref: "#quote",
-  },
 
   steps: {
     eyebrow: "How it works",
@@ -143,10 +143,14 @@ export const SNOW = {
       },
       {
         title: "Written plan and price",
-        text: "Trigger depth, response time and what is included, in writing. Seasonal, per-event or hybrid.",
+        text: "Trigger depth (typically 2.5 to 5 cm), response time and what is included, in writing. Seasonal, per-event or hybrid.",
       },
       {
-        title: "We plow. You get proof.",
+        title: "We roll at your trigger, 24/7",
+        text: "When snow hits your trigger depth, crews dispatch automatically, day or night. No call required.",
+      },
+      {
+        title: "You get proof",
         text: "GPS-logged arrival and finish times after each visit. Send it to your insurer or your tenants.",
       },
     ],
@@ -215,10 +219,6 @@ export const SNOW = {
         a: "It depends on your lot size, how often you need service, whether you want ice control and hauling, and the contract type. We walk your site for free and send a written price before the first storm, so you know your number up front.",
       },
       {
-        q: "Should I choose a seasonal, per-event or hybrid contract?",
-        a: "Seasonal gives you a fixed cost and reserved capacity, and suits multi-site and high-liability properties. Per-event bills only when we plow, and suits sites with variable use. Hybrid is a seasonal base plus per-event billing for hauling and extreme storms. We will recommend one after the site walk. For portfolios, we use one winter standard, one point of contact and consolidated invoicing.",
-      },
-      {
         q: "How fast do you respond to a snowfall or ice storm?",
         a: "Dispatch runs 24/7. Standard accounts are cleared by your agreed opening time. Priority accounts get an on-site response window written into the contract.",
       },
@@ -249,20 +249,6 @@ export const SNOW = {
     ],
   },
 
-  proof: {
-    eyebrow: "Proof of service",
-    headingLine1: "Commercial winter operations",
-    headingLine2: "backed by proof",
-    items: [
-      "GPS-logged arrival and finish times after each visit",
-      "$5M+ commercial liability insurance",
-      "WSIB-compliant crews",
-      "Written trigger depth and service scope",
-      "Direct access to the owners",
-      "Coverage for Barrie, Orillia and Simcoe County",
-    ],
-    cta: "Get a quote for your lot",
-  },
 
   quotes: {
     eyebrow: "Client Feedback",

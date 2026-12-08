@@ -3,12 +3,10 @@ import { SNOW_META } from "@/app/services/snow-removal/snow-content";
 import { CtvProof } from "@/components/snow/CtvProof";
 import { MobileCallBar } from "@/components/snow/MobileCallBar";
 import { SnowAreas } from "@/components/snow/SnowAreas";
-import { SnowCtvBridgeCta } from "@/components/snow/SnowCtvBridgeCta";
 import { SnowFaq } from "@/components/snow/SnowFaq";
 import { SnowHero } from "@/components/snow/SnowHero";
-import { SnowProofStrip } from "@/components/snow/SnowProofStrip";
 import { SnowQuote } from "@/components/snow/SnowQuote";
-import { SnowQuotes } from "@/components/snow/SnowQuotes";
+import { SnowPageNav } from "@/components/snow/SnowPageNav";
 import { SnowSchema } from "@/components/snow/SnowSchema";
 import { SnowServices } from "@/components/snow/SnowServices";
 import { SnowSteps } from "@/components/snow/SnowSteps";
@@ -38,15 +36,14 @@ export default function SnowRemovalPage() {
     <>
       <SnowSchema />
       <main id="main" className="pb-20 md:pb-0">
+        {/* Problem -> solution in the hero, then: services, process, service area + CTV, FAQ, quote. */}
         <SnowHero />
-        <CtvProof />
-        <SnowCtvBridgeCta />
+        <SnowPageNav />
         <SnowServices />
         <SnowSteps />
-        <SnowQuotes />
         <SnowAreas />
+        <CtvProof />
         <SnowFaq />
-        <SnowProofStrip />
         <SnowQuote />
       </main>
       <MobileCallBar />
