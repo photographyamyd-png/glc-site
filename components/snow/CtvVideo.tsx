@@ -54,7 +54,7 @@ export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema"
             <p className="font-serif text-xs font-bold uppercase leading-tight tracking-[0.06em] sm:text-sm">
               {ctvSnowFeature.posterKicker}
             </p>
-            <p className="mt-1 text-[11px] leading-snug text-white/85">{ctvSnowFeature.posterKickerSub}</p>
+            <p className="mt-1 text-xs leading-snug text-white/85">{ctvSnowFeature.posterKickerSub}</p>
           </div>
           <button
             type="button"
@@ -71,7 +71,7 @@ export function CtvVideo({ variant = "framed" }: { variant?: "framed" | "cinema"
           </button>
         </>
       )}
-      <p className="pointer-events-none absolute bottom-0 left-0 z-[4] flex h-11 w-[min(100%,320px)] items-center bg-[#C8102E] px-3 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+      <p className="pointer-events-none absolute bottom-0 left-0 z-[4] flex h-11 w-[min(100%,320px)] items-center bg-[#C8102E] px-3 font-label text-xs font-semibold uppercase tracking-[0.08em] text-white">
         CTV NEWS BARRIE | {SNOW.ctv.date}
       </p>
     </div>

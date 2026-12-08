@@ -18,7 +18,7 @@ export function SnowPageNav() {
             <li key={item.href} className="shrink-0">
               <Link
                 href={item.href}
-                className="inline-flex min-h-11 items-center px-3 font-label text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:text-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center px-3 font-label text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:text-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
               >
                 {item.label}
               </Link>

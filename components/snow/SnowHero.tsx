@@ -79,7 +79,7 @@ export function SnowHero() {
           </div>
 
           {/* The one bold object: CTV broadcast still on the yellow offset plate. */}
-          <figure className="hero-phone min-w-0 lg:col-span-5">
+          <figure className="hero-phone min-w-0 md:max-w-xl lg:col-span-5 lg:max-w-none">
             <div className="relative pb-3 pr-3 sm:pb-4 sm:pr-4">
               <div
                 className="absolute bottom-0 right-0 left-3 top-3 bg-[color:var(--y)] sm:left-4 sm:top-4"
