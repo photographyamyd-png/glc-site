@@ -12,7 +12,6 @@ describe("snow hub page imagery", () => {
     const srcs = [
       SNOW_HUB_PAGE_IMAGES.hero.src,
       SNOW_HUB_PAGE_IMAGES.steps.src,
-      SNOW_HUB_PAGE_IMAGES.areasFeature.src,
       SNOW_HUB_PAGE_IMAGES.faq.src,
       SNOW_HUB_PAGE_IMAGES.proof.src,
       SNOW_HUB_PAGE_IMAGES.quote.src,
@@ -21,7 +20,7 @@ describe("snow hub page imagery", () => {
       SNOW_HUB_CTV_POSTER.src,
     ];
 
-    expect(srcs).toHaveLength(16);
-    expect(new Set(srcs).size).toBe(16);
+    expect(srcs).toHaveLength(15);
+    expect(new Set(srcs).size).toBe(15);
   });
 });

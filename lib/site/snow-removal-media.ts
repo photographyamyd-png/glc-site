@@ -54,7 +54,7 @@ export const SNOW_MEDIA = {
   ),
   bedrock2: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (2).JPG",
-    "Heavy civil equipment and winter operations context on a Ground Level Contracting commercial site",
+    "Skid steer with a wide snow blade on a gravel lot after a snowfall",
   ),
   bedrock3: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (3).JPG",
@@ -85,7 +85,7 @@ export const SNOW_MEDIA = {
   ),
   ctvComma: snowRaster(
     "247 snow service Orillia, commercial salting Barrie, commercial snow removal Barrie, emergency snow removal Simcoe., Ground Level Contracting, CTV.JPG",
-    "Winter maintenance and commercial salting operations by Ground Level Contracting",
+    "Ground Level dump truck hauling a skid steer on a trailer at night during a snowfall",
   ),
   /** Leftover industrial stills not yet renamed (2, 3). */
   industrial: (n: number) =>
@@ -262,32 +262,33 @@ export const SNOW_HUB_HERO_LOOP_VIDEO: SnowHubVideo | null = snowVideo(
  * catalog alt and the rendered alt are always the same string. Components read from here.
  */
 export const SNOW_HUB_PAGE_IMAGES = {
-  hero: SNOW_MEDIA.hubDefault,
+  /** Poster for the hero loop video (the original hub hero still) and LCP image. */
+  hero: SNOW_MEDIA.barrieSnow2,
   /** Six service bento cards — order matches `SNOW.services.items` image keys. */
   services: {
     lot: SNOW_MEDIA.plazaParkside,
     salt: SNOW_MEDIA.barrieRemoval2,
     hauling: SNOW_MEDIA.industrialG,
-    emergency: SNOW_MEDIA.industrialS,
-    heavy: SNOW_MEDIA.heavyLoaderDocks,
+    emergency: SNOW_MEDIA.ctvComma,
+    heavy: SNOW_MEDIA.bedrock2,
     portfolio: SNOW_MEDIA.officeCampusBarrie,
   },
   steps: SNOW_MEDIA.excavatorPiles,
-  areasFeature: SNOW_MEDIA.apartmentLot,
   /** Coverage tiles: Barrie, Orillia, Simcoe County only (hub targets these three). */
   areas: {
-    lot: SNOW_MEDIA.industrialBarrie,
+    lot: SNOW_MEDIA.brandedPlowLot,
     plaza: SNOW_MEDIA.plazaOrillia,
     campus: SNOW_MEDIA.skidSteerSimcoe,
   },
   /** Desktop FAQ figure; the mobile FAQ background copy of this photo is decorative (alt=""). */
-  faq: SNOW_MEDIA.brandedPlowLot,
+  faq: SNOW_MEDIA.heavyLoaderDocks,
+  /** Critical-sites positioning block. */
   proof: SNOW_MEDIA.industrialProof,
   /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
   ctvPoster: SNOW_MEDIA.ctvSegmentPoster,
   /** Decorative only: SnowQuote renders this behind the form with alt="" inside an aria-hidden layer. */
   quote: {
-    src: SNOW_MEDIA.barrieSnow2.src,
+    src: SNOW_MEDIA.industrial(3).src,
     alt: "",
   },
 } as const;
@@ -300,7 +301,6 @@ export function assertSnowHubPageImagesUnique(): void {
   const srcs = [
     SNOW_HUB_PAGE_IMAGES.hero.src,
     SNOW_HUB_PAGE_IMAGES.steps.src,
-    SNOW_HUB_PAGE_IMAGES.areasFeature.src,
     SNOW_HUB_PAGE_IMAGES.faq.src,
     SNOW_HUB_PAGE_IMAGES.proof.src,
     SNOW_HUB_PAGE_IMAGES.quote.src,

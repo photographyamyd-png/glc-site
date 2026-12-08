@@ -14,6 +14,12 @@ const BY_SLUG = {
   "commercial-snow-removal-barrie-ontario": SNOW_LOCATION_BARRIE,
 } as const;
 
+/** Each town page gets its own hero photo (the hub uses neither). */
+const HERO_BY_SLUG = {
+  "commercial-snow-removal-orillia-ontario": SNOW_MEDIA.hubDefault,
+  "commercial-snow-removal-barrie-ontario": SNOW_MEDIA.apartmentLot,
+} as const;
+
 export function isFeaturedSnowLocation(
   slug: string,
 ): slug is keyof typeof BY_SLUG {
@@ -26,6 +32,7 @@ export function SnowLocationPage({ location }: { location: GeoLocationDef }) {
   }
 
   const copy = BY_SLUG[location.slug];
+  const heroImage = HERO_BY_SLUG[location.slug];
 
   return (
     <article>
@@ -33,8 +40,8 @@ export function SnowLocationPage({ location }: { location: GeoLocationDef }) {
       <section className="hero-stage section-major band-dark-field relative min-h-[420px] overflow-hidden">
         <div className="absolute inset-0 z-0" aria-hidden>
           <Image
-            src={SNOW_MEDIA.hubDefault.src}
-            alt={SNOW_MEDIA.hubDefault.alt}
+            src={heroImage.src}
+            alt={heroImage.alt}
             fill
             priority
             sizes="100vw"
