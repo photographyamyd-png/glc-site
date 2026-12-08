@@ -18,7 +18,7 @@ export function SnowSteps() {
   return (
     <GLDarkRasterFeatureSection
       id="process"
-      className="scroll-mt-[var(--header)]"
+      className="scroll-mt-2 lg:scroll-mt-[72px]"
       data-accent-family="process"
       data-accent-zone="timeline-sequence"
       aria-labelledby="snow-steps-h2"

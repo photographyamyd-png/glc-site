@@ -14,7 +14,7 @@ export function SnowQuote() {
   return (
     <section
       id="quote"
-      className="section-major band-dark-field relative scroll-mt-[var(--header)] overflow-hidden border-t border-[color:var(--y)] view-reveal"
+      className="section-major band-dark-field relative scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden border-t border-[color:var(--y)] view-reveal"
       aria-labelledby="snow-quote-h2"
     >
       <div className="absolute inset-0 z-0" aria-hidden>

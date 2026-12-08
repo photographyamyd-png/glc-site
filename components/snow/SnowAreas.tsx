@@ -14,7 +14,7 @@ export function SnowAreas() {
   return (
     <section
       id="coverage"
-      className="section-major band-light relative isolate scroll-mt-[var(--header)] overflow-hidden view-reveal"
+      className="section-major band-light relative isolate scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
       aria-labelledby="snow-areas-h2"
     >
       <div

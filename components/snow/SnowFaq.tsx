@@ -8,7 +8,7 @@ export function SnowFaq() {
   return (
     <section
       id="faq"
-      className="section-major band-light relative isolate scroll-mt-[var(--header)] overflow-hidden view-reveal"
+      className="section-major band-light relative isolate scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
       aria-labelledby="snow-faq-h2"
     >
       <ClaudeLogicWatermark placement="center-left" className="opacity-[0.07]" />

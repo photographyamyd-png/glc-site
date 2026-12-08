@@ -15,7 +15,7 @@ export function CtvProof() {
   return (
     <section
       id="ctv"
-      className="section-major band-dark-field relative isolate scroll-mt-[var(--header)] overflow-hidden view-reveal"
+      className="section-major band-dark-field relative isolate scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
       aria-labelledby="snow-ctv-h2"
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1 bg-[color:var(--y)]" aria-hidden />

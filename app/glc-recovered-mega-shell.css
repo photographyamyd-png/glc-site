@@ -55,18 +55,20 @@
   padding: 8px 24px;
 }
 
-@media (max-width: 480px) {
+/* Phones: keep location + both owner numbers, drop the rotating tagline so the
+   fixed header stays short and in-page anchors are not covered. */
+@media (max-width: 639px) {
   .gl-header__utility-inner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 8px 14px;
+    padding: 6px 14px;
+  }
+
+  .gl-header__utility-left {
+    row-gap: 4px;
+    column-gap: 12px;
   }
 
   .gl-header__utility-rotator {
-    text-align: left;
-    max-width: 100%;
-    white-space: normal;
+    display: none;
   }
 }
 

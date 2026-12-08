@@ -14,7 +14,7 @@ import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 
 const REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
-const TILE_SCROLL_MT = "scroll-mt-[calc(var(--header)+88px)]";
+const TILE_SCROLL_MT = "scroll-mt-2 lg:scroll-mt-[72px]";
 const YELLOW_THREAD_VERTICAL =
   "pointer-events-none absolute left-[19px] top-2 bottom-2 z-0 w-[2px] bg-[linear-gradient(180deg,transparent,color-mix(in_srgb,var(--y)_70%,transparent)_10%,color-mix(in_srgb,var(--y)_70%,transparent)_90%,transparent)] lg:hidden";
 
@@ -114,7 +114,7 @@ export function SnowServices() {
   return (
     <section
       id="services"
-      className="section-major band-light relative scroll-mt-[var(--header)] overflow-hidden view-reveal"
+      className="section-major band-light relative scroll-mt-2 lg:scroll-mt-[72px] overflow-hidden view-reveal"
       aria-labelledby="snow-services-h2"
     >
       <div
