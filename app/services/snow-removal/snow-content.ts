@@ -47,6 +47,10 @@ export const SNOW = {
     reassurance: "Free site walk. Written price. No obligation.",
     promise: "",
     ctvBadge: "Seen on CTV News Barrie",
+    /** Visible hero chip linking to the #ctv section (marquee keeps ctvBadge). */
+    ctvChip: "As seen on CTV News Barrie",
+    coverageSentence:
+      "Serving Barrie, Orillia, Innisfil, Wasaga Beach, Midland and the rest of Simcoe County.",
   },
 
   stats: [

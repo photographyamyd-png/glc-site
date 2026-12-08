@@ -262,7 +262,7 @@ export const SNOW_HUB_CTV_POSTER = SNOW_MEDIA.ctvSegmentPoster;
 export const SNOW_HUB_PAGE_IMAGES = {
   hero: {
     src: SNOW_MEDIA.hubDefault.src,
-    alt: "Ground Level Contracting truck clearing a commercial parking lot in Barrie before opening",
+    alt: "Ground Level Contracting plow truck clearing a commercial parking lot in Barrie",
   },
   /** Six service bento cards — order matches `SNOW.services.items` image keys. */
   services: {

@@ -14,9 +14,12 @@ const barRamon =
 export function SnowCallNow({
   tone = "outline",
   showLabel = true,
+  showNumbers = false,
 }: {
   tone?: keyof typeof linkClass;
   showLabel?: boolean;
+  /** Append the visible phone number to each button label (non-bar tones). */
+  showNumbers?: boolean;
 }) {
   const terryClass = linkClass[tone];
   const ramonClass = tone === "bar" ? barRamon : linkClass[tone];
@@ -27,10 +30,14 @@ export function SnowCallNow({
       {showLabel && tone !== "bar" ? <p className="eyebrow text-white">{SNOW.callNow.label}</p> : null}
       <div className={flatten ? "contents" : "flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-stretch"}>
         <a href={`tel:${SNOW.phones.terry.tel}`} className={terryClass}>
-          {tone === "bar" ? SNOW.phones.terry.name : `Call ${SNOW.phones.terry.name}`}
+          {tone === "bar"
+            ? SNOW.phones.terry.name
+            : `Call ${SNOW.phones.terry.name}${showNumbers ? ` ${SNOW.phones.terry.display}` : ""}`}
         </a>
         <a href={`tel:${SNOW.phones.ramon.tel}`} className={ramonClass}>
-          {tone === "bar" ? SNOW.phones.ramon.name : `Call ${SNOW.phones.ramon.name}`}
+          {tone === "bar"
+            ? SNOW.phones.ramon.name
+            : `Call ${SNOW.phones.ramon.name}${showNumbers ? ` ${SNOW.phones.ramon.display}` : ""}`}
         </a>
       </div>
     </div>
