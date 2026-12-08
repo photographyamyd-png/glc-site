@@ -10,6 +10,9 @@ import { getSocialProfileUrls } from "@/lib/site/social-profiles";
 
 const SITE = site as SiteConfig;
 
+/** Only brand mark in public/images/Logos (the old glc-logo.png / ground-level-logo.png were removed). */
+const LOGO_PATH = "/images/Logos/ground-level-mark.png";
+
 /** Barrie service-area centroid for LocalBusiness geo (no storefront). */
 const BARRIE_GEO = {
   "@type": "GeoCoordinates" as const,
@@ -34,7 +37,11 @@ export function SiteJsonLd() {
     "@id": `${siteUrl}/#business`,
     name: SITE.name,
     legalName: SITE.legalName,
-    image: `${siteUrl}/images/Logos/ground-level-mark.png`,
+    image: `${siteUrl}${LOGO_PATH}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${LOGO_PATH}`,
+    },
     description: SITE.description,
     url: siteUrl,
     telephone: phoneSchema,

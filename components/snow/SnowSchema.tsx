@@ -1,7 +1,7 @@
 import { SNOW, SNOW_META } from "@/app/services/snow-removal/snow-content";
 import { ctvSnowFeature } from "@/lib/site/ctv-snow-feature";
 import { getSiteUrl } from "@/lib/site/metadata";
-import { SNOW_HUB_CTV_POSTER } from "@/lib/site/snow-removal-media";
+import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 export function SnowSchema() {
   const siteUrl = getSiteUrl();
@@ -16,6 +16,14 @@ export function SnowSchema() {
     description: SNOW_META.description,
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": businessId },
+    inLanguage: "en-CA",
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${siteUrl}${SNOW_HUB_PAGE_IMAGES.hero.src}`,
+      caption: SNOW_HUB_PAGE_IMAGES.hero.alt,
+    },
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    mainEntity: { "@id": `${pageUrl}#service` },
   };
 
   const service = {
@@ -74,8 +82,8 @@ export function SnowSchema() {
     embedUrl: ctvSnowFeature.segmentEmbedSrc,
     contentUrl: ctvSnowFeature.ctvArticleUrl,
     url: ctvSnowFeature.ctvArticleUrl,
-    thumbnailUrl: `${siteUrl}${SNOW_HUB_CTV_POSTER.src}`,
-    publisher: { "@id": businessId },
+    thumbnailUrl: `${siteUrl}${SNOW_HUB_PAGE_IMAGES.ctvPoster.src}`,
+    // No `publisher`: CTV News published this segment, not Ground Level Contracting.
   };
 
   const payload = {
