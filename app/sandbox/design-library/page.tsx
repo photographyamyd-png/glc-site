@@ -42,6 +42,9 @@ export default function DesignLibrarySandboxPage() {
         <a href="/sandbox/design-library/hauling/" className="cta-hero-fill inline-flex min-h-11 items-center px-5 text-xs font-semibold uppercase tracking-[0.12em]">
           Hauling page sections (H1 to H11)
         </a>
+        <a href="/sandbox/design-library/brand/" className="cta-hero-fill inline-flex min-h-11 items-center px-5 text-xs font-semibold uppercase tracking-[0.12em]">
+          Brand guide (single source of truth)
+        </a>
         <a href="/sandbox/design-library/fonts/" className="cta-hero-fill inline-flex min-h-11 items-center px-5 text-xs font-semibold uppercase tracking-[0.12em]">
           Font pairings (F1 to F3)
         </a>
