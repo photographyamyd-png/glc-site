@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
+import { GlcStackLines } from "@/components/design-library/GlcLayers";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowContainer, snowLede, snowSpace } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
@@ -72,6 +73,18 @@ export function SnowAreas() {
       className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-areas-h2"
     >
+      {/* Brand L-mark (yellow + grey) filling the right third, with the stack lines used on the dark bands. */}
+      <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full overflow-hidden lg:w-1/3" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
+        <img
+          src="/images/Logos/claude-logic-mark.svg"
+          alt=""
+          width={100}
+          height={100}
+          className="absolute -right-[14%] top-[1%] h-auto w-[62vw] max-w-none opacity-[0.22] sm:w-[48vw] lg:right-[4%] lg:top-[3%] lg:w-[min(27vw,400px)] lg:opacity-[0.4]"
+        />
+      </div>
+      <GlcStackLines tone="light" className="-z-10 right-[-120px] top-[38%] hidden -rotate-[14deg] opacity-80 lg:block" />
       <div className={snowContainer}>
         <SnowSectionHead
           id="snow-areas-h2"
