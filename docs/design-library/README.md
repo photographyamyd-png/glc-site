@@ -30,4 +30,24 @@ Motif geometry comes from the site's own assets: `public/images/Logos/claude-log
 | Mega panel shell | `components/design-library/MegaPanelShell.tsx` | Dark photo panel + glass intro + grid |
 | Mega link column | `components/design-library/MegaLinkList.tsx` | Company list with growing yellow dash |
 | Mega menu spec | `docs/design-library/mega-menu.md` | Layout, tokens, type, every transition, drawer, a11y |
-| Preview | `/sandbox/design-library/` | Dev + Vercel Preview only |
+| Hauling page sections H1-H11 | `components/design-library/HaulingSectionsLibrary.tsx` | Same live components and props, labelled |
+| Preview | `/sandbox/design-library/` and `/sandbox/design-library/hauling/` | Dev + Vercel Preview only |
+
+## Hauling page sections (from /services/hauling-site-clearing-logistics/)
+
+Rendered by the same components as the live page, so motion and hover match exactly. Change them in the library by passing new props, never by editing the live page.
+
+- **H1 Hero**: big stacked headline with yellow lines, rolling background photo, glass stat cards (Tons / Hours / Sites), coverage chips, angled CTA buttons.
+- **H2 Scope intro with photo**: copy, four scope points and a CTA beside a tall photo with an overlapping stat badge.
+- **H3 Visual divider band**: two full-bleed photos side by side between sections.
+- **H4 Field services card grid (dark)**: numbered dark cards with icons and "Learn more" links on a light inset panel.
+- **H5 Mid-page CTA band**: dark angled band with a big heading, phone number and email button.
+- **H6 Why choose cards with hover fill**: big yellow heading, numbered rows that reveal on scroll and fill on hover, giant faint GLC letters.
+- **H7 Process steps**: dark left panel with heading and big step number, three steps with yellow markers on the right.
+- **H8 FAQ service card grid**: FAQ questions as numbered dark cards.
+- **H9 Coverage area**: service-area section.
+- **H10 Related services grid**: same card grid as H4 for the other service lines.
+- **H11 Final CTA band**: closing dark CTA band with phone and email.
+
+Note: the live hauling hero's rolling background is a few pixels wider than the screen (8px at 390, 14px at 1440), so the page can nudge sideways. The library copy shows the same thing; fix it in the library version when critiquing H1.
+
