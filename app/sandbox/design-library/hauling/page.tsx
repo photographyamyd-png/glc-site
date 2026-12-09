@@ -30,7 +30,7 @@ export default function HaulingLibrarySandboxPage() {
   const related = PRIMARY_SERVICES.filter((s) => s.slug !== SLUG).slice(0, 5);
   const hero = getServiceImage(SLUG);
   return (
-    <main>
+    <div>
       <HaulingSectionsLibrary
         {...buildHaulingGlcDnaLaneProps({
           detail,
@@ -41,6 +41,6 @@ export default function HaulingLibrarySandboxPage() {
           proofImage: getHaulingScopeProofImage(),
         })}
       />
-    </main>
+    </div>
   );
 }

@@ -35,12 +35,15 @@ export default function DesignLibrarySandboxPage() {
   if (sandboxHidden()) notFound();
 
   return (
-    <main className="bg-[color:var(--brand-canvas)] pt-[var(--site-header-offset)]">
+    <div className="bg-[color:var(--brand-canvas)] pt-[var(--site-header-offset)]">
       <h1 className="sr-only">Design library</h1>
       <div className="mx-auto flex max-w-[var(--max)] flex-wrap items-center gap-4 px-4 pt-10 sm:px-8">
         <p className="eyebrow text-ink">More in the library</p>
         <a href="/sandbox/design-library/hauling/" className="cta-hero-fill inline-flex min-h-11 items-center px-5 text-xs font-semibold uppercase tracking-[0.12em]">
           Hauling page sections (H1 to H11)
+        </a>
+        <a href="/sandbox/design-library/fonts/" className="cta-hero-fill inline-flex min-h-11 items-center px-5 text-xs font-semibold uppercase tracking-[0.12em]">
+          Font pairings (F1 to F3)
         </a>
       </div>
       <div className="h-24" />
@@ -105,6 +108,6 @@ export default function DesignLibrarySandboxPage() {
         </div>
       </section>
       <div className="h-24" />
-    </main>
+    </div>
   );
 }
