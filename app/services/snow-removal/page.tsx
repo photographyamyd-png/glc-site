@@ -36,7 +36,7 @@ export default function SnowRemovalPage() {
   return (
     <>
       <SnowSchema />
-      <main id="main" className="pb-20 md:pb-0">
+      <main id="main" className="type-trial-f2 pb-20 md:pb-0">
         {/* CTA-first video hero, then: who we serve, services, process, service area, CTV, FAQ, quote. */}
         <SnowHero />
         <SnowPageNav />

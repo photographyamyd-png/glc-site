@@ -74,7 +74,7 @@ export const snowH2Base =
   "font-serif text-[clamp(2rem,4.2vw,3.5rem)] font-bold uppercase leading-[1] tracking-[-0.02em] [text-wrap:balance]";
 /** Card / step H3: 20 -> 24px. */
 export const snowH3Base =
-  "font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] [text-wrap:balance] sm:text-2xl";
+  "snow-h3 font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] [text-wrap:balance] sm:text-2xl";
 /** Section lede (one per section, under the H2). */
 export const snowLede = "font-sans text-[17px] leading-[1.6] [text-wrap:pretty]";
 /** Card and step body text. */

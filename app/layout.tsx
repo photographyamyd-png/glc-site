@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Oswald, Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { Oswald, Barlow_Condensed, Source_Sans_3, Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
@@ -42,6 +42,23 @@ const sourceSans3 = Source_Sans_3({
   adjustFontFallback: true,
 });
 
+/** Type trial F2 (Oswald + Roboto), used only inside .type-trial-f2 (snow page). Not preloaded elsewhere. */
+const roboto = Roboto({
+  variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const robotoCondensed = Roboto_Condensed({
+  variable: "--font-roboto-condensed",
+  subsets: ["latin"],
+  weight: ["600"],
+  display: "swap",
+  preload: false,
+});
+
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
@@ -80,6 +97,8 @@ export default async function RootLayout({
         oswald.variable,
         barlowCondensed.variable,
         sourceSans3.variable,
+        roboto.variable,
+        robotoCondensed.variable,
         "font-sans",
       )}
     >
