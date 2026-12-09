@@ -1,14 +1,16 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Barlow, Barlow_Semi_Condensed, Inter, Roboto, Roboto_Condensed } from "next/font/google";
 import { FontPairingCard } from "@/components/design-library/FontPairingCard";
 import { buildPageMetadata } from "@/lib/site/metadata";
 
-const inter = Inter({ subsets: ["latin"], weight: ["400", "600"], display: "swap" });
-const roboto = Roboto({ subsets: ["latin"], weight: ["400"], display: "swap" });
-const robotoCond = Roboto_Condensed({ subsets: ["latin"], weight: ["600"], display: "swap" });
-const barlow = Barlow({ subsets: ["latin"], weight: ["400"], display: "swap" });
-const barlowSemi = Barlow_Semi_Condensed({ subsets: ["latin"], weight: ["600"], display: "swap" });
+/** Loaded at view time from Google Fonts (not at build time), so preview builds never depend on font downloads. */
+const FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto:wght@400&family=Roboto+Condensed:wght@600&family=Barlow:wght@400&family=Barlow+Semi+Condensed:wght@600&display=swap";
+const inter = { style: { fontFamily: "'Inter', system-ui, sans-serif" } };
+const roboto = { style: { fontFamily: "'Roboto', system-ui, sans-serif" } };
+const robotoCond = { style: { fontFamily: "'Roboto Condensed', system-ui, sans-serif" } };
+const barlow = { style: { fontFamily: "'Barlow', system-ui, sans-serif" } };
+const barlowSemi = { style: { fontFamily: "'Barlow Semi Condensed', system-ui, sans-serif" } };
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Design library: font pairings | Sandbox",
@@ -26,6 +28,8 @@ export default function FontPairingsSandboxPage() {
   if (sandboxHidden()) notFound();
   return (
     <div className="bg-[color:var(--g50,#f7f7f7)] px-4 py-14 sm:px-8">
+      {/* eslint-disable-next-line @next/next/no-page-custom-font -- sandbox-only comparison page */}
+      <link rel="stylesheet" href={FONTS_HREF} precedence="default" />
       <div className="mx-auto max-w-[var(--max)]">
         <h1 className="font-serif text-3xl font-bold uppercase text-ink">Font pairings for subheadings and body text</h1>
         <p className="mt-3 max-w-[70ch] text-[color:var(--text-600)]">
