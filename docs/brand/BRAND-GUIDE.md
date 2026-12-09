@@ -1,6 +1,6 @@
 # GLC brand guide (single source of truth)
 
-**Status:** draft awaiting Amy's approval (2026-12-09). Nothing here is applied to live pages yet.
+**Status (2026-12-09):** X1–X13 approved by Amy (final rules below). X14–X18 and the new-variant items still need her pick. Nothing is applied to live pages yet.
 
 **Visual guide (preview and dev only, noindex, under the robots-disallowed `/sandbox/` path):**
 
@@ -28,32 +28,40 @@ Every item below carries the same code as on the guide page. "New variant" means
 
 Every place the live site does the same job two or more ways. Each one is a single switch in the **Choices** panel (the yellow button, bottom right; a bottom sheet on phones). Picking an option restyles the whole guide at once, including the live header and footer shown on it. Picks are saved in the browser and can be copied as text with "Copy my picks".
 
-"Amy decided" means Amy already chose it in the thread. "Proposed" is my recommendation and becomes permanent only after Amy approves it.
+X1–X13 were approved by Amy on 2026-12-09 and are now locked (the panel shows them collapsed, with "Unlock to change"). X14–X18 are open: the suggested option shows until Amy picks.
 
 | # | Choice | The contradiction today | Options (where used today) | Default |
 |---|---|---|---|---|
-| X1 | Body font | Every live page uses Source Sans 3; the snow rebuild and this guide use Roboto. | **Roboto** (snow rebuild, this guide) · Source Sans 3 (home, about, contact, all service pages) | Roboto (Amy decided) |
-| X2 | Label, eyebrow and button font | Eyebrows are Barlow Condensed; buttons mix Barlow and Source Sans; the guide uses Roboto Condensed. | **Roboto Condensed** (snow card titles, this guide) · Barlow Condensed (eyebrows everywhere, homepage buttons) | Roboto Condensed (Amy decided) |
-| X3 | H1 weight | 400 on home, excavation and live snow; 600 on about, contact and four service pages; 700 on hauling. | **700** (hauling) · 600 (about, contact, grading, drainage, foundations, services) · 400 (home, excavation, live snow) | 700 (proposed) |
-| X4 | H2 size on desktop | 18 combinations from 18px to 58px. | 36px (home, excavation, drainage, grading) · **48px** (this guide) · 56px (snow rebuild, hauling CTA bands) | 48px (Amy decided) |
-| X5 | Heading accent | Snow uses three at once. | **Yellow last line** (home hero, hauling, snow process/CTV/quote) · yellow highlighter bar (snow services, coverage, FAQ) · none (several service H2s) | Yellow last line (Amy decided) |
-| X6 | Eyebrow mark | Hauling and homepage eyebrows start with a yellow dash; snow and the guide don't. | **Plain, spine carries the yellow** (snow, guide) · yellow dash before (hauling, homepage) | Plain (proposed) |
-| X7 | Body line spacing | 37 size and spacing combinations, 1.43 to 1.82. | 1.5 (homepage cards, drainage) · **1.65** (snow rebuild, guide) · 1.72 (most service pages) | 1.65 (proposed) |
-| X8 | Button label size | 11, 12 and 13px; 11px breaks the 12px floor. | 12px (homepage, service pages) · 13px (hauling, foundations) · **14px** (guide) | 14px (proposed) |
-| X9 | Button heights | 32, 40, 41, 44, 45, 48, 50, 52 and 72px. | Compact 48/44 (home, about, contact) · **Standard 56/48** (snow rebuild, guide) | 56/48 (proposed) |
-| X10 | Button corners | Mostly square; pills on home proof, drainage, grading. | **Square** (most of the site) · pill (home proof, drainage, grading) | Square (proposed) |
-| X11 | Light card style | Border, shadow or yellow plate. | **Thin border** (snow coverage, guide) · soft shadow (homepage service cards) · yellow offset plate (snow #3) | Border (proposed) |
-| X12 | Dark card style | Glass on home, excavation, drainage; solid panels on hauling, foundations, snow. | **Frosted glass** (home, excavation, drainage) · solid charcoal panel (hauling, foundations, snow) | Glass, square corners (Amy decided) |
-| X13 | Section padding (desktop) | Home and service sections 96 top / 112 bottom; snow rebuild 80. | **80px** (snow rebuild, guide) · 96px (homepage, service pages) | 80px (proposed) |
-| X14 | Main menu labels | About, Process, Coverage, Proof are all caps (600); Services and Company are mixed case (700) because they are buttons. | **All caps, one weight** · mixed case, one weight · leave as today | All caps (proposed) |
-| X15 | Stat number size | White everywhere, three sizes. | Compact 30px (snow hero) · **Medium 44px** (guide) · Large 80px (homepage stats band) | 44px (proposed) |
-| X16 | Card hover | Lift on homepage and snow; border only on hauling; none on several service pages. | **Lift 4px and zoom the photo** · yellow border, no movement · none | Lift (proposed) |
-| X17 | Section heading alignment | Mostly left on a yellow spine; homepage proof, FAQ and CTA headings centred. | **Left with spine** (snow, hauling, guide) · centred, no spine (homepage proof, FAQ, CTA) | Left with spine (proposed) |
-| X18 | Scroll reveal | Homepage sections rise and fade in; most service pages don't animate. | **Rise and fade** (homepage, guide) · fade only (not used) · none (most service pages) | Rise and fade (proposed) |
+| X1 | Body font | Every live page uses Source Sans 3; the snow rebuild and this guide use Roboto. | **Roboto** (snow rebuild, this guide) · Source Sans 3 (home, about, contact, all service pages) | Roboto — **approved Dec 9** |
+| X2 | Label, eyebrow and button font | Eyebrows are Barlow Condensed; buttons mix Barlow and Source Sans; the guide uses Roboto Condensed. | **Roboto Condensed** (snow card titles, this guide) · Barlow Condensed (eyebrows everywhere, homepage buttons) | Roboto Condensed — **approved Dec 9** |
+| X3 | H1 weight | 400 on home, excavation and live snow; 600 on about, contact and four service pages; 700 on hauling. | **700** (hauling) · 600 (about, contact, grading, drainage, foundations, services) · 400 (home, excavation, live snow) | 700 — **approved Dec 9** |
+| X4 | H2 size on desktop | 18 combinations from 18px to 58px. | 36px (home, excavation, drainage, grading) · **48px** (this guide) · 56px (snow rebuild, hauling CTA bands) | 48px — **approved Dec 9** |
+| X5 | Heading accent | Snow uses three at once. | **Yellow last line** (home hero, hauling, snow process/CTV/quote) · yellow highlighter bar (snow services, coverage, FAQ) · none (several service H2s) | Yellow last line — **approved Dec 9** |
+| X6 | Eyebrow mark | Hauling and homepage eyebrows start with a yellow dash; snow and the guide don't. | **Plain, spine carries the yellow** (snow, guide) · yellow dash before (hauling, homepage) | Plain — **approved Dec 9** |
+| X7 | Body line spacing | 37 size and spacing combinations, 1.43 to 1.82. | 1.5 (homepage cards, drainage) · **1.65** (snow rebuild, guide) · 1.72 (most service pages) | 1.65 — **approved Dec 9** |
+| X8 | Button label size | 11, 12 and 13px; 11px breaks the 12px floor. | 12px (homepage, service pages) · 13px (hauling, foundations) · **14px** (guide) | 14px — **approved Dec 9** |
+| X9 | Button heights | 32, 40, 41, 44, 45, 48, 50, 52 and 72px. | Compact 48/44 (home, about, contact) · **Standard 56/48** (snow rebuild, guide) | 56/48 — **approved Dec 9** |
+| X10 | Button corners | Mostly square; pills on home proof, drainage, grading. | **Square** (most of the site) · pill (home proof, drainage, grading) | Square — **approved Dec 9** |
+| X11 | Light card style | Border, shadow or yellow plate. | **Thin border** (snow coverage, guide) · soft shadow (homepage service cards) · yellow offset plate (snow #3) | Border — **approved Dec 9** |
+| X12 | Dark card style | Glass on home, excavation, drainage; solid panels on hauling, foundations, snow. | **Frosted glass** (home, excavation, drainage) · solid charcoal panel (hauling, foundations, snow) | Glass, square corners — **approved Dec 9** |
+| X13 | Section padding (desktop) | Home and service sections 96 top / 112 bottom; snow rebuild 80. | **80px** (snow rebuild, guide) · 96px (homepage, service pages) | 80px — **approved Dec 9** |
+| X14 | Main menu labels | About, Process, Coverage, Proof are all caps (600); Services and Company are mixed case (700) because they are buttons. | **All caps, one weight** · mixed case, one weight · leave as today | All caps (suggested; needs Amy’s pick) |
+| X15 | Stat number size | White everywhere, three sizes. | Compact 30px (snow hero) · **Medium 44px** (guide) · Large 80px (homepage stats band) | 44px (suggested; needs Amy’s pick) |
+| X16 | Card hover | Lift on homepage and snow; border only on hauling; none on several service pages. | **Lift 4px and zoom the photo** · yellow border, no movement · none | Lift (suggested; needs Amy’s pick) |
+| X17 | Section heading alignment | Mostly left on a yellow spine; homepage proof, FAQ and CTA headings centred. | **Left with spine** (snow, hauling, guide) · centred, no spine (homepage proof, FAQ, CTA) | Left with spine (suggested; needs Amy’s pick) |
+| X18 | Scroll reveal | Homepage sections rise and fade in; most service pages don't animate. | **Rise and fade** (homepage, guide) · fade only (not used) · none (most service pages) | Rise and fade (suggested; needs Amy’s pick) |
 
 How a switch works: each option sets CSS variables (`--glc-font-body`, `--glc-h1-weight`, `--glc-h2-max`, `--glc-body-lh`, `--glc-btn-fs`, `--glc-btn-h-lg/md`, `--glc-btn-radius`, `--glc-section-pad`, `--glc-stat-max`) or a data attribute on `<html>` (`data-glc-accent`, `-eyebrow`, `-card`, `-darkcard`, `-navcase`, `-hover`, `-heading`, `-reveal`). To add a new contradiction, add an entry to `BRAND_CHOICES` and a CSS rule keyed on its variable or attribute. Then add a row here.
 
 ---
+
+## Approved rules (Amy, 2026-12-09)
+
+Oswald 700 caps headlines (H1 weight 700) · Roboto body, line height 1.65 · Roboto Condensed for labels, eyebrows and buttons · H2 48px on desktop · yellow last line is the only heading accent · plain eyebrows, the yellow spine carries the colour · buttons 14px labels, 56px large / 48px medium, square corners · light cards: thin 1px border · dark cards: frosted glass, square · desktop section padding 80px.
+
+## New variants to approve
+
+Every item badged "New variant — needs approval" (a tone that doesn't exist on the live site yet) has Approve / Reject buttons on the item itself and is also listed in the Choices panel under "New variants to approve". Approved panes get a green outline; rejected panes are dimmed and marked "Rejected — won't be used". "Copy my picks" lists approved, rejected and still-to-review variants. Verdicts are recorded here once Amy sends them.
 
 ## Fixed decisions (already approved)
 
