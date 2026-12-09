@@ -16,3 +16,18 @@ Motif geometry comes from the site's own assets: `public/images/Logos/claude-log
 - `components/design-library/ProcessConnectedBand.tsx`: How a commercial snow contract works (props for copy and steps).
 - `components/design-library/GlcLayers.tsx`: the shared layers (grain, glow, stack lines, L-mark, shard divider). The live snow hero uses these.
 - Preview: `/sandbox/design-library/` (dev and Vercel Preview only, noindex, robots-disallowed, not in the sitemap, not linked).
+
+## Everything in the library
+
+| Piece | Where | Notes |
+|---|---|---|
+| Snow page mockup | `docs/design-library/snow-mockup/index.html` | Full static mockup with font switcher |
+| Why choose Ground Level band | `components/design-library/WhyChooseGlassBand.tsx` | Props for copy, cards, photo |
+| Connected process band | `components/design-library/ProcessConnectedBand.tsx` | Props for copy and steps |
+| GLC layers | `components/design-library/GlcLayers.tsx` | Grain, glow, stack lines, L-mark, shard divider (used by live snow hero) |
+| Line icons | `components/design-library/GlcLineIcon.tsx` | Icons used by the two bands |
+| Mega menu card | `components/design-library/MegaPanelCard.tsx` | Box-to-button rollover, header's own classes |
+| Mega panel shell | `components/design-library/MegaPanelShell.tsx` | Dark photo panel + glass intro + grid |
+| Mega link column | `components/design-library/MegaLinkList.tsx` | Company list with growing yellow dash |
+| Mega menu spec | `docs/design-library/mega-menu.md` | Layout, tokens, type, every transition, drawer, a11y |
+| Preview | `/sandbox/design-library/` | Dev + Vercel Preview only |

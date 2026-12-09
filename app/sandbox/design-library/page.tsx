@@ -2,7 +2,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProcessConnectedBand } from "@/components/design-library/ProcessConnectedBand";
 import { WhyChooseGlassBand } from "@/components/design-library/WhyChooseGlassBand";
+import { MegaLinkList } from "@/components/design-library/MegaLinkList";
+import { MegaPanelCard } from "@/components/design-library/MegaPanelCard";
+import { MegaPanelShell } from "@/components/design-library/MegaPanelShell";
+import { DispatchOwnerPhoneButtons } from "@/components/layout/dispatch-owner-phone-buttons";
+import navigation from "@/content/navigation.json";
+import type { NavigationConfig } from "@/content/types";
 import { buildPageMetadata } from "@/lib/site/metadata";
+import { ROUTES } from "@/lib/routes";
 import { SNOW_MEDIA } from "@/lib/site/snow-removal-media";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -11,6 +18,8 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/sandbox/design-library/",
   noIndex: true,
 });
+
+const nav = navigation as NavigationConfig;
 
 function sandboxHidden() {
   const isVercelPreview = process.env.VERCEL === "1" && process.env.VERCEL_ENV === "preview";
@@ -54,6 +63,33 @@ export default function DesignLibrarySandboxPage() {
           { icon: "camera", title: "You get proof", text: "GPS times and camera footage after each visit." },
         ]}
       />
+      <div className="h-24" />
+      {/* Header mega menu pieces, reused as an in-page section. */}
+      <MegaPanelShell
+        labelledBy="lib-mega"
+        kicker={nav.megaMenu.kicker}
+        intro="The header's Services dropdown, as a page section: glass intro box plus service cards with the box-to-button rollover."
+      >
+        {nav.megaMenu.cards.map((c) => (
+          <MegaPanelCard key={c.slug} href={ROUTES.service(c.slug)} num={c.num} title={c.title} description={c.description} />
+        ))}
+      </MegaPanelShell>
+      <div className="h-12" />
+      <section aria-label="Company menu pieces" className="relative bg-[rgb(10_12_11)] px-4 py-10 sm:px-8">
+        <div className="mx-auto grid max-w-[var(--max)] gap-8 md:grid-cols-2">
+          {nav.companyMega.columns.map((col) => (
+            <MegaLinkList key={col.title} title={col.title} links={col.links} />
+          ))}
+          <div className="gl-mega-dispatch">
+            <div>
+              <span className="gl-mega-panel__kicker">{nav.companyMega.dispatchBand.kicker}</span>
+              <p className="gl-mega-dispatch__title">{nav.companyMega.dispatchBand.title}</p>
+              <p className="gl-mega-dispatch__sub">{nav.companyMega.dispatchBand.sub}</p>
+            </div>
+            <DispatchOwnerPhoneButtons variant="mega" />
+          </div>
+        </div>
+      </section>
       <div className="h-24" />
     </main>
   );
