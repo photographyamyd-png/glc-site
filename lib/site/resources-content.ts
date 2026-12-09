@@ -268,6 +268,72 @@ export const RESOURCE_ARTICLES: ResourceArticle[] = [
       },
     ],
   },
+  {
+    slug: "commercial-snow-removal-contracts-faq-barrie-orillia",
+    title: "Commercial Snow Removal Contracts in Barrie & Orillia: Specs and FAQ",
+    description:
+      "How commercial snow removal contracts work in Barrie, Orillia and Simcoe County: contract types, what a written snow plan covers, proof of service, equipment and common questions.",
+    eyebrow: "Snow contracts",
+    published: "2026-12-09",
+    relatedServiceHref: "/services/snow-removal/",
+    relatedServiceLabel: "Commercial snow removal",
+    sections: [
+      {
+        heading: "Seasonal, per-event or hybrid",
+        paragraphs: [
+          "A seasonal contract sets one price for the winter and suits sites that need budget certainty. Per-event pricing bills each plow, salt or haul visit and suits lighter or less critical lots.",
+          "A hybrid contract covers plowing and salting seasonally and bills hauling or extra storms per event. We recommend a type after the site walk, based on your lot and how you operate.",
+        ],
+      },
+      {
+        heading: "What a written snow plan covers",
+        paragraphs: [
+          "Every plan is written down before the first storm: trigger depth (typically 2.5 to 5 cm), the time your lot must be clear, priority zones such as entrances, fire routes and loading docks, where piles go, and how salt and sand are applied.",
+          "It also sets out when piles get hauled off site and who to call on your side during a storm, so nobody has to guess at 2 a.m.",
+        ],
+      },
+      {
+        heading: "Proof of service on every visit",
+        paragraphs: [
+          "Every visit is GPS-logged with arrival and finish times, and every truck and machine in our fleet carries cameras, so the work is recorded on video as well.",
+          "We send written confirmation you can pass to your insurer, your tenants or your head office if a slip-and-fall claim ever comes up.",
+        ],
+      },
+      {
+        heading: "Equipment for commercial lots",
+        paragraphs: [
+          "Plow trucks with salt spreaders handle open parking areas and access lanes. Skid steers clear tight corners, walkways and around islands.",
+          "Wheel loaders move heavy snow at docks and truck routes and load dump trucks for off-site hauling, and an excavator breaks up compacted piles late in the season.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What kinds of properties do you plow?",
+        a: "Plazas, warehouses and industrial yards, office buildings, multi-unit lots and medical sites. We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing.",
+      },
+      {
+        q: "How do I prove you were on site?",
+        a: "Every visit is GPS-logged with arrival and finish times, and our equipment carries cameras, so the work is recorded on video too. We send written confirmation you can pass to your insurer or your tenants.",
+      },
+      {
+        q: "Are you insured for commercial snow removal?",
+        a: "Yes. We are fully insured with commercial liability coverage and our crews are WSIB compliant. We provide certificates when you sign.",
+      },
+      {
+        q: "How is commercial snow removal different from residential?",
+        a: "Commercial work runs to a written plan: trigger depths, clear-by times, priority zones, ice control and records for every visit. The equipment is bigger and the liability is higher, so the documentation matters as much as the plowing.",
+      },
+      {
+        q: "Can you look after several properties for a property manager?",
+        a: "Yes. Multi-site portfolios get one contact, one service standard across every site and consolidated invoicing.",
+      },
+      {
+        q: "What is included in a commercial snow contract?",
+        a: "Plowing at your trigger depth, salting and sanding, refreeze checks, pile management and visit records. Off-site hauling and sidewalk work are added when your site needs them. Everything included is listed in writing before the season starts.",
+      },
+    ],
+  },
 ];
 
 export function getResourceSlugs(): string[] {

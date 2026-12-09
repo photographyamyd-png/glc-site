@@ -107,10 +107,10 @@ export const TRUST_STATS = [
   { value: "WSIB", label: "Compliant crews" },
 ] as const;
 
-export function TrustRow({ t }: { t: Tone }) {
+export function TrustRow({ t, items = TRUST_STATS }: { t: Tone; items?: readonly { value: string; label: string }[] }) {
   return (
     <ul className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
-      {TRUST_STATS.map((s) => (
+      {items.map((s) => (
         <li key={s.value}>
           <StatItem t={t} {...s} />
         </li>

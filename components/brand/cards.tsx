@@ -41,16 +41,17 @@ export function FrostCard({ title, children }: { title: string; children: ReactN
 export function PhotoServiceCard({ t, img, title, text, short, badge, href = "#quote" }: { t: Tone; img: Img; title: string; text: string; short?: string; badge?: string; href?: string }) {
   const c = glc.text[t];
   return (
-    <article className={`group relative flex h-full flex-col ${tone(t, glc.card, glc.panel)} transition-transform duration-200 ease-[var(--ease)] hover:-translate-y-1 motion-reduce:transform-none`}>
-      <div className="relative aspect-[16/9] overflow-hidden bg-[color:var(--glc-ink)]">
-        <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 48vw, 100vw" className="object-cover transition-transform duration-500 ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100" />
+    <article className={`group relative flex h-full flex-row sm:flex-col ${tone(t, glc.card, glc.panel)} transition-transform duration-200 ease-[var(--ease)] hover:-translate-y-1 motion-reduce:transform-none`}>
+      {/* Phones: compact row card (thumbnail left) so a six-card grid stays short (R10 page length). */}
+      <div className="relative w-28 shrink-0 overflow-hidden bg-[color:var(--glc-ink)] sm:aspect-[16/9] sm:w-auto">
+        <Image src={img.src} alt={img.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 48vw, 112px" className="object-cover transition-transform duration-500 ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100" />
         {badge ? (
-          <span className="absolute left-0 top-0">
+          <span className="absolute left-0 top-0 hidden sm:block">
             <Chip kind="ink">{badge}</Chip>
           </span>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col border-t-4 border-[color:var(--glc-yellow)] p-5 sm:p-6">
+      <div className="flex min-w-0 flex-1 flex-col border-l-4 border-[color:var(--glc-yellow)] p-4 sm:border-l-0 sm:border-t-4 sm:p-6">
         <h3 className={`${glc.h3} ${c.main}`}>
           <a href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--glc-yellow)]">
             {title}

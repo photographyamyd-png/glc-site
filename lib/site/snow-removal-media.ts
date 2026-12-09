@@ -1,6 +1,7 @@
 /**
  * Snow Removal hub photography and field video — paths under `public/images/services/Snow Removal/`.
- * Filenames contain spaces and punctuation; always build URLs with encodeURIComponent.
+ * Hub-used rasters use kebab-case keyword-first filenames; leftover CTV/industrial stills may still
+ * contain spaces/punctuation and go through encodeURIComponent.
  */
 
 export type SnowHubRaster = { readonly src: string; readonly alt: string };
@@ -29,31 +30,31 @@ function snowVideo(filename: string, title: string, description?: string, poster
   };
 }
 
-/** Long CTV Barrie stills prefix (matches on-disk filenames). */
+/** Long CTV Barrie stills prefix — leftover non-hub files only (5, 6, 8, 9, 10, g, main). */
 const CTV_BARRIE_PREFIX =
   "247 snow service Orillia, commercial salting Barrie, commercial snow removal Barrie, emergency snow removal Simcoe., Ground Level Contracting CTV BARRIE";
 
-/** Industrial series prefix — note comma after "Contracting". */
+/** Industrial series prefix — leftover non-hub files only (2, 3). */
 const INDUSTRIAL_PREFIX =
   "247 snow service Orillia, commercial salting Barrie, commercial snow removal Barrie, emergency snow removal Simcoe., Ground Level Contracting, industrial";
 
 export const SNOW_MEDIA = {
   /** Canonical hub / registry thumbnail — plow clearing a commercial lot. */
   hubDefault: snowRaster(
-    "Ground Level Contracting barrie snow removal23.JPG",
-    "Ground Level Contracting plow truck clearing snow from a commercial parking lot in winter",
+    "commercial-snow-removal-barrie-parking-lot-plow-truck.jpg",
+    "Ground Level Contracting plow truck clearing a commercial parking lot in Barrie",
   ),
   barrieSnow2: snowRaster(
-    "Ground Level Contracting barrie snow 2.JPG",
+    "snow-removal-truck-loader-commercial-lot.jpg",
     "Ground Level Contracting snow removal truck and loader staged on a cleared commercial lot in daylight",
   ),
   barrieRemoval2: snowRaster(
-    "Ground Level Contracting barrie snow removal2.JPG",
-    "Branded Ground Level Contracting plow truck with salt spreader on a commercial property in Simcoe County",
+    "commercial-salting-plow-truck-barrie.jpg",
+    "Ground Level plow truck with a tailgate salt spreader clearing a commercial parking lot in Barrie",
   ),
   bedrock2: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (2).JPG",
-    "Heavy civil equipment and winter operations context on a Ground Level Contracting commercial site",
+    "Skid steer with a wide snow blade on a gravel lot after a snowfall",
   ),
   bedrock3: snowRaster(
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (3).JPG",
@@ -63,10 +64,11 @@ export const SNOW_MEDIA = {
     "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock (6).JPG",
     "Industrial-scale machinery on a commercial construction and winter services site in Simcoe County",
   ),
+  /** Leftover CTV stills not yet renamed (screenshots / unused hub slots). */
   ctvBarrie: (n: number) =>
     snowRaster(
       `${CTV_BARRIE_PREFIX} ${n}.JPG`,
-      `Commercial snow operations in Simcoe County — CTV Barrie coverage still ${n}`,
+      `Commercial snow operations in Simcoe County — CTV Barrie coverage`,
     ),
   ctvBarrieG: snowRaster(
     `${CTV_BARRIE_PREFIX} g.JPG`,
@@ -76,32 +78,81 @@ export const SNOW_MEDIA = {
     `${CTV_BARRIE_PREFIX}.JPG`,
     "Commercial snow removal in Barrie and Simcoe County — Ground Level Contracting field operations",
   ),
+  /** Official YouTube / CTV segment thumbnail (IvSW_aS1T2E) — clean broadcast still for cinema poster. */
+  ctvSegmentPoster: snowRaster(
+    "ctv-barrie-poster-yt.jpg",
+    "CTV News Barrie interview with Ground Level Contracting on commercial snow removal and ice control",
+  ),
   ctvComma: snowRaster(
     "247 snow service Orillia, commercial salting Barrie, commercial snow removal Barrie, emergency snow removal Simcoe., Ground Level Contracting, CTV.JPG",
-    "Winter maintenance and commercial salting operations by Ground Level Contracting",
+    "Ground Level dump truck hauling a skid steer on a trailer at night during a snowfall",
   ),
+  /** Leftover industrial stills not yet renamed (2, 3). */
   industrial: (n: number) =>
     snowRaster(
       `${INDUSTRIAL_PREFIX} ${n}.JPG`,
       `Industrial commercial snow removal equipment on site — Ground Level Contracting operations photo ${n}`,
     ),
   industrialG: snowRaster(
-    `${INDUSTRIAL_PREFIX} g.JPG`,
-    "Loader and heavy equipment during industrial snow removal and hauling in Simcoe County",
+    "commercial-snow-hauling-loader-simcoe.jpg",
+    "Wheel loader dumping snow into a dump truck for off-site snow hauling in Simcoe County",
   ),
   industrialS: snowRaster(
-    `${INDUSTRIAL_PREFIX} s.JPG`,
-    "Nighttime commercial snow clearing with Ground Level Contracting industrial equipment",
+    "emergency-night-snow-clearing-industrial.jpg",
+    "Ground Level skid steer pushing through deep snow on a Simcoe County commercial site",
   ),
-  /** Parkside Plaza — loader and crew clearing retail lot (property-type retail tab). */
   plazaParkside: snowRaster(
-    "Ground Level Contracting - Plaza Snow Removal Parkside.png",
-    "Yellow loader and crew clearing snow and salting walks at Parkside Plaza retail centre in Simcoe County",
+    "retail-plaza-snow-removal-parkside-loader.png",
+    "Wheel loader clearing a retail plaza parking lot in Barrie while shoppers walk the storefronts",
   ),
-  /** Corporate office campus — plow and loader clearing entries and drives (property-type office tab). */
   officeCampusBarrie: snowRaster(
-    "Ground Level Contracting - Commercial Snow Office Campus Barrie.png",
-    "Commercial snow removal at a modern office complex — plow truck and yellow wheel loader clearing the main entrance drive and parking in Barrie area winter conditions",
+    "office-campus-snow-removal-barrie.png",
+    "Plow truck and loader clearing the entrance to a multi-building office campus in Barrie",
+  ),
+  /** Named hub assets (keyword-first kebab filenames). */
+  excavatorPiles: snowRaster(
+    "commercial-snow-pile-excavator-barrie.jpg",
+    "Excavator breaking up compacted snow piles on a commercial site in Barrie",
+  ),
+  apartmentLot: snowRaster(
+    "commercial-snow-removal-apartment-lot-barrie.jpg",
+    "Ground Level loader and plow truck clearing a multi-unit commercial parking lot in Barrie",
+  ),
+  industrialBarrie: snowRaster(
+    "industrial-snow-equipment-barrie.jpg",
+    "Ground Level plow truck and skid steer ready for commercial snow removal in Barrie",
+  ),
+  plazaOrillia: snowRaster(
+    "apartment-plaza-snow-removal-orillia.jpg",
+    "Ground Level plow truck with a salt spreader on a cleared commercial lot in Orillia",
+  ),
+  fleetMaintenance: snowRaster(
+    "snow-plow-truck-fleet-maintenance.jpg",
+    "Ground Level pickup raised on a hoist in a service garage",
+  ),
+  haulingFlatbed: snowRaster(
+    "commercial-snow-hauling-skid-steer-flatbed.jpg",
+    "Snow-covered skid steer with a plow blade loaded on a flatbed truck at night",
+  ),
+  yardSkidSteer: snowRaster(
+    "industrial-yard-snow-clearing-skid-steer.jpg",
+    "Operator in a Ground Level skid steer working beside a snowbank",
+  ),
+  skidSteerSimcoe: snowRaster(
+    "skid-steer-snow-plow-simcoe.jpg",
+    "Ground Level plow truck and skid steer on a cleared commercial lot in Simcoe County",
+  ),
+  brandedPlowLot: snowRaster(
+    "branded-plow-truck-commercial-lot-barrie.jpg",
+    "Ground Level pickup plowing a wide commercial parking lot beside office buildings in Barrie",
+  ),
+  industrialProof: snowRaster(
+    "commercial-snow-clearing-industrial-proof.jpg",
+    "Loader filling a Ground Level dump truck with snow on a Simcoe County lot at night",
+  ),
+  heavyLoaderDocks: snowRaster(
+    "industrial-snow-removal-loader-docks.jpg",
+    "Ground Level pickup with a front plow on a cleared commercial lot in Simcoe County",
   ),
 } as const;
 
@@ -110,27 +161,27 @@ export const SNOW_REMOVAL_HUB_GALLERY: readonly SnowHubRaster[] = [
   SNOW_MEDIA.hubDefault,
   SNOW_MEDIA.barrieSnow2,
   SNOW_MEDIA.barrieRemoval2,
-  SNOW_MEDIA.ctvBarrie(1),
-  SNOW_MEDIA.ctvBarrie(2),
+  SNOW_MEDIA.brandedPlowLot,
+  SNOW_MEDIA.excavatorPiles,
   SNOW_MEDIA.ctvBarrie(5),
   SNOW_MEDIA.ctvBarrie(6),
-  SNOW_MEDIA.ctvBarrie(7),
+  SNOW_MEDIA.apartmentLot,
   SNOW_MEDIA.ctvBarrie(8),
   SNOW_MEDIA.ctvBarrie(9),
   SNOW_MEDIA.ctvBarrie(10),
   SNOW_MEDIA.ctvBarrieG,
   SNOW_MEDIA.ctvBarrieMain,
   SNOW_MEDIA.ctvComma,
-  SNOW_MEDIA.industrial(0),
-  SNOW_MEDIA.industrial(1),
+  SNOW_MEDIA.industrialBarrie,
+  SNOW_MEDIA.fleetMaintenance,
   SNOW_MEDIA.industrial(2),
   SNOW_MEDIA.industrial(3),
-  SNOW_MEDIA.industrial(4),
-  SNOW_MEDIA.industrial(5),
-  SNOW_MEDIA.industrial(6),
-  SNOW_MEDIA.industrial(7),
-  SNOW_MEDIA.industrial(8),
-  SNOW_MEDIA.industrial(9),
+  SNOW_MEDIA.haulingFlatbed,
+  SNOW_MEDIA.yardSkidSteer,
+  SNOW_MEDIA.heavyLoaderDocks,
+  SNOW_MEDIA.industrialProof,
+  SNOW_MEDIA.plazaOrillia,
+  SNOW_MEDIA.skidSteerSimcoe,
   SNOW_MEDIA.industrialG,
   SNOW_MEDIA.industrialS,
   SNOW_MEDIA.bedrock2,
@@ -145,7 +196,7 @@ export function snowRemovalPhotoByIndex(i: number): SnowHubRaster {
 /** Section-specific rasters for the commercial snow hub (distinct scenes where possible). */
 export const SNOW_HUB_SECTION = {
   hero: SNOW_MEDIA.barrieSnow2,
-  valueProp: SNOW_MEDIA.ctvBarrie(1),
+  valueProp: SNOW_MEDIA.brandedPlowLot,
   equipment: SNOW_MEDIA.industrialG,
   sla: SNOW_MEDIA.industrialS,
   contracts: SNOW_MEDIA.bedrock2,
@@ -157,11 +208,11 @@ export const SNOW_HUB_SECTION = {
 export const SNOW_HUB_DEEP_DIVE_RASTERS: readonly SnowHubRaster[] = [
   SNOW_MEDIA.hubDefault,
   SNOW_MEDIA.industrial(3),
-  SNOW_MEDIA.industrial(1),
-  SNOW_MEDIA.industrial(7),
-  SNOW_MEDIA.industrial(4),
-  SNOW_MEDIA.ctvBarrie(2),
-  SNOW_MEDIA.ctvBarrie(7),
+  SNOW_MEDIA.fleetMaintenance,
+  SNOW_MEDIA.industrialProof,
+  SNOW_MEDIA.haulingFlatbed,
+  SNOW_MEDIA.excavatorPiles,
+  SNOW_MEDIA.apartmentLot,
   SNOW_MEDIA.bedrock3,
 ];
 
@@ -169,26 +220,26 @@ export const SNOW_HUB_DEEP_DIVE_RASTERS: readonly SnowHubRaster[] = [
 export const SNOW_HUB_PROPERTY_TAB_RASTERS: readonly SnowHubRaster[] = [
   SNOW_MEDIA.plazaParkside,
   SNOW_MEDIA.industrialG,
-  SNOW_MEDIA.industrial(8),
-  SNOW_MEDIA.ctvBarrie(9),
+  SNOW_MEDIA.plazaOrillia,
+  SNOW_MEDIA.skidSteerSimcoe,
   SNOW_MEDIA.officeCampusBarrie,
 ];
 
 /** Why-choose accordion imagery (order matches COMMERCIAL_SNOW_WHY_CHOOSE.items). */
 export const SNOW_HUB_WHY_CHOOSE_RASTERS: readonly SnowHubRaster[] = [
   SNOW_MEDIA.barrieRemoval2,
-  SNOW_MEDIA.industrial(7),
+  SNOW_MEDIA.industrialProof,
   SNOW_MEDIA.industrial(3),
   SNOW_MEDIA.ctvBarrie(5),
   SNOW_MEDIA.bedrock2,
   SNOW_MEDIA.hubDefault,
-  SNOW_MEDIA.industrial(4),
+  SNOW_MEDIA.haulingFlatbed,
   SNOW_MEDIA.industrial(2),
   SNOW_MEDIA.ctvBarrie(6),
-  SNOW_MEDIA.industrial(0),
+  SNOW_MEDIA.industrialBarrie,
 ];
 
-const posterCtv = SNOW_MEDIA.ctvBarrie(1).src;
+const posterCtv = SNOW_MEDIA.ctvSegmentPoster.src;
 
 /**
  * Hero background loop — CTV extended coverage (muted, replaces hero still when set).
@@ -200,8 +251,67 @@ export const SNOW_HUB_HERO_LOOP_VIDEO: SnowHubVideo | null = snowVideo(
   posterCtv,
 );
 
-/** Poster for lazy YouTube CTV embed (cinema block). */
-export const SNOW_HUB_CTV_POSTER = SNOW_MEDIA.industrialS;
+/**
+ * Live `/services/snow-removal/` page imagery — every visible raster slot uses a **unique** `src`.
+ * Do not reuse the same still across hero, service tiles, coverage tiles, FAQ, proof, or quote.
+ */
+/**
+ * Single source of truth for every rendered alt on `/services/snow-removal/`.
+ * Alts describe what is literally visible in each photo; city names only where the page
+ * copy (not the photo) establishes them. Each slot points at its SNOW_MEDIA entry, so the
+ * catalog alt and the rendered alt are always the same string. Components read from here.
+ */
+export const SNOW_HUB_PAGE_IMAGES = {
+  /** Poster for the hero loop video (the original hub hero still) and LCP image. */
+  hero: SNOW_MEDIA.barrieSnow2,
+  /** Six service bento cards — order matches `SNOW.services.items` image keys. */
+  services: {
+    lot: SNOW_MEDIA.plazaParkside,
+    salt: SNOW_MEDIA.barrieRemoval2,
+    hauling: SNOW_MEDIA.industrialG,
+    emergency: SNOW_MEDIA.ctvComma,
+    heavy: SNOW_MEDIA.bedrock2,
+    portfolio: SNOW_MEDIA.officeCampusBarrie,
+  },
+  steps: SNOW_MEDIA.excavatorPiles,
+  /** Coverage tiles: Barrie, Orillia, Simcoe County only (hub targets these three). */
+  areas: {
+    lot: SNOW_MEDIA.brandedPlowLot,
+    plaza: SNOW_MEDIA.plazaOrillia,
+    campus: SNOW_MEDIA.skidSteerSimcoe,
+  },
+  /** Critical-sites positioning block. */
+  proof: SNOW_MEDIA.industrialProof,
+  /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
+  ctvPoster: SNOW_MEDIA.ctvSegmentPoster,
+  /** Decorative only: SnowQuote renders this behind the form with alt="" inside an aria-hidden layer. */
+  quote: {
+    src: SNOW_MEDIA.heavyLoaderDocks.src,
+    alt: "",
+  },
+} as const;
+
+/** Poster for lazy YouTube CTV embed (cinema block) — alias kept for other templates. */
+export const SNOW_HUB_CTV_POSTER = SNOW_HUB_PAGE_IMAGES.ctvPoster;
+
+/** Assert hub page slots never share a src (fails fast in tests / bad edits). */
+export function assertSnowHubPageImagesUnique(): void {
+  const srcs = [
+    SNOW_HUB_PAGE_IMAGES.hero.src,
+    SNOW_HUB_PAGE_IMAGES.steps.src,
+    SNOW_HUB_PAGE_IMAGES.proof.src,
+    SNOW_HUB_PAGE_IMAGES.quote.src,
+    ...Object.values(SNOW_HUB_PAGE_IMAGES.services).map((r) => r.src),
+    ...Object.values(SNOW_HUB_PAGE_IMAGES.areas).map((r) => r.src),
+    SNOW_HUB_CTV_POSTER.src,
+  ];
+  const unique = new Set(srcs);
+  if (unique.size !== srcs.length) {
+    throw new Error(
+      `SNOW_HUB_PAGE_IMAGES has duplicate srcs (${srcs.length} slots, ${unique.size} unique)`,
+    );
+  }
+}
 
 /** Local MP4s for proof / media chapter — controls only, no autoplay. */
 export const SNOW_HUB_FIELD_VIDEOS: readonly SnowHubVideo[] = [
@@ -231,12 +341,22 @@ export const SNOW_HUB_FIELD_VIDEOS: readonly SnowHubVideo[] = [
   ),
 ];
 
-/**
- * Slots the brand guide (/sandbox/design-library/brand/) reads. Release 1 only adds this export;
- * the snow page release replaces this file with the rebuilt snow hub media map.
- */
-export const SNOW_HUB_PAGE_IMAGES = {
-  hero: SNOW_HUB_SECTION.hero,
-  ctvPoster: SNOW_HUB_CTV_POSTER,
-  services: { lot: SNOW_MEDIA.plazaParkside },
-} as const;
+/** Distinct rasters for thin snow city landers (Barrie/Orillia use SnowLocationPage). */
+export function getSnowLocationImagery(slug: string): { hero: SnowHubRaster; split: SnowHubRaster } {
+  if (slug === "commercial-snow-removal-simcoe-county") {
+    return {
+      hero: {
+        src: SNOW_MEDIA.officeCampusBarrie.src,
+        alt: "Multi-site commercial snow removal at an office campus — Simcoe County winter contracts",
+      },
+      split: {
+        src: SNOW_MEDIA.hubDefault.src,
+        alt: "Plow truck clearing a commercial parking lot on a Simcoe County winter contract",
+      },
+    };
+  }
+  return {
+    hero: SNOW_MEDIA.hubDefault,
+    split: SNOW_MEDIA.barrieSnow2,
+  };
+}

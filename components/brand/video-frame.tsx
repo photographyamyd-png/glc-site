@@ -30,7 +30,7 @@ export function BrandVideoFrame({ t }: { t: Tone }) {
             <div className="absolute inset-0 bg-gradient-to-t from-[rgb(10_12_11/0.75)] via-[rgb(10_12_11/0.15)] to-[rgb(10_12_11/0.2)]" aria-hidden />
             <p className="pointer-events-none absolute left-3 right-3 top-3 z-[2] max-w-[28rem] sm:left-4 sm:top-4">
               <span className="glc-chip glc-chip--ink">Media</span>
-              <span className={`mt-2 block ${glc.small} font-medium text-white drop-shadow`}>{ctvSnowFeature.segmentTitle}</span>
+              <span className={`mt-2 hidden ${glc.small} font-medium text-white drop-shadow sm:block`}>{ctvSnowFeature.segmentTitle}</span>
             </p>
             <button
               type="button"

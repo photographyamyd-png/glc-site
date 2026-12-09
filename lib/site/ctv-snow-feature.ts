@@ -18,6 +18,9 @@ export const ctvSnowFeature = {
   authoritySubShort:
     "See why local news relies on our expertise during peak winter emergencies.",
   segmentTitle: "Municipalities relying on the same resource to manage winter weather",
+  /** Short VideoObject description for rich results (not the long page body). */
+  videoDescription:
+    "CTV News Barrie features Ground Level Contracting on commercial snow removal, road salt and winter operations across Simcoe County.",
   ctvBodyParagraphs: [
     "Road salt is becoming an expensive commodity for private contractors in Simcoe County.",
     "January 08, 2026 at 6:23PM EST",
@@ -27,6 +30,10 @@ export const ctvSnowFeature = {
     "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/",
   /** Kicker on the video poster (pre-play). */
   posterKicker: "Record-breaking storm response",
+  /** Secondary line under the poster kicker. */
+  posterKickerSub: "Commercial winter response, Barrie and Simcoe County",
+  /** Visible figcaption under the CTV player on the snow hub. */
+  figcaption: "CTV News Barrie: Ground Level Contracting on commercial snow and ice control, Jan 8, 2026",
   /** Shown on white media bar under the player. */
   asFeaturedOnLabel: "As Featured On CTV News.",
   /** Optional partner marks — add files under `public/` when assets exist; empty = CTV-only bar. */

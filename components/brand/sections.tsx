@@ -4,6 +4,7 @@ import { FaqAccordion, PlateImage, VideoFrame } from "@/components/brand/interac
 import { CapabilityRow, PhotoServiceCard, ProofCard, surface, type Img } from "@/components/brand/cards";
 import { QuoteFormCard } from "@/components/brand/forms";
 import { CallButtons, Icon, SectionHeading, TrustRow } from "@/components/brand/primitives";
+import { BackgroundLoopVideo } from "@/components/ui/BackgroundLoopVideo";
 import { GlcGlow, GlcGrain, GlcMark, GlcShard, GlcStackLines } from "@/components/design-library/GlcLayers";
 import type { GlcLineIconName } from "@/components/design-library/GlcLineIcon";
 import { btn, glc, tone, type Tone } from "@/lib/brand/glc-brand";
@@ -11,7 +12,11 @@ import { btn, glc, tone, type Tone } from "@/lib/brand/glc-brand";
 /**
  * Section kit. Each section has a default tone (SECTION_KIT in lib/brand) but accepts the other,
  * so the guide can show both. Headings default to h2 (the guide never adds a second H1).
+ * Every section takes optional content props; without them it shows the guide's sample copy.
+ * Live pages pass their own copy through components/brand/BrandServicePage.tsx.
  */
+type Head = { eyebrow?: string; lines?: readonly string[] };
+type Sect = { id?: string; label?: string };
 
 function Band({ t, id, children, label, className = "" }: { t: Tone; id?: string; children: ReactNode; label: string; className?: string }) {
   return (
@@ -43,20 +48,55 @@ function Layers({ t, shard = false }: { t: Tone; shard?: boolean }) {
 }
 
 /* S1 HERO ------------------------------------------------------------------------------------- */
-export function HeroSection({ t = "dark", img, headingAs = "h2", lines }: { t?: Tone; img: Img; headingAs?: "h1" | "h2"; lines: readonly [string, string, string] }) {
+export function HeroSection({
+  t = "dark",
+  img,
+  headingAs = "h2",
+  lines,
+  id,
+  label = "Hero example",
+  sub = "Excavation, grading, foundations, drainage, hauling and snow removal for commercial sites across Barrie, Orillia and Simcoe County.",
+  panelTitle = "Get your project priced before it starts",
+  primaryCta = "Get a free quote",
+  reassurance = "Free site assessment. Written quote. No obligation.",
+  callLead = "Rather talk now? The owners pick up.",
+  stats,
+  videoSrc,
+  priority = false,
+  clearHeader = false,
+}: Sect & {
+  t?: Tone;
+  img: Img;
+  headingAs?: "h1" | "h2";
+  lines: readonly [string, string, string];
+  sub?: string;
+  panelTitle?: string;
+  primaryCta?: string;
+  reassurance?: string;
+  callLead?: string;
+  stats?: readonly { value: string; label: string }[];
+  videoSrc?: string;
+  priority?: boolean;
+  /** Page-top hero under the fixed site header: pad the content clear of it. */
+  clearHeader?: boolean;
+}) {
   const H = headingAs;
   const dark = t === "dark";
   const c = glc.text[t];
   return (
-    <Band t={t} label="Hero example">
+    <Band t={t} id={id} label={label}>
       {dark ? (
         <div className="absolute inset-0 -z-10">
-          <Image src={img.src} alt={img.alt} fill sizes="100vw" className="object-cover" />
+          {videoSrc ? (
+            <BackgroundLoopVideo src={videoSrc} posterSrc={img.src} posterAlt={img.alt} ariaLabel={img.alt} decorative preload="none" deferVideoMount posterSizes="100vw" imageClassName="object-cover" />
+          ) : (
+            <Image src={img.src} alt={img.alt} fill sizes="100vw" priority={priority} className="object-cover" />
+          )}
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_12_11/0.72),rgb(10_12_11/0.55)_45%,rgb(10_12_11/0.92))] lg:bg-[linear-gradient(90deg,rgb(10_12_11/0.9),rgb(10_12_11/0.55)_45%,rgb(10_12_11/0.1))]" />
         </div>
       ) : null}
       <Layers t={t} shard={dark} />
-      <div className={`${glc.container} ${dark ? "pb-36 lg:pb-44" : ""}`}>
+      <div className={`${glc.container} ${dark ? "pb-28 lg:pb-44" : ""}`} style={clearHeader ? { paddingTop: "calc(var(--header) + 40px)" } : undefined}>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           <div className="min-w-0 lg:col-span-7">
             {!dark ? (
@@ -68,18 +108,16 @@ export function HeroSection({ t = "dark", img, headingAs = "h2", lines }: { t?: 
               <span>{lines[0]}</span> <span>{lines[1]}</span>{" "}
               <span>{lines[2]}</span>
             </H>
-            <p className={`mt-8 max-w-[36rem] ${glc.spine} ${glc.lede} ${c.main}`}>
-              Excavation, grading, foundations, drainage, hauling and snow removal for commercial sites across Barrie, Orillia and Simcoe County.
-            </p>
+            <p className={`mt-8 max-w-[36rem] ${glc.spine} ${glc.lede} ${c.main}`}>{sub}</p>
           </div>
           <div className="min-w-0 lg:col-span-5">
             <div className={glc.plate}>
               <div className={`${tone(t, glc.card, glc.panel)} p-6 shadow-[var(--glc-shadow-raised)] sm:p-8`}>
-                <p className={`${glc.h3Sm} ${c.main}`}>Get your project priced before it starts</p>
-                <a href="#quote" className={`${btn("primary", "lg", t)} mt-6 w-full`}>Get a free quote</a>
-                <p className={`mt-3 text-center ${glc.small} ${c.muted}`}>Free site assessment. Written quote. No obligation.</p>
+                <p className={`${glc.h3Sm} ${c.main}`}>{panelTitle}</p>
+                <a href="#quote" className={`${btn("primary", "lg", t)} mt-6 w-full`}>{primaryCta}</a>
+                <p className={`mt-3 text-center ${glc.small} ${c.muted}`}>{reassurance}</p>
                 <div className={`mt-6 border-t pt-5 ${tone(t, "border-[color:var(--glc-line)]", "border-white/15")}`}>
-                  <p className={`${glc.small} ${c.muted}`}>Rather talk now? The owners pick up.</p>
+                  <p className={`${glc.small} ${c.muted}`}>{callLead}</p>
                   <CallButtons t={t} size="lg" className="mt-3 lg:grid-cols-1 xl:grid-cols-2" />
                 </div>
               </div>
@@ -87,7 +125,7 @@ export function HeroSection({ t = "dark", img, headingAs = "h2", lines }: { t?: 
           </div>
         </div>
         <div className={`mt-10 border-t pt-6 lg:mt-12 ${tone(t, "border-[color:var(--glc-line)]", "border-white/15")}`}>
-          <TrustRow t={t} />
+          <TrustRow t={t} items={stats} />
         </div>
       </div>
     </Band>
@@ -102,24 +140,32 @@ export const PROOF_POINTS: readonly { icon: GlcLineIconName; title: string; text
   { icon: "phone", title: "Owners on the phone", text: "Terry and Ramon answer their own calls" },
 ];
 
-export function SplitProofSection({ t = "light", img }: { t?: Tone; img: Img }) {
+export function SplitProofSection({
+  t = "light",
+  img,
+  id,
+  label = "Split proof example",
+  eyebrow = "Who we serve",
+  lines = ["Site work for commercial projects", "in Barrie and Orillia"],
+  body = "Developers, general contractors, property managers and municipalities. Projects that need the ground right before anything is built on it.",
+  cta = "Book a site assessment",
+  points = PROOF_POINTS,
+}: Sect & Head & { t?: Tone; img: Img; body?: string; cta?: string; points?: readonly { icon: GlcLineIconName; title: string; text: string }[] }) {
   return (
-    <Band t={t} label="Split proof example">
+    <Band t={t} id={id} label={label}>
       <Layers t={t} />
       <div className={glc.container}>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.9fr] lg:gap-10">
           <div className="min-w-0">
-            <SectionHeading t={t} eyebrow="Who we serve" lines={["Site work for commercial projects", "in Barrie and Orillia"]} />
-            <p className={`${glc.space.headToLede} ${glc.body} ${glc.text[t].main}`}>
-              Developers, general contractors, property managers and municipalities. Projects that need the ground right before anything is built on it.
-            </p>
-            <a href="#quote" className={`${btn("primary", "md", t)} mt-8`}>Book a site assessment</a>
+            <SectionHeading t={t} eyebrow={eyebrow} lines={lines} />
+            <p className={`${glc.space.headToLede} ${glc.body} ${glc.text[t].main}`}>{body}</p>
+            <a href="#quote" className={`${btn("primary", "md", t)} mt-8`}>{cta}</a>
           </div>
           <div className="-order-1 min-w-0 md:order-none">
             <PlateImage img={img} className="h-full" aspect="aspect-[16/9] md:aspect-auto md:h-full md:min-h-[340px]" />
           </div>
           <ul className="grid gap-3 md:col-span-2 md:grid-cols-2 lg:col-span-1 lg:grid-cols-1">
-            {PROOF_POINTS.map((p) => (
+            {points.map((p) => (
               <li key={p.title}>
                 <ProofCard t={t} {...p} />
               </li>
@@ -132,11 +178,21 @@ export function SplitProofSection({ t = "light", img }: { t?: Tone; img: Img }) 
 }
 
 /* S3 CARD GRID ---------------------------------------------------------------------------------- */
-export function CardGridSection({ t = "light", items }: { t?: Tone; items: readonly { img: Img; title: string; text: string; short: string; badge?: string }[] }) {
+export function CardGridSection({
+  t = "light",
+  items,
+  id,
+  label = "Card grid example",
+  eyebrow = "What we do",
+  lines = ["Six services, one crew", "across Simcoe County"],
+  lede = "From the first dig to the last load hauled, and the winter after.",
+  ctaLine = "Not sure which service you need? Tell us about the site.",
+  cta = "Get a quote for your project",
+}: Sect & Head & { t?: Tone; items: readonly { img: Img; title: string; text: string; short?: string; badge?: string; href?: string }[]; lede?: string; ctaLine?: string; cta?: string }) {
   return (
-    <Band t={t} label="Card grid example">
+    <Band t={t} id={id} label={label}>
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="What we do" lines={["Six services, one crew", "across Simcoe County"]} lede="From the first dig to the last load hauled, and the winter after." />
+        <SectionHeading t={t} eyebrow={eyebrow} lines={lines} lede={lede} />
         <ul className={`${glc.space.headToContent} grid ${glc.space.gridGap} sm:grid-cols-2 lg:grid-cols-3`}>
           {items.map((it) => (
             <li key={it.title}>
@@ -145,8 +201,8 @@ export function CardGridSection({ t = "light", items }: { t?: Tone; items: reado
           ))}
         </ul>
         <div className={`${glc.space.contentToCta} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
-          <p className={`${glc.h3Sm} ${glc.text[t].main}`}>Not sure which service you need? Tell us about the site.</p>
-          <a href="#quote" className={btn("primary", "md", t)}>Get a quote for your project</a>
+          <p className={`${glc.h3Sm} ${glc.text[t].main}`}>{ctaLine}</p>
+          <a href="#quote" className={btn("primary", "md", t)}>{cta}</a>
         </div>
       </div>
     </Band>
@@ -161,20 +217,29 @@ export const PROCESS_STEPS: readonly { icon: GlcLineIconName; title: string; tex
   { icon: "check", title: "Handover", text: "A final walk-through with you before we leave the site." },
 ];
 
-export function ProcessSection({ t = "dark" }: { t?: Tone }) {
+export function ProcessSection({
+  t = "dark",
+  id,
+  label = "Process example",
+  eyebrow = "How it works",
+  lines = ["How a project works", "from first call to handover"],
+  steps = PROCESS_STEPS,
+  cta = "Book your free site assessment",
+  note = "Free site assessment. Written quote. No obligation.",
+}: Sect & Head & { t?: Tone; steps?: readonly { icon: GlcLineIconName; title: string; text: string }[]; cta?: string; note?: string }) {
   const c = glc.text[t];
   const ring = tone(t, "shadow-[0_0_0_8px_var(--glc-canvas)]", "shadow-[0_0_0_8px_var(--glc-ink)]");
   return (
-    <Band t={t} label="Process example">
+    <Band t={t} id={id} label={label}>
       <Layers t={t} />
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="How it works" lines={["How a project works", "from first call to handover"]} />
+        <SectionHeading t={t} eyebrow={eyebrow} lines={lines} />
         <ol className={`relative ${glc.space.headToContent} grid gap-8 md:grid-cols-4 md:gap-6`}>
           <span
             className="pointer-events-none absolute bottom-[30px] left-[29px] top-[30px] w-0.5 bg-[repeating-linear-gradient(180deg,var(--glc-yellow)_0_10px,transparent_10px_18px)] md:bottom-auto md:left-[30px] md:right-[12%] md:h-0.5 md:w-auto md:bg-[repeating-linear-gradient(90deg,var(--glc-yellow)_0_10px,transparent_10px_18px)]"
             aria-hidden
           />
-          {PROCESS_STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <li key={s.title} className="relative pl-20 md:pl-0">
               <span className={`absolute left-0 top-0 grid size-[60px] place-items-center rounded-full bg-[color:var(--glc-yellow)] text-[color:var(--glc-ink)] md:static md:mb-5 ${ring}`}>
                 <Icon name={s.icon} className="size-7" />
@@ -186,8 +251,8 @@ export function ProcessSection({ t = "dark" }: { t?: Tone }) {
           ))}
         </ol>
         <div className={`${glc.space.contentToCta} flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6`}>
-          <a href="#quote" className={btn("primary", "md", t)}>Book your free site assessment</a>
-          <p className={`${glc.small} ${c.muted}`}>Free site assessment. Written quote. No obligation.</p>
+          <a href="#quote" className={btn("primary", "md", t)}>{cta}</a>
+          <p className={`${glc.small} ${c.muted}`}>{note}</p>
         </div>
       </div>
     </Band>
@@ -195,37 +260,59 @@ export function ProcessSection({ t = "dark" }: { t?: Tone }) {
 }
 
 /* S5 COVERAGE ---------------------------------------------------------------------------------- */
-export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; barrie: Img; orillia: Img }) {
+type CoverageCopy = {
+  lede: string;
+  barrie: { text: string; link: { label: string; href: string } };
+  orillia: { kicker: string; text: string; link: { label: string; href: string } };
+  simcoe: { text: string; link: { label: string; href: string } };
+};
+const COVERAGE_SAMPLE: CoverageCopy = {
+  lede: "One crew and one standard across the county, all year.",
+  barrie: { text: "Commercial sites, plazas and industrial parks from the Bayfield and Dunlop corridors to the Highway 400 business parks.", link: { label: "Our work in Barrie", href: "#" } },
+  orillia: { kicker: "Highway 11 corridor", text: "Commercial and industrial sites along Memorial Avenue, West Street and Coldwater Road.", link: { label: "Our work in Orillia", href: "#" } },
+  simcoe: { text: "The same crews and written quotes across the rest of the county.", link: { label: "Service area", href: "#" } },
+};
+
+export function CoverageSection({
+  t = "light",
+  barrie,
+  orillia,
+  id,
+  label = "Coverage example",
+  eyebrow = "Coverage",
+  lines = ["Commercial site work in Barrie, Orillia", "and Simcoe County"],
+  copy = COVERAGE_SAMPLE,
+}: Sect & Head & { t?: Tone; barrie: Img; orillia: Img; copy?: CoverageCopy }) {
   const c = glc.text[t];
   const card = tone(t, glc.card, glc.panel);
-  const link = (label: string) => (
-    <span className={`mt-auto pt-6 ${glc.arrowLink} ${tone(t, "text-[color:var(--glc-ink)]", "text-[color:var(--glc-yellow)]")}`}>
-      {label} <Icon name="arrow" className="size-4" />
-    </span>
+  const link = (l: { label: string; href: string }) => (
+    <a href={l.href} className={`mt-auto pt-6 ${glc.arrowLink} ${tone(t, "text-[color:var(--glc-ink)]", "text-[color:var(--glc-yellow)]")} after:absolute after:inset-0 after:content-['']`}>
+      {l.label} <Icon name="arrow" className="size-4" />
+    </a>
   );
   return (
-    <Band t={t} label="Coverage example">
+    <Band t={t} id={id} label={label}>
       <Layers t={t} />
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="Coverage" lines={["Commercial site work in Barrie, Orillia", "and Simcoe County"]} lede="One crew and one standard across the county, all year." />
+        <SectionHeading t={t} eyebrow={eyebrow} lines={lines} lede={copy.lede} />
         <ul className={`${glc.space.headToContent} grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_auto] lg:gap-5`}>
-          <li className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden bg-[color:var(--glc-ink)] lg:row-span-2 lg:min-h-[560px]">
+          <li className="group relative isolate flex min-h-[300px] flex-col sm:min-h-[420px] justify-end overflow-hidden bg-[color:var(--glc-ink)] lg:row-span-2 lg:min-h-[560px]">
             <Image src={barrie.src} alt={barrie.alt} fill sizes="(min-width:1024px) 54vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(30_28_26/0.95)] via-[rgb(30_28_26/0.55)] to-[rgb(30_28_26/0.05)]" aria-hidden />
-            <a href="#" className="relative flex flex-col px-6 pb-8 pt-10 after:absolute after:inset-0 after:content-[''] sm:px-9">
+            <a href={copy.barrie.link.href} className="relative flex flex-col px-6 pb-8 pt-10 after:absolute after:inset-0 after:content-[''] sm:px-9">
               <span className="font-[family-name:var(--glc-font-display)] text-[clamp(2.75rem,5vw,4rem)] font-bold uppercase leading-[0.9] text-white">Barrie</span>
-              <span className={`mt-4 max-w-[46ch] ${glc.body} text-white/85`}>Commercial sites, plazas and industrial parks from the Bayfield and Dunlop corridors to the Highway 400 business parks.</span>
-              <span className={`mt-6 ${glc.arrowLink} text-[color:var(--glc-yellow)]`}>Our work in Barrie <Icon name="arrow" className="size-4" /></span>
+              <span className={`mt-4 max-w-[46ch] ${glc.body} text-white/85`}>{copy.barrie.text}</span>
+              <span className={`mt-6 ${glc.arrowLink} text-[color:var(--glc-yellow)]`}>{copy.barrie.link.label} <Icon name="arrow" className="size-4" /></span>
             </a>
             <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-[color:var(--glc-yellow)] transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
           </li>
           <li className={`relative flex flex-col ${card} p-6 sm:p-8`}>
             <div className="grid gap-5 sm:grid-cols-[1fr_9rem]">
               <div className="flex flex-col">
-                <span className={`inline-flex items-center gap-2 ${glc.eyebrow} ${c.muted}`}><Icon name="pin" className="size-4" /> Highway 11 corridor</span>
+                <span className={`inline-flex items-center gap-2 ${glc.eyebrow} ${c.muted}`}><Icon name="pin" className="size-4" /> {copy.orillia.kicker}</span>
                 <h3 className={`mt-3 font-[family-name:var(--glc-font-display)] text-[2.25rem] font-bold uppercase leading-none ${c.main}`}>Orillia</h3>
-                <p className={`mt-3 ${glc.body} ${c.muted}`}>Commercial and industrial sites along Memorial Avenue, West Street and Coldwater Road.</p>
-                {link("Our work in Orillia")}
+                <p className={`mt-3 ${glc.body} ${c.muted}`}>{copy.orillia.text}</p>
+                {link(copy.orillia.link)}
               </div>
               <div className="relative hidden aspect-[3/4] self-start overflow-hidden sm:block">
                 <Image src={orillia.src} alt={orillia.alt} fill sizes="144px" className="object-cover" />
@@ -235,8 +322,8 @@ export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; ba
           <li className={`relative flex flex-col ${card} ${glc.railTop} p-6 sm:p-8`}>
             <span className={`inline-flex items-center gap-2 ${glc.eyebrow} ${c.muted}`}><Icon name="pin" className="size-4" /> Region-wide</span>
             <h3 className={`mt-3 font-[family-name:var(--glc-font-display)] text-[2.25rem] font-bold uppercase leading-none ${c.main}`}>Simcoe County</h3>
-            <p className={`mt-3 max-w-[52ch] ${glc.body} ${c.muted}`}>The same crews and written quotes across the rest of the county.</p>
-            {link("Service area")}
+            <p className={`mt-3 max-w-[52ch] ${glc.body} ${c.muted}`}>{copy.simcoe.text}</p>
+            {link(copy.simcoe.link)}
           </li>
         </ul>
       </div>
@@ -245,24 +332,31 @@ export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; ba
 }
 
 /* S6 MEDIA FEATURE ------------------------------------------------------------------------------ */
-export function MediaFeatureSection({ t = "dark" }: { t?: Tone }) {
+export function MediaFeatureSection({
+  t = "dark",
+  id,
+  label = "Media feature example",
+  eyebrow = "As seen on CTV News Barrie",
+  lines = ["Local experts", "on CTV News Barrie"],
+  body = "CTV News Barrie put Ground Level Contracting on camera to explain how Simcoe County sites keep moving. Any service video or press piece uses this layout.",
+  cta = "Get a quote",
+  watch = { label: "Watch the segment", href: "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/" },
+}: Sect & Head & { t?: Tone; body?: string; cta?: string; watch?: { label: string; href: string } }) {
   const c = glc.text[t];
   return (
-    <Band t={t} label="Media feature example">
+    <Band t={t} id={id} label={label}>
       <Layers t={t} />
       <div className={`${glc.container} grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12`}>
         <div className="min-w-0 lg:col-span-7">
           <VideoFrame t={t} />
         </div>
         <div className={`min-w-0 lg:col-span-5 ${surface(t)} p-6 sm:p-8`}>
-          <SectionHeading t={t} eyebrow="As seen on CTV News Barrie" lines={["Local experts", "on CTV News Barrie"]} />
-          <p className={`${glc.space.headToLede} ${glc.body} ${c.main}`}>
-            CTV News Barrie put Ground Level Contracting on camera to explain how Simcoe County sites keep moving. Any service video or press piece uses this layout.
-          </p>
+          <SectionHeading t={t} eyebrow={eyebrow} lines={lines} />
+          <p className={`${glc.space.headToLede} ${glc.body} ${c.main}`}>{body}</p>
           <div className={`${glc.space.contentToCta} flex flex-col gap-3 sm:flex-row sm:flex-wrap`}>
-            <a href="#quote" className={btn("primary", "md", t)}>Get a quote</a>
-            <a href="https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/" target="_blank" rel="noopener noreferrer" className={btn("secondary", "md", t)}>
-              Watch the segment
+            <a href="#quote" className={btn("primary", "md", t)}>{cta}</a>
+            <a href={watch.href} target="_blank" rel="noopener noreferrer" className={btn("secondary", "md", t)}>
+              {watch.label}
             </a>
           </div>
         </div>
@@ -279,23 +373,39 @@ export const SAMPLE_FAQ = [
   { q: "Are you insured?", a: "Yes. We are fully insured with commercial liability coverage and our crews are WSIB compliant." },
 ] as const;
 
-export function FaqSection({ t = "light" }: { t?: Tone }) {
+export function FaqSection({
+  t = "light",
+  id,
+  label = "FAQ example",
+  eyebrow = "Frequently asked",
+  lines = ["Common questions", "about working with us"],
+  items = SAMPLE_FAQ,
+  sideTitle = "Still unsure? Call the owners",
+  sideText = "Terry and Ramon answer their own phones.",
+  openFirst = true,
+  more,
+}: Sect & Head & { t?: Tone; items?: readonly { q: string; a: string }[]; sideTitle?: string; sideText?: string; openFirst?: boolean; more?: { label: string; href: string } }) {
   const c = glc.text[t];
   return (
-    <Band t={t} label="FAQ example">
+    <Band t={t} id={id} label={label}>
       <div className={`${glc.container} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header)+24px)]">
-            <SectionHeading t={t} eyebrow="Frequently asked" lines={["Common questions", "about working with us"]} />
-            <div className={`${glc.space.headToContent} ${tone(t, glc.card, glc.panel)} p-6`}>
-              <p className={`${glc.h3Sm} ${c.main}`}>Still unsure? Call the owners</p>
-              <p className={`mt-2 ${glc.small} ${c.muted}`}>Terry and Ramon answer their own phones.</p>
+            <SectionHeading t={t} eyebrow={eyebrow} lines={lines} />
+            <div className={`${glc.space.headToContent} hidden ${tone(t, glc.card, glc.panel)} p-6 lg:block`}>
+              <p className={`${glc.h3Sm} ${c.main}`}>{sideTitle}</p>
+              <p className={`mt-2 ${glc.small} ${c.muted}`}>{sideText}</p>
               <CallButtons t={t} size="md" className="mt-4 sm:grid-cols-1 xl:grid-cols-2" />
             </div>
           </div>
         </div>
         <div className="lg:col-span-7">
-          <FaqAccordion t={t} items={SAMPLE_FAQ} name={`faq-${t}`} />
+          <FaqAccordion t={t} items={items} name={`faq-${id ?? t}`} openFirst={openFirst} />
+          {more ? (
+            <p className={`mt-6 ${glc.body} ${c.main}`}>
+              <a className={glc.link} href={more.href}>{more.label}</a>
+            </p>
+          ) : null}
         </div>
       </div>
     </Band>
@@ -303,11 +413,21 @@ export function FaqSection({ t = "light" }: { t?: Tone }) {
 }
 
 /* S8 QUOTE ------------------------------------------------------------------------------------- */
-export function QuoteSection({ t = "dark", img }: { t?: Tone; img: Img }) {
+export function QuoteSection({
+  t = "dark",
+  img,
+  id,
+  label = "Quote example",
+  eyebrow = "Get started",
+  lines = ["Get a price", "for your project"],
+  lede = "Send the site address, the service you need and your timeline. We'll review it and send a written quote.",
+  form,
+  links = [{ label: "about page", href: "/about/" }, { label: "contact page", href: "/contact/" }],
+}: Sect & Head & { t?: Tone; img: Img; lede?: string; form?: ReactNode; links?: readonly { label: string; href: string }[] }) {
   const dark = t === "dark";
   const c = glc.text[t];
   return (
-    <Band t={t} label="Quote example">
+    <Band t={t} id={id} label={label}>
       {dark ? (
         <div className="absolute inset-0 -z-10" aria-hidden>
           <Image src={img.src} alt="" fill sizes="100vw" className="object-cover" />
@@ -316,14 +436,21 @@ export function QuoteSection({ t = "dark", img }: { t?: Tone; img: Img }) {
       ) : null}
       <div className={`${glc.container} grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14`}>
         <div className="min-w-0 lg:col-span-6">
-          <SectionHeading t={t} eyebrow="Get started" lines={["Get a price", "for your project"]} lede="Send the site address, the service you need and your timeline. We'll review it and send a written quote." />
+          <SectionHeading t={t} eyebrow={eyebrow} lines={lines} lede={lede} />
           <p className={`${glc.space.headToContent} ${glc.eyebrow} ${c.main}`}>Call now</p>
           <CallButtons t={t} size="md" className="mt-3 max-w-[32rem]" />
         </div>
         <div className="min-w-0 lg:col-span-6">
-          <QuoteFormCard t={t} />
+          {form ?? <QuoteFormCard t={t} />}
           <p className={`mt-4 ${glc.small} ${c.muted}`}>
-            Prefer to talk first? See our <a className={glc.link} href="/about/">about page</a> or the <a className={glc.link} href="/contact/">contact page</a>.
+            Prefer to talk first? See our{" "}
+            {links.map((l, i) => (
+              <span key={l.href}>
+                {i > 0 ? (i === links.length - 1 ? " or the " : ", the ") : ""}
+                <a className={glc.link} href={l.href}>{l.label}</a>
+              </span>
+            ))}
+            .
           </p>
         </div>
       </div>
