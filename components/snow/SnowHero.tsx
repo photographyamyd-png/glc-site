@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowCallButtons } from "@/components/snow/SnowCallNow";
-import { snowBtn } from "@/components/snow/snow-ui";
+import { SnowIcon } from "@/components/snow/SnowIcon";
+import { snowBtn, snowIconChipDark } from "@/components/snow/snow-ui";
 import { BackgroundLoopVideo } from "@/components/ui/BackgroundLoopVideo";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ThreeActHeadline } from "@/components/ui/ThreeActHeadline";
@@ -62,7 +63,7 @@ export function SnowHero() {
       </div>
       <ClaudeLogicWatermark placement="bottom-right" className="z-0" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-14 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-20 lg:pt-[calc(var(--site-header-offset)+4rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-28 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-36 lg:pt-[calc(var(--site-header-offset)+4rem)]">
         <div className="mx-auto grid max-w-[var(--max)] gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Problem -> answer */}
           <div className="snow-hero-copy min-w-0 lg:col-span-7">
@@ -111,13 +112,20 @@ export function SnowHero() {
           </div>
         </div>
 
-        {/* Reliability rail + coverage, the facts a property manager checks first. */}
-        <div className="mx-auto mt-10 max-w-[var(--max)] border-t border-white/15 pt-6 lg:mt-12">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+        {/* Integrated trust row: icon + bold label + one-line detail, inside the hero. */}
+        <div className="mx-auto mt-10 max-w-[var(--max)] border-t border-white/15 pt-8 lg:mt-12">
+          <ul className="grid grid-cols-2 gap-x-4 gap-y-5 lg:grid-cols-4 lg:gap-8">
             {SNOW.stats.map((stat) => (
-              <li key={stat.value} className="border-l-2 border-[color:var(--y)] pl-3">
-                <p className="font-serif text-2xl font-bold text-white sm:text-3xl">{stat.value}</p>
-                <p className="mt-1 text-sm leading-snug text-white/80">{stat.label}</p>
+              <li key={stat.value} className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+                <span className={snowIconChipDark}>
+                  <SnowIcon name={stat.icon} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-serif text-xl font-bold uppercase leading-none tracking-[0.02em] text-white sm:text-2xl">
+                    {stat.value}
+                  </span>
+                  <span className="mt-1 block text-sm leading-snug text-white/80">{stat.label}</span>
+                </span>
               </li>
             ))}
           </ul>
