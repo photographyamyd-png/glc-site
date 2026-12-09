@@ -37,6 +37,13 @@ export default function SnowRemovalPage() {
     <>
       <SnowSchema />
       <main id="main" className="type-trial-f2 pb-20 md:pb-0">
+        {/* Type trial F2 fonts, loaded on this page only (not via next/font, which made Vercel builds flaky). */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600&display=swap"
+          precedence="default"
+        />
         {/* CTA-first video hero, then: who we serve, services, process, service area, CTV, FAQ, quote. */}
         <SnowHero />
         <SnowPageNav />

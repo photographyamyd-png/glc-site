@@ -1130,6 +1130,8 @@ details.foundations-hub-details[open] {
 
 /* Type trial F2 (Oswald + Roboto), scoped to the snow page only. Remove the class to revert. */
 .type-trial-f2 {
+  --font-roboto: "Roboto";
+  --font-roboto-condensed: "Roboto Condensed";
   --font-source-sans: var(--font-roboto);
   --font-sans: var(--font-roboto), system-ui, sans-serif;
   --font-body: var(--font-roboto), system-ui, sans-serif;
