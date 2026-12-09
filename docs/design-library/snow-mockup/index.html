@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow page design mockup</title>
+<meta name="claude:search" content="A design mockup of a commercial snow removal landing page, showing proposed section layouts: a full-bleed photo hero with overlapping service cards, dark photo bands with glass cards, captioned photo tiles, a connected process band and a glass quote form over a photo. A font switcher at the top lets the viewer compare body typefaces live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident commercial contractor, built for property managers
+   IDEA: a winter operations site: dark night-shift bands, bright daylight panels, yellow equipment as the accent
+   PICTURE: GLC's own fleet photos, full-bleed, with cards that overlap section edges
+   COLOUR and TYPE: GLC charcoal + white, safety yellow #F2B705 as the only accent; Oswald display, switchable body face
+   LAYOUT: alternating dark/light bands, rule of three, offset panels breaking each boundary */
+:root{--y:#f2b705;--yd:#c99804;--ink:#111214;--ch:#1b1d21;--ch2:#24272c;--mut:#5b6068;--bg:#f4f4f2;--w:#fff;--body:'Source Sans 3';color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body),system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h3{font-family:var(--body),sans-serif;font-weight:700;line-height:1.25;font-size:19px}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.lab{font:700 13px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--y);margin:0 0 10px}
+.lt .lab{color:var(--yd)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid var(--y);background:var(--y);color:var(--ink);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(242,183,5,.35)}
+.btn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.o:hover{border-color:var(--y);box-shadow:none}
+.note{font-size:13px;color:var(--mut)}
+/* switcher */
+.sw{position:sticky;top:0;z-index:20;background:#0b0c0e;color:#fff;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px max(5vw,16px);font:600 14px var(--body),sans-serif}
+.sw button{font:inherit;min-height:40px;padding:0 14px;border:1px solid #444;background:#1b1d21;color:#fff;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--y);color:#111;border-color:var(--y)}
+.sw span{color:#bbb;margin-right:4px}
+/* tag marks which reference technique a section uses */
+.tag{position:absolute;z-index:5;top:12px;right:12px;background:#e63946;color:#fff;font:600 12px/1.3 Inter,sans-serif;padding:6px 10px;max-width:260px}
+/* 1 hero */
+.hero{position:relative;padding-bottom:110px;color:#fff;background:#111 url(img/hero.jpg) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,13,.92) 0%,rgba(10,11,13,.75) 42%,rgba(10,11,13,.15) 75%),linear-gradient(0deg,rgba(10,11,13,.85),transparent 35%)}
+.hero .wrap{position:relative;width:100%;padding-top:64px}
+.hero h1{font-size:clamp(40px,6vw,80px);text-transform:uppercase;font-weight:700;max-width:13ch}
+.hero h1 em{font-style:normal;color:var(--y)}
+.prob{margin:22px 0 6px;font-size:20px;color:#d7d9dc;max-width:34ch}
+.sol{font-size:19px;max-width:44ch;border-left:3px solid var(--y);padding-left:14px;margin:0 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{position:relative;margin-top:44px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.trust li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#cfd2d6;border-top:1px solid rgba(255,255,255,.18);padding-top:14px}
+.trust b{display:block;color:#fff;font-size:16px}
+.ic{width:34px;height:34px;flex:none;stroke:var(--y);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 2 overlap strip */
+.strip{position:relative;z-index:3;margin-top:-40px}
+.strip .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.strip .c{display:flex;gap:16px;padding:26px 24px;border-right:1px solid #e6e6e3}
+.strip .c:last-child{border-right:0}
+.strip .c .ic{stroke:var(--yd);width:42px;height:42px}
+.strip p{margin:4px 0 0;font-size:15px;color:var(--mut)}
+/* 3 split */
+.split{padding:clamp(56px,7vw,96px) 0}
+.split .g{display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:28px;align-items:stretch}
+.split h2{font-size:clamp(32px,3.6vw,46px);color:var(--ink)}
+.split p{color:#3a3e44}
+.split .ph{position:relative;margin-right:14px}
+.split .ph img{width:100%;height:100%;object-fit:cover;min-height:340px}
+.split .ph::after{content:"";position:absolute;inset:auto -14px -14px auto;width:60%;height:60%;background:var(--y);z-index:-1}
+.stack{display:grid;gap:12px}
+.st{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e3e3df;padding:16px 18px}
+.st b{display:block;font:600 26px/1 Oswald,sans-serif}
+.st span{font-size:14px;color:var(--mut)}
+.st .ic{stroke:var(--yd)}
+/* 4 dark band with glass cards */
+.dark{position:relative;color:#fff;background:#121316 url(img/night.jpg) center/cover;padding:clamp(64px,8vw,110px) 0}
+.dark::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,18,.94),rgba(14,15,18,.86))}
+.dark .wrap{position:relative}
+.ruled{display:flex;align-items:center;gap:18px;justify-content:center;text-align:center;font-size:clamp(30px,3.4vw,44px);text-transform:uppercase}
+.ruled::before,.ruled::after{content:"";flex:1;max-width:140px;height:1px;background:rgba(255,255,255,.35)}
+.lt .ruled::before,.lt .ruled::after{background:#c9c9c4}
+.ruled em{font-style:normal;color:var(--y)}
+.sub{text-align:center;color:#c4c7cc;margin:12px auto 40px;max-width:56ch}
+.glass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:30px 26px;text-align:center;transition:border-color .2s,transform .2s}
+.gc:hover{border-color:var(--y);transform:translateY(-3px)}
+.gc .ic{width:48px;height:48px;margin:0 auto 14px}
+.gc p{margin:8px 0 0;color:#c9ccd1;font-size:15px}
+/* 5 floating panel over dark */
+.float{position:relative;z-index:3;margin-top:-70px}
+.panel{background:#fff;box-shadow:0 30px 70px rgba(0,0,0,.22);padding:clamp(28px,4vw,52px)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.tile{position:relative;overflow:hidden;background:#111;text-decoration:none;color:#fff;aspect-ratio:4/3.2}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile:hover img{transform:scale(1.05)}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(0deg,rgba(10,11,13,.92),rgba(10,11,13,.0));display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.cap b{display:block;font:600 20px/1.1 Oswald,sans-serif;text-transform:uppercase}
+.cap small{color:#d0d2d6;font-size:13px}
+.cap i{font-style:normal;color:var(--y);font-size:22px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.hd h2{font-size:clamp(30px,3.4vw,44px);text-transform:uppercase}
+.hd a{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);text-decoration-color:var(--y);text-underline-offset:6px;text-decoration-thickness:2px}
+/* 6 process */
+.proc{background:var(--ch);color:#fff;padding:clamp(56px,7vw,90px) 0;margin-top:clamp(56px,7vw,90px)}
+.proc h2{font-size:clamp(30px,3.4vw,44px);text-transform:uppercase}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
+.steps::before{content:"";position:absolute;top:30px;left:30px;right:12%;height:2px;background:repeating-linear-gradient(90deg,var(--y) 0 10px,transparent 10px 18px)}
+.steps li{position:relative}
+.dot{width:60px;height:60px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin-bottom:16px;box-shadow:0 0 0 8px var(--ch)}
+.dot .ic{stroke:#111;width:28px;height:28px}
+.steps small{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--y)}
+.steps p{margin:6px 0 0;color:#c3c6cb;font-size:15px}
+/* 7 CTV */
+.ctv{padding:clamp(32px,4vw,60px) 0 clamp(56px,7vw,96px)}
+.ctv .g{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.vid{position:relative;box-shadow:0 26px 60px rgba(0,0,0,.25)}
+.vid::before{content:"";position:absolute;inset:-14px auto auto -14px;width:45%;height:45%;background:var(--y);z-index:-1}
+.vid img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.badge{position:absolute;left:0;top:18px;background:#c8102e;color:#fff;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:.06em;padding:8px 12px;text-transform:uppercase}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--y);display:grid;place-items:center;box-shadow:0 0 0 12px rgba(242,183,5,.3)}
+.ctv h2{font-size:clamp(30px,3.4vw,44px);text-transform:uppercase}
+/* 8 FAQ */
+.faq{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;box-shadow:0 30px 70px rgba(0,0,0,.15)}
+.faq aside{position:relative;color:#fff;background:#111 url(img/plow.jpg) center/cover;padding:40px 34px;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px}
+.faq aside::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,11,13,.95) 30%,rgba(10,11,13,.4))}
+.faq aside>*:not(.wm){position:relative}
+.faq aside h2{font-size:clamp(30px,3.2vw,42px);text-transform:uppercase}
+.faq aside p{color:#cfd2d6}
+.qa{background:#fff;padding:14px clamp(16px,3vw,34px)}
+details{border-bottom:1px solid #e5e5e1}
+details:last-child{border-bottom:0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font:700 18px/1.3 var(--body),sans-serif;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:36px;height:36px;display:grid;place-items:center;border:2px solid var(--y);font:500 24px/1 Inter,sans-serif;color:var(--ink);transition:background .2s,transform .2s}
+details[open] summary::after{content:"\2212";background:var(--y)}
+details p{margin:0 0 20px;color:#3a3e44;max-width:62ch}
+/* 9 quote */
+.quote{position:relative;background:#111 url(img/apt.jpg) center/cover;padding:clamp(64px,8vw,110px) 0;color:#fff;margin-top:clamp(56px,7vw,96px)}
+.quote::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,13,.9) 35%,rgba(10,11,13,.55))}
+.quote .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.quote h2{font-size:clamp(36px,4.4vw,60px);text-transform:uppercase}
+.quote h2 em{font-style:normal;color:var(--y)}
+.form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:30px;display:grid;gap:12px}
+.form label{font-size:14px;color:#dfe1e4;display:grid;gap:6px}
+.form input,.form select{font:16px var(--body),sans-serif;min-height:46px;padding:0 12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.92);color:#111}
+.form .btn{justify-content:center;width:100%}
+.ok{display:none;color:var(--y);font-weight:700}
+/* fonts */
+.fonts{padding:clamp(56px,7vw,90px) 0;background:#fff}
+.fonts .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.fs{border:1px solid #e1e1dd;padding:22px}
+.fs h3{font-family:Oswald,sans-serif;font-weight:600;font-size:24px;text-transform:uppercase;margin-bottom:8px}
+.fs p{margin:0;font-size:16px;color:#33373c}
+.fs small{display:block;margin-top:12px;font-size:13px;color:var(--mut)}
+.fs.cur{border-color:#bbb;background:#fafaf8}
+footer{background:#0b0c0e;color:#aab;padding:28px 0;font-size:14px}
+
+/* GLC layered motifs (from the live site): L-mark watermark, accent shards, stack lines, grain, warm glow, machined panels */
+.wm{position:absolute;pointer-events:none;z-index:0;width:clamp(220px,34vw,460px);height:auto}
+.wm.d{opacity:.22;mix-blend-mode:screen;filter:brightness(1.6)}
+.wm.l{opacity:.09}
+.wm.tl{left:-6%;top:-8%}.wm.br{right:-5%;bottom:-10%}.wm.tr{right:-4%;top:-6%}.wm.bl{left:-5%;bottom:-8%}
+.stackl{position:absolute;pointer-events:none;z-index:0;width:560px;height:150px;opacity:.5;transform:rotate(-14deg)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+.glow::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 78% 35%,rgba(242,183,5,.16),transparent 60%)}
+.shard{display:block;width:100%;height:clamp(60px,9vw,120px);position:relative;z-index:2;margin:-1px 0}
+.spine{background:#fafafa;border:1px solid #e4e4e0;border-left:5px solid var(--y);padding:20px 24px;box-shadow:0 16px 40px rgba(0,0,0,.18);max-width:640px;color:var(--ink)}
+.spine .lab{color:var(--yd)}
+.machined{box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(0,0,0,.05),0 20px 56px rgba(0,0,0,.1)}
+.wrap,.hero .wrap{position:relative;z-index:1}
+section,header{position:relative;overflow-x:clip}
+.cut{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+
+/* site buttons: cta-hero-fill (yellow), cta-primary (ink slab), cta-outline */
+.btn{border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 3px 0 rgba(0,0,0,.2),0 12px 28px rgba(0,0,0,.18);transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s,filter .2s,background .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 0 rgba(0,0,0,.24),0 16px 36px rgba(0,0,0,.22)}
+.btn:active{transform:translateY(0);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 0 rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.14)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn.k{background:#141414;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 0 rgba(0,0,0,.22),0 14px 32px rgba(0,0,0,.12)}
+.btn.k:hover{background:#2a2a2a}
+.btn.k:focus-visible,.btn.ol:focus-visible{outline-color:var(--y)}
+.btn.o{border:2px solid rgba(255,255,255,.85);box-shadow:none;background:transparent;color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.08);filter:none;box-shadow:none}
+.btn.ol{background:transparent;color:var(--ink);border:2px solid #141414;box-shadow:none}
+.btn.ol:hover{background:#141414;color:#fff;box-shadow:none}
+/* scroll reveal (view-reveal) */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.hl{background:linear-gradient(transparent 62%,rgba(242,183,5,.55) 62%)}
+.band-l{background:#fafaf8;border-top:1px solid #e5e5e1}
+.band-l2{background:linear-gradient(180deg,#fcfbf9,#f5f3f0 48%,#f8f7f5);border-top:1px solid #e5e5e1}
+.stackl.dk{opacity:.7}
+.kick{position:absolute;left:0;bottom:0;background:rgba(10,11,13,.85);color:#fff;font:600 13px 'Barlow Condensed',sans-serif;letter-spacing:.07em;text-transform:uppercase;padding:8px 12px;border-top:3px solid var(--y)}
+.ctv .spine h2{font-size:clamp(28px,3vw,40px);text-transform:uppercase}
+.ctv .ctas{margin-top:22px}
+.dark-x{background:#141414;color:#fafaf9;border-top:1px solid rgba(255,255,255,.1);padding:clamp(64px,8vw,104px) 0}
+.dark-x::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 42%);pointer-events:none}
+.hair{position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(242,183,5,.6),transparent)}
+.spl{max-width:42rem;border-left:4px solid var(--y);padding-left:20px}
+.spl h2{font-size:clamp(30px,3.4vw,44px);text-transform:uppercase;margin-top:10px}
+.spl .lab{color:#fff}
+.fg{display:grid;grid-template-columns:5fr 7fr;gap:40px;margin-top:40px}
+.ph2{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.pf{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(255,255,255,.15);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.pf img{width:100%;height:100%;object-fit:cover}
+.pf::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45),transparent)}
+.cta2{grid-column:1/-1;border:1px solid rgba(255,255,255,.12);background:rgba(10,12,11,.35);padding:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cta2 p{margin:0;width:100%;color:#e5e6e8}
+.qx{display:flex;flex-direction:column;gap:14px}
+.qx details{border:1px solid rgba(255,255,255,.12);background:rgba(10,12,11,.35);backdrop-filter:blur(4px);padding:0 22px;transition:border-color .2s}
+.qx details.st1{margin-left:-2rem}
+.qx details[open],.qx details:hover{border-color:rgba(242,183,5,.6)}
+.qx summary{font:700 18px/1.3 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;color:#fff;gap:14px;justify-content:flex-start}
+.qx summary .ic{width:30px;height:30px}
+.qx summary::after{margin-left:auto;border-color:var(--y);color:#fff}
+.qx details[open] summary::after{color:#111}
+.qx p{color:rgba(255,255,255,.9);padding-left:44px}
+.quotex{padding:clamp(64px,8vw,104px) 0}
+.qg{display:grid;grid-template-columns:1.1fr .9fr;align-items:center}
+.qph{position:relative;min-height:520px;overflow:hidden}
+.qph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.qph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,13,.88) 30%,rgba(10,11,13,.35))}
+.qcap{position:relative;z-index:1;color:#fff;padding:48px 110px 48px 40px;max-width:36rem}
+.qcap h2{font-size:clamp(34px,4vw,56px);text-transform:uppercase}
+.qcap p{color:#d7d9dc}
+.formx{position:relative;z-index:2;background:#fff;padding:32px;display:grid;gap:12px;margin-left:-80px}
+.formx label{font-size:14px;color:#3a3e44;display:grid;gap:6px;font-weight:600}
+.formx input,.formx select{font:16px var(--body),sans-serif;min-height:48px;padding:0 12px;border:1px solid #cfcfca;background:#fafaf8;color:#111}
+.formx input:focus,.formx select:focus{outline:2px solid var(--y);border-color:var(--y)}
+.formx .btn{justify-content:center;width:100%}
+.calls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calls .btn{font-size:14px;padding:0 10px}
+@media(max-width:900px){.qcap{padding:36px 24px}.fg,.qg{grid-template-columns:minmax(0,1fr)}.qx details.st1{margin-left:0}.formx{margin:-60px 12px 0}.qph{min-height:380px}.calls{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+@media(max-width:900px){
+ .trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ 
+ .strip .row,.glass,.tiles,.fonts .g{grid-template-columns:minmax(0,1fr)}
+ .strip .c{border-right:0;border-bottom:1px solid #e6e6e3}
+ .split .g,.ctv .g,.faq,.quote .wrap{grid-template-columns:minmax(0,1fr)}
+ .split .ph img{min-height:240px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .steps::before{top:30px;bottom:30px;left:29px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--y) 0 10px,transparent 10px 18px)}
+ .steps li{padding-left:80px}.dot{position:absolute;left:0;top:0}
+ .faq aside{min-height:300px}
+ .tag{position:static;display:inline-block;margin:0 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="glc-mark" viewBox="0 0 100 100"><path fill="none" stroke="#1E1C1A" stroke-width="8" stroke-linejoin="miter" d="M18 18h52v24H38v40H18V18z" opacity=".35"/><path fill="none" stroke="#F7C520" stroke-width="9" stroke-linejoin="miter" d="M58 14v38h28v-22" opacity=".55"/></symbol>
+ <symbol id="glc-mark-d" viewBox="0 0 100 100"><path fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="miter" d="M18 18h52v24H38v40H18V18z" opacity=".35"/><path fill="none" stroke="#F7C520" stroke-width="9" stroke-linejoin="miter" d="M58 14v38h28v-22" opacity=".7"/></symbol>
+ <symbol id="stack" viewBox="0 0 800 200"><line x1="48" y1="72" x2="752" y2="72" stroke="#fff" stroke-width="2" opacity=".22"/><line x1="120" y1="100" x2="680" y2="100" stroke="#F2B705" stroke-width="4" opacity=".3"/><line x1="64" y1="128" x2="736" y2="128" stroke="#fff" stroke-width="1" opacity=".15"/></symbol>
+ <symbol id="shard" viewBox="0 0 800 120" preserveAspectRatio="none"><polygon points="0,120 0,70 300,20 800,40 800,120" fill="#111"/><polygon points="200,60 450,10 800,20 800,50 400,80" fill="#444"/><polygon points="100,90 350,30 800,45 800,70 300,110" fill="#F2B705"/><polygon points="250,85 600,40 800,44 800,52 500,95" fill="#C99804"/><polygon points="300,100 700,55 800,57 800,62 400,110" fill="#fff" opacity=".2"/></symbol>
+ <symbol id="shard-up" viewBox="0 0 800 120" preserveAspectRatio="none"><polygon points="0,0 800,0 800,50 500,100 0,80" fill="#121316"/><polygon points="0,60 350,95 800,40 800,58 380,112 0,78" fill="#F2B705"/><polygon points="0,72 420,108 800,62 800,68 420,116 0,80" fill="#fff" opacity=".25"/></symbol>
+ <symbol id="stack-d" viewBox="0 0 800 200"><line x1="48" y1="72" x2="752" y2="72" stroke="#3A3632" stroke-width="2" opacity=".22"/><line x1="120" y1="100" x2="680" y2="100" stroke="#F2B705" stroke-width="4" opacity=".3"/><line x1="64" y1="128" x2="736" y2="128" stroke="#202020" stroke-width="1" opacity=".12"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="1"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-hard" viewBox="0 0 24 24"><path d="M4 16h16M6 16v-3a6 6 0 0112 0v3M12 7v4"/><path d="M3 19h18"/></symbol>
+ <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6L4 18M9 3l3 3 3-3M9 21l3-3 3 3"/></symbol>
+ <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M10 22l2-7 3 3v4M8 12l3-4 3 2 3 1M11 8l-1 6"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0112 0M12 6V3M4.9 9.9L3 8M19.1 9.9L21 8"/></symbol>
+ <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z" fill="#111" stroke="none"/></symbol>
+</svg>
+
+<div class="sw" role="group" aria-label="Body font">
+ <span>Try a body font:</span>
+ <button type="button" data-f="Source Sans 3" aria-pressed="true">Source Sans 3 (current)</button>
+ <button type="button" data-f="Barlow" aria-pressed="false">Barlow</button>
+ <button type="button" data-f="Inter" aria-pressed="false">Inter</button>
+ <button type="button" data-f="Work Sans" aria-pressed="false">Work Sans</button>
+</div>
+
+<header class="hero grain glow">
+ <svg class="wm d br" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark-d"/></svg>
+ <svg class="stackl" style="left:-60px;top:120px" aria-hidden="true"><use href="#stack"/></svg>
+ <div class="tag">Ref 1 + GLC: full-bleed photo, dark gradient, layered GLC mark, yellow stack lines, grain and warm glow</div>
+ <div class="wrap">
+  <p class="lab">Commercial winter operations</p>
+  <h1>Commercial snow removal in <em>Barrie &amp; Orillia</em></h1>
+  <p class="prob">Contractor didn't show up in the last storm?</p>
+  <p class="sol">We plow, salt and haul for plazas, warehouses, offices and critical sites, with 24/7 dispatch and every visit GPS-logged and on camera.</p>
+  <div class="ctas">
+   <a class="btn" href="#quote">Get a free quote &rarr;</a>
+   <a class="btn o" href="tel:+17056194902">Call Terry (705) 619-4902</a>
+   <a class="btn o" href="tel:+12499892233">Call Ramon (249) 989-2233</a>
+  </div>
+ </div>
+ <div class="trust wrap"><ul>
+  <li><svg class="ic"><use href="#i-clock"/></svg><span><b>24/7 dispatch</b>At your trigger depth</span></li>
+  <li><svg class="ic"><use href="#i-cam"/></svg><span><b>GPS + camera</b>Every visit recorded</span></li>
+  <li><svg class="ic"><use href="#i-shield"/></svg><span><b>Fully insured</b>Certificates on signing</span></li>
+  <li><svg class="ic"><use href="#i-hard"/></svg><span><b>WSIB compliant</b>Trained commercial crews</span></li>
+ </ul></div>
+</header>
+
+<svg class="shard" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-118px;position:relative;z-index:2"><use href="#shard"/></svg>
+<section class="strip" aria-label="Core services">
+ <div class="wrap" style="position:relative">
+  <div class="tag" style="top:-44px">GLC accent shards as the divider + Ref 2 white strip overlapping it</div>
+  <div class="row">
+   <div class="c"><svg class="ic"><use href="#i-flake"/></svg><div><h3>Lot plowing</h3><p>Cleared before your first shift.</p></div></div>
+   <div class="c"><svg class="ic"><use href="#i-sun"/></svg><div><h3>Salting &amp; ice control</h3><p>Ice checks whenever temperatures drop.</p></div></div>
+   <div class="c"><svg class="ic"><use href="#i-truck"/></svg><div><h3>Snow hauling</h3><p>Piles loaded and taken off site.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="split lt" style="position:relative;overflow:hidden">
+ <svg class="wm l tr" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark"/></svg>
+ <div class="tag">Ref 1: three-part split, text | photo | stacked icon cards</div>
+ <div class="wrap g">
+  <div class="spine" style="box-shadow:none;align-self:start">
+   <p class="lab">Who we serve</p>
+   <h2>Snow removal for critical sites in Barrie and Orillia</h2>
+   <p>Utility and critical-infrastructure properties, national-brand restaurant and retail locations, plazas, warehouses and offices. Sites that can't close for a storm.</p>
+   <a class="btn k" href="#quote" style="margin-top:8px">Book a site walk &rarr;</a>
+  </div>
+  <div class="ph"><img src="img/campus.jpg" alt="Plow truck and loader clearing a multi-building office campus entrance"></div>
+  <div class="stack">
+   <div class="st cut rv"><svg class="ic"><use href="#i-cam"/></svg><div><b>On camera</b><span>Every machine records every visit</span></div></div>
+   <div class="st cut rv"><svg class="ic"><use href="#i-clock"/></svg><div><b>Out early</b><span>Crews roll ahead of the storm</span></div></div>
+   <div class="st cut rv"><svg class="ic"><use href="#i-flake"/></svg><div><b>Ice upkeep</b><span>Not just snow checks</span></div></div>
+   <div class="st cut rv"><svg class="ic"><use href="#i-doc"/></svg><div><b>In writing</b><span>Trigger depth, scope and price</span></div></div>
+  </div>
+ </div>
+</section>
+
+<svg class="shard" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true" style="transform:scaleX(-1);margin-bottom:-2px"><use href="#shard"/></svg>
+<section class="dark grain glow" style="overflow:hidden">
+ <svg class="wm d tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark-d"/></svg>
+ <svg class="stackl" style="right:-80px;bottom:160px;transform:rotate(12deg)" aria-hidden="true"><use href="#stack"/></svg>
+ <div class="tag">Ref 2 + GLC: dark photo band, shard divider, GLC mark and stack lines behind glass cards</div>
+ <div class="wrap">
+  <p class="lab" style="text-align:center">Why property managers switch</p>
+  <h2 class="ruled"><span>Why choose <em>Ground Level</em></span></h2>
+  <p class="sub">Commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing.</p>
+  <div class="glass">
+   <div class="gc cut rv"><svg class="ic"><use href="#i-cam"/></svg><h3>Proof, not promises</h3><p>GPS arrival and finish times plus camera footage you can send to your insurer.</p></div>
+   <div class="gc cut rv"><svg class="ic"><use href="#i-clock"/></svg><h3>Out ahead of the storm</h3><p>Dispatch at your trigger depth, day or night. No call needed.</p></div>
+   <div class="gc cut rv"><svg class="ic"><use href="#i-sun"/></svg><h3>Ice maintenance</h3><p>Refreeze checks and treatment whenever temperatures drop.</p></div>
+  </div>
+ </div>
+ <div style="height:70px"></div>
+</section>
+
+<section class="float lt">
+ <div class="wrap" style="position:relative">
+  <div class="tag">Ref 1 + 2: light panel floating over the dark band, captioned photo tiles</div>
+  <div class="panel machined" style="position:relative;overflow:hidden"><svg class="wm l br" viewBox="0 0 100 100" aria-hidden="true" style="opacity:.06"><use href="#glc-mark"/></svg><div style="position:relative;z-index:1">
+   <div class="hd"><div class="spine" style="box-shadow:none;padding:14px 20px"><p class="lab">What we do</p><h2>What we plow, salt and haul</h2></div><a href="#quote">Get a quote for your lot &rarr;</a></div>
+   <div class="tiles">
+    <a class="tile cut rv" href="#quote"><img src="img/plaza.jpg" alt="Wheel loader clearing a retail plaza parking lot in Barrie"><div class="cap"><span><b>Parking lots</b><small>Plazas, offices, multi-unit</small></span><i>&rarr;</i></div></a>
+    <a class="tile cut rv" href="#quote"><img src="img/plow.jpg" alt="Branded plow truck pushing snow across a commercial lot"><div class="cap"><span><b>Salting &amp; ice</b><small>Pre-treat, salt, refreeze</small></span><i>&rarr;</i></div></a>
+    <a class="tile cut rv" href="#quote"><img src="img/haul.jpg" alt="Loader filling a dump truck with snow at night"><div class="cap"><span><b>Snow hauling</b><small>Piles off site</small></span><i>&rarr;</i></div></a>
+    <a class="tile cut rv" href="#quote"><img src="img/night.jpg" alt="Loader loading snow into a truck under lights at night"><div class="cap"><span><b>24/7 emergency</b><small>Overnight storms</small></span><i>&rarr;</i></div></a>
+    <a class="tile cut rv" href="#quote"><img src="img/tractor.jpg" alt="Two tractors with snow pushers on a cleared industrial lot"><div class="cap"><span><b>Heavy snow</b><small>Docks, yards, truck routes</small></span><i>&rarr;</i></div></a>
+    <a class="tile cut rv" href="#quote"><img src="img/apt.jpg" alt="Loader and plow truck clearing a multi-unit lot"><div class="cap"><span><b>Multi-site</b><small>One contact, one invoice</small></span><i>&rarr;</i></div></a>
+   </div>
+  </div></div>
+ </div>
+</section>
+
+<section class="proc grain" style="position:relative;overflow:hidden">
+ <svg class="wm d br" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark-d"/></svg>
+ <svg class="stackl" style="left:-80px;top:40px" aria-hidden="true"><use href="#stack"/></svg>
+ <div class="tag">Ref 1: dark process band, yellow icon circles joined by a line</div>
+ <div class="wrap">
+  <p class="lab">How it works</p>
+  <h2>How a commercial snow contract works in <span style="color:var(--y)">Barrie and Orillia</span></h2>
+  <ol class="steps">
+   <li class="rv"><div class="dot"><svg class="ic"><use href="#i-walk"/></svg></div><small>Step 1</small><h3>Free site walk</h3><p>We mark hazards, pile areas and priority zones.</p></li>
+   <li class="rv"><div class="dot"><svg class="ic"><use href="#i-doc"/></svg></div><small>Step 2</small><h3>Written plan &amp; price</h3><p>Trigger depth, typically 2.5 to 5 cm. Seasonal, per-event or hybrid.</p></li>
+   <li class="rv"><div class="dot"><svg class="ic"><use href="#i-truck"/></svg></div><small>Step 3</small><h3>We roll at your trigger</h3><p>24/7, before your opening time.</p></li>
+   <li class="rv"><div class="dot"><svg class="ic"><use href="#i-cam"/></svg></div><small>Step 4</small><h3>You get proof</h3><p>GPS times and camera footage after each visit.</p></li>
+  </ol>
+ </div>
+</section>
+
+<svg class="shard" viewBox="0 0 800 120" preserveAspectRatio="none" aria-hidden="true" style="margin-top:-2px"><use href="#shard-up"/></svg>
+<section class="ctv lt band-l">
+ <div class="tag">Light band: clear top border, GLC mark, yellow-spine heading, offset yellow block</div>
+ <svg class="wm l br" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark"/></svg>
+ <svg class="stackl dk" style="left:-90px;top:30px" aria-hidden="true"><use href="#stack-d"/></svg>
+ <div class="wrap g">
+  <a class="vid rv" href="#quote" aria-label="CTV News Barrie segment"><img src="img/ctv.jpg" alt="CTV News Barrie interview with Ground Level Contracting"><span class="badge">CTV News Barrie &middot; Jan 8, 2026</span><span class="kick">Record-breaking storm response</span><span class="play"><svg class="ic" style="width:34px;height:34px"><use href="#i-play"/></svg></span></a>
+  <div class="rv">
+   <div class="spine"><p class="lab">As seen on CTV News Barrie</p><h2>When Barrie needed winter answers, <span class="hl">CTV called us</span></h2></div>
+   <p style="margin-top:22px">During the 2025/26 salt shortage, CTV News Barrie put Ground Level on camera to talk road salt and ice control. They called a commercial snow crew.</p>
+   <div class="ctas"><a class="btn k" href="#quote">Lock in your lot &rarr;</a><a class="btn ol" href="#quote">Watch the segment</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="faqx dark-x" aria-labelledby="faqh">
+ <div class="tag">Your excavation pattern: yellow hairline top, GLC mark bottom-left, spine heading, 2 photos + staggered glass list</div>
+ <div class="hair" aria-hidden="true"></div>
+ <svg class="wm d bl" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark-d"/></svg>
+ <div class="wrap">
+  <div class="spl rv"><p class="lab">Barrie and Orillia snow removal FAQ</p><h2 id="faqh">Straight answers <span style="color:var(--y)">before the first storm</span></h2></div>
+  <div class="fg">
+   <div class="ph2 rv">
+    <div class="pf"><img src="img/plow.jpg" alt="Branded plow truck pushing snow on a commercial lot"></div>
+    <div class="pf"><img src="img/haul.jpg" alt="Loader filling a dump truck with snow at night"></div>
+    <div class="cta2"><p>Still unsure? The owners pick up.</p><a class="btn" href="#quote">Get a quote</a><a class="btn o" href="tel:+17056194902">Call Terry (705) 619-4902</a></div>
+   </div>
+   <div class="qx">
+    <details class="rv" open><summary><svg class="ic"><use href="#i-doc"/></svg>How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?</summary><p>It depends on your lot size, how often you need service, whether you want ice control and hauling, and the contract type. We walk your site for free and send a written price before the first storm.</p></details>
+    <details class="rv st1"><summary><svg class="ic"><use href="#i-clock"/></svg>How fast do you respond to a snowfall or ice storm?</summary><p>Dispatch runs 24/7. Standard accounts are cleared by your agreed opening time.</p></details>
+    <details class="rv"><summary><svg class="ic"><use href="#i-sun"/></svg>Do you salt and sand parking lots?</summary><p>Yes. We pre-treat, salt and sand for freeze-thaw, and come back for refreeze.</p></details>
+    <details class="rv st1"><summary><svg class="ic"><use href="#i-cam"/></svg>How do I prove you were on site?</summary><p>Every visit is GPS-logged and recorded on camera, and we send written confirmation.</p></details>
+    <details class="rv"><summary><svg class="ic"><use href="#i-shield"/></svg>Are you insured?</summary><p>Yes. We are fully insured and our crews are WSIB compliant. Certificates when you sign.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="quotex band-l2" id="quote">
+ <div class="tag">Light drift band: photo + machined form card overlapping it, cut corners</div>
+ <svg class="wm l tl" viewBox="0 0 100 100" aria-hidden="true"><use href="#glc-mark"/></svg>
+ <div class="wrap qg">
+  <div class="qph rv"><img src="img/apt.jpg" alt="Loader and plow truck clearing a multi-unit commercial lot"><div class="qcap"><p class="lab">Get started</p><h2>Get a price <span style="color:var(--y)">for your lot</span></h2><p>Send your address, property type and opening hours. We walk the site and send a written quote.</p></div></div>
+  <form class="formx machined cut rv" id="f">
+   <p class="lab" style="color:var(--yd)">Free site walk &middot; written price</p>
+   <label>Name<input required autocomplete="name"></label>
+   <label>Phone<input required type="tel" autocomplete="tel"></label>
+   <label>Property address<input required></label>
+   <label>Property type<select><option>Plaza / retail</option><option>Office</option><option>Industrial / warehouse</option><option>Critical site</option></select></label>
+   <button class="btn" type="submit">Request my free quote &rarr;</button>
+   <div class="calls"><a class="btn ol" href="tel:+17056194902">Terry (705) 619-4902</a><a class="btn ol" href="tel:+12499892233">Ramon (249) 989-2233</a></div>
+   <p class="ok" id="ok">Mockup only: nothing was sent.</p>
+  </form>
+ </div>
+</section>
+
+<section class="fonts lt">
+ <div class="wrap">
+  <p class="lab">Body font options</p>
+  <h2 style="font-size:clamp(28px,3vw,40px);text-transform:uppercase">Same headline, four body fonts</h2>
+  <p class="note">Use the bar at the top to apply any of these to the whole mockup.</p>
+  <div class="g">
+   <div class="fs cur" style="font-family:'Source Sans 3'"><h3>Lot cleared by 6 a.m.</h3><p>We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch.</p><small>Source Sans 3, current. Light, a bit plain at small sizes.</small></div>
+   <div class="fs" style="font-family:Barlow"><h3>Lot cleared by 6 a.m.</h3><p>We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch.</p><small>Barlow. Same family as your labels, sturdier, industrial feel.</small></div>
+   <div class="fs" style="font-family:Inter"><h3>Lot cleared by 6 a.m.</h3><p>We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch.</p><small>Inter. Crisp, modern, very readable on phones.</small></div>
+   <div class="fs" style="font-family:'Work Sans'"><h3>Lot cleared by 6 a.m.</h3><p>We plow, salt and haul for plazas, warehouses and offices with 24/7 dispatch.</p><small>Work Sans. Wider and warmer, a confident trade look.</small></div>
+  </div>
+ </div>
+</section>
+<footer><div class="wrap">Design mockup only, built from GLC photos and brand colours. Red tags show which technique each section uses.</div></footer>
+
+<script>{
+const sw=document.querySelectorAll('.sw button');
+sw.forEach(b=>b.addEventListener('click',()=>{document.documentElement.style.setProperty('--body',"'"+b.dataset.f+"'");sw.forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+const sl=document.querySelectorAll('.stackl');window.addEventListener('pointermove',e=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const x=(e.clientX/innerWidth-.5)*14;sl.forEach(el=>el.style.translate=x+'px 0')},{passive:true});
+const f=document.getElementById('f');f.addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').style.display='block'});
+}</script>
+</body>
+</html>
