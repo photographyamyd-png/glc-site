@@ -61,3 +61,12 @@ To bring back a section from an older version: `git show <commit>:components/sno
 - `industrialS` screenshot image (has a Windows taskbar) is still used in `lib/site/snow-commercial-landing-data.ts`; offer a swap.
 - Small inline text links on the snow page are under 24px tap height (existed before this work).
 - Delete the extra branch `preview/snow-layered-8ef20d9` once version 5 has been reviewed.
+
+## Brand guide (2026-12-09): approve this before the snow rebuild
+
+- Preview: https://groundlevelcontractinglaunchmay6-b4hlvhiod.vercel.app/sandbox/design-library/brand/ (system) and `/sandbox/design-library/brand/live/` (live-site inventory). Commits 563e39a, f063fc2, ee9e2cb, 757e3a9.
+- Written mirror: `docs/brand/BRAND-GUIDE.md` (same numbers). `.cursor/rules/design-system.mdc` points to it as the target source of truth.
+- **Choices panel (group X, 18 switches):** every contradiction on the live site is one switch, and flipping it restyles the whole guide. Amy has decided X1 Roboto, X2 Roboto Condensed, X4 48px H2, X5 yellow last line and X12 glass. The rest are proposals. "Copy my picks" gives a text list to paste back.
+- Live-page motion demos are now K1–K9, so their codes don't clash with the choices.
+- Decisions: one accent (ink plus spine on light bands, because yellow on light fails contrast); square glassmorphism; at most two plates per page; 12px floor. Fonts are on the guide pages only until rollout.
+- Next: Amy picks, then the defaults are made permanent, then the snow page is rebuilt on `components/brand/`, then every other page is audited and updated.
