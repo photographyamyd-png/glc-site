@@ -82,8 +82,8 @@
   --charcoal: var(--ink-mid);
   --text-600: #6b6560;
   --font-display: var(--font-oswald), system-ui, sans-serif;
-  --font-body: var(--font-source-sans), system-ui, sans-serif;
-  --font-accent: var(--font-source-sans), system-ui, sans-serif;
+  --font-body: var(--font-roboto), system-ui, sans-serif;
+  --font-accent: var(--font-roboto), system-ui, sans-serif;
   --container-max: min(100%, var(--max));
   --section-v: var(--s12);
 
@@ -187,7 +187,7 @@
   --color-gl-ink: var(--gl-ink);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
   /* Headings in codebase use font-serif — map to Oswald (stakeholder display). */
   --font-serif: var(--font-oswald), system-ui, sans-serif;
   --font-heading: var(--font-oswald), system-ui, sans-serif;
@@ -236,7 +236,7 @@ html {
 body {
   background: var(--canvas);
   color: var(--ink);
-  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-family: var(--font-roboto), system-ui, sans-serif;
 }
 
 .font-display {
@@ -244,12 +244,12 @@ body {
 }
 
 .font-label {
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
 }
 
 /* Section eyebrows / kickers — Barlow Condensed (approved stack); pair with text-ink, text-white, etc. */
 .eyebrow {
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -309,7 +309,7 @@ body {
 }
 
 .label-overline-on-dark {
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -669,7 +669,7 @@ body {
 }
 
 .label-overline {
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
@@ -946,7 +946,7 @@ details.foundations-hub-details[open] {
   align-items: center;
   gap: 10px;
   padding: 0 40px;
-  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-family: var(--font-roboto), system-ui, sans-serif;
   font-size: 12px;
   font-weight: 800;
   color: var(--ink-deep);
@@ -1085,4 +1085,483 @@ details.foundations-hub-details[open] {
   html {
     @apply font-sans;
   }
+}
+/* =============================================================================================
+ * GLC BRAND SYSTEM (Dec 2026). Single source of truth, shown at /sandbox/design-library/brand/
+ * and written up in docs/brand/BRAND-GUIDE.md. TypeScript names for these classes live in
+ * lib/brand/glc-brand.ts. Rules: square corners (round only for step dots), one heading accent
+ * (yellow last line on dark bands; ink + yellow spine on light), nothing below 12px.
+ * Fonts: Oswald (display) + Roboto (body) + Roboto Condensed (titles, labels, buttons).
+ * Release 1 (site-wide): Roboto and Roboto Condensed load for every page from app/layout.tsx (next/font).
+ * ============================================================================================= */
+@layer components {
+:root {
+  /* Approved by Amy 2026-12-09 (brand guide X1–X13), fixed defaults: Roboto body, Roboto Condensed labels, H1 700, H2 max 48px, body lh 1.65, button 14px / 56px / 48px / radius 0, light card border, dark card glass, section pad 80px. Only the guide's Choices panel overrides these. */
+  --glc-h1-weight: 700; --glc-h2-max: 3rem; --glc-h2-vw: 3.4vw; --glc-body-lh: 1.65; --glc-btn-fs: 14px; --glc-btn-h-lg: 56px; --glc-btn-h-md: 48px; --glc-btn-radius: 0px; --glc-section-pad: 80px; --glc-stat-max: 44px;
+  --glc-yellow: #f2b705;
+  --glc-yellow-hover: #c99804;
+  --glc-ink: #1e1c1a;
+  --glc-panel: #2e2b28;
+  --glc-canvas: #fafafa;
+  --glc-white: #ffffff;
+  --glc-line: rgb(30 28 26 / 0.12);
+  --glc-muted-light: #57524c;
+  --glc-glass: rgb(10 12 11 / 0.45);
+  --glc-font-display: var(--font-oswald), "Oswald", system-ui, sans-serif;
+  --glc-font-body: var(--font-roboto), "Roboto", system-ui, sans-serif;
+  --glc-font-condensed: var(--font-roboto-condensed), "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;
+  --glc-shadow-card: 0 2px 0 rgb(30 28 26 / 0.06), 0 10px 24px rgb(30 28 26 / 0.06);
+  --glc-shadow-raised: 0 24px 60px rgb(0 0 0 / 0.45);
+}
+
+.glc-brand {
+  font-family: var(--glc-font-body);
+  --font-sans: var(--glc-font-body);
+}
+
+/* Bands */
+.glc-band-dark {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--glc-ink);
+  color: var(--glc-white);
+}
+.glc-band-light {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--glc-canvas);
+  color: var(--glc-ink);
+  border-top: 1px solid var(--glc-line);
+}
+.glc-container {
+  position: relative;
+  z-index: 10;
+  margin-inline: auto;
+  width: 100%;
+  max-width: min(100%, var(--max));
+  padding: 56px 16px;
+}
+@media (min-width: 640px) {
+  .glc-container { padding-inline: 24px; }
+}
+@media (min-width: 1024px) {
+  .glc-container { padding: var(--glc-section-pad, 80px) 40px; }
+}
+
+/* Type */
+.glc-h1 {
+  font-family: var(--glc-font-display);
+  font-weight: var(--glc-h1-weight, 700);
+  text-transform: uppercase;
+  font-size: clamp(46px, 6.4vw, 92px);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.glc-h1 > span { display: block; }
+.glc-h1 > span:last-child { color: var(--glc-yellow); }
+
+.glc-h2 {
+  font-family: var(--glc-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2rem, var(--glc-h2-vw, 3.4vw), var(--glc-h2-max, 3rem));
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.glc-h2 > span { display: block; }
+/* The one heading accent. Yellow on dark only: yellow on #fafafa is 1.8:1 and fails WCAG. */
+.glc-band-dark .glc-h2 > span:last-child:not(:first-child),
+.glc-on-dark .glc-h2 > span:last-child:not(:first-child) {
+  color: var(--glc-yellow);
+}
+
+.glc-h3 {
+  font-family: var(--glc-font-condensed);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .glc-h3 { font-size: 24px; }
+}
+.glc-h3--sm { font-size: 18px; }
+@media (min-width: 640px) {
+  .glc-h3--sm { font-size: 20px; }
+}
+
+.glc-eyebrow,
+.glc-brand .eyebrow {
+  font-family: var(--glc-font-condensed);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.glc-lede {
+  font-family: var(--glc-font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+.glc-body {
+  font-family: var(--glc-font-body);
+  font-size: 16px;
+  line-height: var(--glc-body-lh, 1.65);
+}
+.glc-small {
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.glc-stat {
+  font-family: var(--glc-font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 4.4vw, var(--glc-stat-max, 44px));
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.glc-link {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--glc-yellow);
+}
+.glc-link:hover { text-decoration-color: currentColor; }
+.glc-link:focus-visible,
+.glc-arrow-link:focus-visible {
+  outline: 3px solid var(--glc-yellow);
+  outline-offset: 3px;
+}
+.glc-arrow-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--glc-font-condensed);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: gap 0.2s var(--ease);
+}
+.glc-arrow-link:hover { gap: 14px; }
+.glc-list { display: grid; gap: 10px; }
+.glc-list > li { position: relative; padding-left: 22px; }
+.glc-list > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 10px;
+  height: 3px;
+  background: var(--glc-yellow);
+}
+
+/* Heading spine: 4px yellow rail left of eyebrow + H2. */
+.glc-spine {
+  border-left: 4px solid var(--glc-yellow);
+  padding-left: 20px;
+}
+
+/* Buttons: two styles x two sizes. Square, Roboto Condensed 600 caps 14px. */
+.glc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  border: 2px solid transparent;
+  border-radius: var(--glc-btn-radius, 0px);
+  font-family: var(--glc-font-condensed);
+  font-size: var(--glc-btn-fs, 14px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.glc-btn--lg { min-height: var(--glc-btn-h-lg, 56px); padding: 6px 32px; }
+.glc-btn--md { min-height: var(--glc-btn-h-md, 48px); padding: 4px 24px; }
+.glc-btn--primary { background: var(--glc-yellow); border-color: var(--glc-yellow); color: var(--glc-ink); }
+.glc-btn--primary:hover,
+.glc-btn--primary.is-hover { background: var(--glc-yellow-hover); border-color: var(--glc-yellow-hover); }
+.glc-btn--secondary-dark { border-color: var(--glc-white); color: var(--glc-white); background: transparent; }
+.glc-btn--secondary-dark:hover,
+.glc-btn--secondary-dark.is-hover { background: rgb(255 255 255 / 0.12); }
+.glc-btn--secondary-light { border-color: var(--glc-ink); color: var(--glc-ink); background: transparent; }
+.glc-btn--secondary-light:hover,
+.glc-btn--secondary-light.is-hover { background: var(--glc-ink); color: var(--glc-white); }
+.glc-btn--charcoal { background: var(--glc-panel); border-color: var(--glc-panel); color: var(--glc-white); }
+.glc-btn--charcoal:hover,
+.glc-btn--charcoal.is-hover { background: var(--glc-ink); border-color: var(--glc-ink); }
+/* Focus: ink ring + yellow ring, visible on light and dark. */
+.glc-btn:focus-visible,
+.glc-btn.is-focus {
+  outline: 3px solid var(--glc-yellow);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--glc-ink);
+}
+.glc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+/* Call button: name over number, always both. */
+.glc-btn--call { flex-direction: column; gap: 2px; padding-inline: 16px; }
+.glc-btn--call .glc-btn__num {
+  font-family: var(--glc-font-body);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+.glc-btn--call .glc-btn__name { font-size: 13px; }
+
+/* Surfaces */
+.glc-card {
+  background: var(--glc-white);
+  border: 1px solid var(--glc-line);
+  border-radius: 0;
+  color: var(--glc-ink);
+}
+.glc-glass {
+  background: var(--glc-glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0;
+  color: var(--glc-white);
+}
+.glc-panel {
+  background: var(--glc-panel);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--glc-white);
+}
+.glc-rail-top { border-top: 4px solid var(--glc-yellow); }
+.glc-rail-left { border-left: 4px solid var(--glc-yellow); }
+
+/* Yellow offset plate: max two per page (hero action panel + one featured photo). */
+.glc-plate {
+  position: relative;
+  isolation: isolate;
+  padding: 0 14px 14px 0;
+}
+.glc-plate::before {
+  content: "";
+  position: absolute;
+  inset: 14px 0 0 14px;
+  z-index: -1;
+  background: var(--glc-yellow);
+}
+@media (min-width: 640px) {
+  .glc-plate { padding: 0 18px 18px 0; }
+  .glc-plate::before { inset: 18px 0 0 18px; }
+}
+
+/* Chips */
+.glc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 10px;
+  font-family: var(--glc-font-condensed);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.glc-chip--ink { background: var(--glc-ink); color: var(--glc-yellow); }
+.glc-chip--yellow { background: var(--glc-yellow); color: var(--glc-ink); }
+.glc-chip--outline { border: 1px solid currentColor; }
+
+/* Forms */
+.glc-label {
+  display: block;
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--glc-ink);
+}
+.glc-input {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 52px;
+  border: 2px solid var(--glc-line);
+  border-radius: 0;
+  background: var(--glc-white);
+  padding: 8px 12px;
+  font-family: var(--glc-font-body);
+  font-size: 16px;
+  color: var(--glc-ink);
+  outline: none;
+}
+textarea.glc-input { min-height: 120px; resize: vertical; }
+.glc-input:focus { border-color: var(--glc-ink); }
+.glc-input:focus-visible { outline: 3px solid var(--glc-yellow); outline-offset: 2px; }
+.glc-input[aria-invalid="true"] { border-color: #b3261e; }
+.glc-field-error {
+  margin-top: 6px;
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: #b3261e;
+}
+
+/* Light bands: yellow text fails contrast, so the H1 accent line stays ink (spine carries the yellow). */
+.glc-band-light .glc-h1 > span:last-child,
+.glc-on-light .glc-h1 > span:last-child { color: var(--glc-ink); }
+@keyframes glc-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+
+/* ---- Brand guide choice switches (lib/brand/choices.ts). Attributes live on <html>. ---- */
+/* X5 heading accent */
+html[data-glc-accent="highlight"] .glc-h2 > span:last-child:not(:first-child) {
+  display: inline;
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--glc-yellow) 58%, var(--glc-yellow) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-glc-accent="highlight"] .glc-band-dark .glc-h2 > span:last-child:not(:first-child),
+html[data-glc-accent="highlight"] .glc-on-dark .glc-h2 > span:last-child:not(:first-child) { color: var(--glc-white); }
+html[data-glc-accent="highlight"] .glc-h2 > span:last-child:not(:first-child)::before { content: ""; display: block; }
+html[data-glc-accent="none"] .glc-h2 > span:last-child:not(:first-child),
+html[data-glc-accent="none"] .glc-h1 > span:last-child { color: inherit; }
+/* X6 eyebrow mark */
+html[data-glc-eyebrow="dash"] .glc-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--glc-yellow);
+}
+/* X11 light card style */
+html[data-glc-card="shadow"] .glc-card { border-color: transparent; box-shadow: var(--glc-shadow-card); }
+html[data-glc-card="plate"] .glc-card { border-color: var(--glc-ink); box-shadow: 10px 10px 0 var(--glc-yellow); }
+/* X12 dark card style */
+html[data-glc-darkcard="panel"] .glc-glass {
+  background: var(--glc-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgb(255 255 255 / 0.12);
+}
+
+} /* end @layer components (GLC brand system) */
+
+/* Brand guide page only: show live overlay components (mega panels, drawer) in place. */
+.glc-guide-static .gl-mega-panel {
+  position: relative;
+  top: auto;
+  display: block !important;
+}
+.glc-guide-static .gl-mobile-drawer {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  height: 720px;
+  overflow: hidden;
+}
+
+/* Brand guide choice switches X14–X18 (lib/brand/choices.ts). Unlayered so they beat Tailwind utilities. */
+/* X14 main menu labels: one font, one weight, one case */
+html[data-glc-navcase="upper"] .gl-header__nav-links > a,
+html[data-glc-navcase="upper"] .gl-header__nav-links .gl-nav-mega-trigger,
+html[data-glc-navcase="mixed"] .gl-header__nav-links > a,
+html[data-glc-navcase="mixed"] .gl-header__nav-links .gl-nav-mega-trigger {
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+html[data-glc-navcase="upper"] .gl-header__nav-links > a,
+html[data-glc-navcase="upper"] .gl-header__nav-links .gl-nav-mega-trigger { text-transform: uppercase; }
+html[data-glc-navcase="mixed"] .gl-header__nav-links > a,
+html[data-glc-navcase="mixed"] .gl-header__nav-links .gl-nav-mega-trigger { text-transform: none; letter-spacing: 0.01em; }
+/* X16 card hover */
+html[data-glc-hover="border"] .glc-brand .group:hover,
+html[data-glc-hover="border"] .glc-brand a.glc-card:hover,
+html[data-glc-hover="border"] .glc-brand article:hover { transform: none; border-color: var(--glc-yellow); }
+html[data-glc-hover="border"] .glc-brand .group:hover img,
+html[data-glc-hover="none"] .glc-brand .group:hover img { transform: none; }
+html[data-glc-hover="none"] .glc-brand .group:hover,
+html[data-glc-hover="none"] .glc-brand article:hover,
+html[data-glc-hover="none"] .glc-brand a:is(.glc-card, .glc-glass, .glc-panel):hover { transform: none; }
+/* X17 section heading alignment */
+html[data-glc-heading="center"] .glc-heading { margin-inline: auto; text-align: center; }
+html[data-glc-heading="center"] .glc-heading .glc-spine { border-left: 0; padding-left: 0; }
+html[data-glc-heading="center"] .glc-heading :is(.glc-h2, .glc-lede) { margin-inline: auto; }
+/* X18 scroll reveal */
+html[data-glc-reveal="fade"] .glc-reveal { transform: none !important; }
+html[data-glc-reveal="none"] .glc-reveal { transform: none !important; opacity: 1 !important; transition: none !important; }
+
+/* Brand guide: rejected variant panes are dimmed (components/brand/guide/VariantReview.tsx). */
+[data-review="rejected"] > :not(.glc-review-row) { opacity: 0.3; filter: grayscale(1); }
+[data-review="approved"] { box-shadow: inset 0 0 0 3px #1f7a3a; }
+
+/* =============================================================================================
+ * SITE-WIDE BRAND MAPPING (Release 1, Amy approved Dec 9). Points the legacy classes every live
+ * page already uses at the approved brand tokens, without changing any page's layout or copy.
+ * Unlayered on purpose so it wins over Tailwind utilities on those pages. Per-page rules that
+ * need layout changes (H2 size X4, eyebrow dash X6, card hover X16, scroll reveal X18) land with
+ * each page's own release.
+ * ============================================================================================= */
+body {
+  font-family: var(--glc-font-body);
+  line-height: var(--glc-body-lh, 1.65);
+}
+
+/* X3: page headlines bold (700) everywhere, including the homepage three-act headline. */
+h1,
+h1 .three-act-line1 {
+  font-weight: var(--glc-h1-weight, 700);
+}
+
+/* X2 + X6: eyebrows and overlines in Roboto Condensed, plain. */
+.eyebrow,
+.label-overline,
+.label-overline-on-dark,
+.font-label {
+  font-family: var(--glc-font-condensed);
+}
+.eyebrow,
+.label-overline,
+.label-overline-on-dark {
+  letter-spacing: 0.08em;
+}
+
+/* X8 + X10: one button label style, square corners. */
+.cta-primary,
+.cta-hero-fill,
+.cta-pop,
+.cta-outline-light {
+  font-family: var(--glc-font-condensed);
+  font-size: var(--glc-btn-fs, 14px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--glc-btn-radius, 0px);
+}
+
+/* X14: main menu labels all caps in one weight (links and the Services / Company menus alike). */
+.gl-header__nav-links > a,
+.gl-header__nav-links .gl-nav-mega-trigger {
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }

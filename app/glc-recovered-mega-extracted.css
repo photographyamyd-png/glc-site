@@ -392,7 +392,7 @@ a.gl-mega-card {
 .gl-mega-panel.is-open .gl-mega-grid .gl-mega-card:nth-child(6) { animation-delay: 0.24s; }
 
 .gl-mega-card__num {
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -440,7 +440,7 @@ a.gl-mega-card {
   align-items: center;
   gap: 6px;
   margin-top: 16px;
-  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
