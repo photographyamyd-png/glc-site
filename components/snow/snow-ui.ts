@@ -94,3 +94,19 @@ export const snowBtn = {
   /** Stacked "Call Terry / (705) 619-4902" call button on dark bands (56px). */
   callLg: "cta-outline-light flex min-h-14 flex-col items-center justify-center px-4 py-1 text-center leading-tight",
 } as const;
+
+/* Layered surfaces (Dec 2026 refactor). */
+/** Raised white card on light bands. */
+export const snowCardLight =
+  "border border-[color:var(--ink-deep)]/10 bg-white shadow-[0_1px_0_rgb(30_28_26/0.04),0_18px_40px_rgb(30_28_26/0.10)]";
+/** Glass card on dark / photo-backed bands. */
+export const snowCardGlass =
+  "border border-white/15 bg-[rgb(255_255_255/0.06)] backdrop-blur-md shadow-[0_20px_50px_rgb(0_0_0/0.35)]";
+/** Small-card title (level 3 in the type stack): Source Sans semibold, sentence case. */
+export const snowCardTitle3 = "font-sans text-lg font-bold leading-snug sm:text-xl";
+/** Yellow square icon badge with ink icon. */
+export const snowIconBadge =
+  "flex size-12 shrink-0 items-center justify-center bg-[color:var(--y)] text-[color:var(--ink-deep)]";
+/** Outline icon chip on dark (yellow icon, thin yellow border). */
+export const snowIconChipDark =
+  "flex size-12 shrink-0 items-center justify-center border border-[color:var(--y)]/60 text-[color:var(--y)]";
