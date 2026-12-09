@@ -30,7 +30,7 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="label-overline">Coverage</p>
-          <p className="mt-3 text-sm text-ink-muted">Barrie, Midland, Orillia, Simcoe County</p>
+          <p className="mt-3 text-sm text-ink-muted">Barrie, Orillia, Simcoe County</p>
           <Link href="/#coverage" className="mt-2 inline-block text-sm text-ink-muted hover:text-[color:var(--y)]">
             View coverage area
           </Link>

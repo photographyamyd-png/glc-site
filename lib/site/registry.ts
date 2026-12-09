@@ -187,12 +187,12 @@ import { SITE_PHONE_DISPLAY, SITE_PHONE_TEL } from "@/lib/site/site-contact";
 
 export const NAV_LINKS = {
   utility: {
-    location: "Barrie • Midland • Orillia • Simcoe County",
+    location: "Barrie • Orillia • Simcoe County",
     phoneDisplay: SITE_PHONE_DISPLAY,
     phoneHref: SITE_PHONE_TEL,
     rotator: [
       "Available for Site Dispatch — Commercial Projects",
-      "Licensed & Insured — Barrie, Midland, Orillia & Simcoe County",
+      "Licensed & Insured — Barrie, Orillia & Simcoe County",
       "From Concept to Creation",
     ],
   },
