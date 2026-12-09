@@ -4,6 +4,7 @@ import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowBtn, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
+import { SnowLayers } from "@/components/snow/SnowLayers";
 
 /**
  * Who we serve: positioning for infrastructure-dependent organizations and national-brand
@@ -18,9 +19,10 @@ export function SnowSites() {
   return (
     <section
       id="sites"
-      className="section-major snow-band band-light-drift relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
+      className="section-major snow-band band-light-drift relative isolate scroll-mt-2 overflow-hidden view-reveal lg:scroll-mt-[72px]"
       aria-labelledby="snow-sites-h2"
     >
+      <SnowLayers tone="light" mark="top-right" stack="bottom-left" />
       <div className={snowContainer}>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
           <div className="min-w-0 lg:order-2 lg:col-span-7">
