@@ -11,6 +11,8 @@ alwaysApply: false
 
 # GLC design system (V7 — full modular parity)
 
+> **Brand guide = single source of truth (2026-12-09, pending Amy’s approval).** The approved target system lives in **[`docs/brand/BRAND-GUIDE.md`](../../docs/brand/BRAND-GUIDE.md)** and the visual guide at **`/sandbox/design-library/brand/`** (plus `/brand/live/`). Its group **X** lists every contradiction on the live site as a switch (fonts, H1 weight, H2 size, accent, buttons, cards, padding, nav case, stats, hover, heading alignment, reveals). Target values: Oswald display, **Roboto** body, **Roboto Condensed** labels, 48px H2, one yellow accent, square glassmorphism, 12px minimum text. Until rollout, the rules below describe the **live** site; new shared work should use `lib/brand/glc-brand.ts` and `components/brand/`. When this file and BRAND-GUIDE.md disagree on the target, **BRAND-GUIDE.md wins**.
+
 This file carries **exhaustive** content from the legacy monolithic `master/MASTER_RULES.md` (V7 architectural truth, e.g. git ref `2784ba8`), merged with **§8 Section composition** (layers + palette minimums). **Copy mapping** remains in **`copy-writing.mdc`**; **route metadata / DOM SEO** in **`seo-strategy.mdc`**.
 
 ## Typography lock (non-negotiable)

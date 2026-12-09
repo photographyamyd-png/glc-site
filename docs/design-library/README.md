@@ -53,3 +53,7 @@ Rendered by the same components as the live page, so motion and hover match exac
 
 Note: the live hauling hero's rolling background is a few pixels wider than the screen (8px at 390, 14px at 1440), so the page can nudge sideways. The library copy shows the same thing; fix it in the library version when critiquing H1.
 
+
+## Brand guide
+
+The numbered brand guide is the single source for the site-wide system: `/sandbox/design-library/brand/` (system, with the Choices panel for every contradiction) and `/sandbox/design-library/brand/live/` (live-site inventory). Written mirror: [`docs/brand/BRAND-GUIDE.md`](../brand/BRAND-GUIDE.md). Shared code: `lib/brand/`, `components/brand/`.
