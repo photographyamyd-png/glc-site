@@ -83,7 +83,7 @@ const TOC = [
   { id: "g-r", label: "R Routes" },
   { id: "g-h", label: "H Heroes" },
   { id: "g-v", label: "V Videos" },
-  { id: "g-x", label: "X Motion" },
+  { id: "g-k", label: "K Motion" },
   { id: "g-w", label: "W Whole pages" },
   { id: "g-p", label: "P Homepage" },
 ] as const;
@@ -190,8 +190,8 @@ export default function BrandLivePage() {
       </GuideGroup>
 
       {/* X MOTION */}
-      <GuideGroup id="g-x" letter="X" title="Motion and interaction demos" intro="Each demo replays. Timing tokens noted. With reduce-motion turned on, everything shows in its final state.">
-        <Specimen code="X1" title="Hero-stage staggered reveal" token=".hero-stage · eyebrow 0.4s · act 1 0.5s · act 2 0.72s · act 3 0.88s · caption 1.15s · rule 1.2s · CTA row 1.9s · ease var(--ease)" source="app/globals.css hero choreography · homepage + snow heroes" single="dark">
+      <GuideGroup id="g-k" letter="K" title="Motion and interaction demos" intro="Each demo replays. Timing tokens noted. With reduce-motion turned on, everything shows in its final state.">
+        <Specimen code="K1" title="Hero-stage staggered reveal" token=".hero-stage · eyebrow 0.4s · act 1 0.5s · act 2 0.72s · act 3 0.88s · caption 1.15s · rule 1.2s · CTA row 1.9s · ease var(--ease)" source="app/globals.css hero choreography · homepage + snow heroes" single="dark">
           {() => (
             <Replay>
               <div className="hero-stage relative overflow-hidden bg-[color:var(--glc-ink)] p-6 sm:p-10">
@@ -210,7 +210,7 @@ export default function BrandLivePage() {
             </Replay>
           )}
         </Specimen>
-        <Specimen code="X2" title="Scroll reveal (view-reveal-up)" token=".view-reveal · 0.65s cubic-bezier(0.16,1,0.3,1) · 16px rise · scroll-driven (entry 5% → cover 28%)" source="app/globals.css · service pages" single="light" note="Scroll the page to see each card rise.">
+        <Specimen code="K2" title="Scroll reveal (view-reveal-up)" token=".view-reveal · 0.65s cubic-bezier(0.16,1,0.3,1) · 16px rise · scroll-driven (entry 5% → cover 28%)" source="app/globals.css · service pages" single="light" note="Scroll the page to see each card rise.">
           {() => (
             <div className="grid gap-4 sm:grid-cols-3">
               {[1, 2, 3].map((n) => (
@@ -219,7 +219,7 @@ export default function BrandLivePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="X3" title="Intersection reveal (glc-dna .reveal → .visible)" token="0.6s ease-expo · 28px rise · steps of 0.1s" source="components/glc-dna/hooks/use-reveal.ts · hauling + homepage cards" single="light">
+        <Specimen code="K3" title="Intersection reveal (glc-dna .reveal → .visible)" token="0.6s ease-expo · 28px rise · steps of 0.1s" source="components/glc-dna/hooks/use-reveal.ts · hauling + homepage cards" single="light">
           {() => (
             <Replay>
               <div className="grid gap-4 sm:grid-cols-4">
@@ -232,7 +232,7 @@ export default function BrandLivePage() {
             </Replay>
           )}
         </Specimen>
-        <Specimen code="X4" title="Count-up numerals" token="StatCellAnimated · 1800ms ease-out cubic · starts when visible" source="components/glc-dna/ui/stat-cell-animated.tsx · hauling H1 stats, homepage stats" single="dark">
+        <Specimen code="K4" title="Count-up numerals" token="StatCellAnimated · 1800ms ease-out cubic · starts when visible" source="components/glc-dna/ui/stat-cell-animated.tsx · hauling H1 stats, homepage stats" single="dark">
           {() => (
             <Replay>
               <div className="grid grid-cols-3 gap-6">
@@ -243,7 +243,7 @@ export default function BrandLivePage() {
             </Replay>
           )}
         </Specimen>
-        <Specimen code="X5" title="Button physics (live classes)" token=".cta-hero-fill / .cta-pop hover translateY(-2px) + deeper shadow · active back to 0 · arrow link gap 8 → 14px" source="app/globals.css · all pages">
+        <Specimen code="K5" title="Button physics (live classes)" token=".cta-hero-fill / .cta-pop hover translateY(-2px) + deeper shadow · active back to 0 · arrow link gap 8 → 14px" source="app/globals.css · all pages">
           {(t) => (
             <div className="flex flex-wrap gap-3">
               <a href="#" className="cta-hero-fill inline-flex min-h-12 items-center px-6 text-xs font-semibold uppercase tracking-[0.12em]">.cta-hero-fill</a>
@@ -252,17 +252,17 @@ export default function BrandLivePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="X6" title="Card hover: lift, yellow border, photo zoom" token="translateY(-4px) 200ms · border to yellow · image scale 1.04–1.06 over 500–700ms" source="Homepage capability rows (P6), services bento, coverage panels" single="light" note="Hover the cards in P2 / P6 below, or C3 / C8 / C13 in part 1.">
+        <Specimen code="K6" title="Card hover: lift, yellow border, photo zoom" token="translateY(-4px) 200ms · border to yellow · image scale 1.04–1.06 over 500–700ms" source="Homepage capability rows (P6), services bento, coverage panels" single="light" note="Hover the cards in P2 / P6 below, or C3 / C8 / C13 in part 1.">
           {() => <a href="#p6" className={btn("secondary", "md", "light")}>Jump to P6 capability rows</a>}
         </Specimen>
-        <Specimen code="X7" title="Parallax motif layers" token="MotifParallaxLayer · 12s / 16s / 20s alternate drifts" source="components/motifs/GlcMotifs.tsx" single="dark">
+        <Specimen code="K7" title="Parallax motif layers" token="MotifParallaxLayer · 12s / 16s / 20s alternate drifts" source="components/motifs/GlcMotifs.tsx" single="dark">
           {() => (
             <div className="h-48 overflow-hidden bg-[color:var(--glc-ink)]">
               <MotifParallaxLayer className="h-full w-full" />
             </div>
           )}
         </Specimen>
-        <Specimen code="X8" title="Band transitions: seam and rail" token="light band 1px --g200 top seam · dark band 4px yellow top rail (snow) · shard divider (A7)" source="design-system.mdc §2" single="light">
+        <Specimen code="K8" title="Band transitions: seam and rail" token="light band 1px --g200 top seam · dark band 4px yellow top rail (snow) · shard divider (A7)" source="design-system.mdc §2" single="light">
           {() => (
             <div>
               <div className="h-24 bg-[color:var(--glc-canvas)] p-4 text-[13px]">Light band</div>
@@ -271,7 +271,7 @@ export default function BrandLivePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="X9" title="Mega menu open / close, header scrolled state, mobile drawer" token="glmc-panel-in 0.32s · glmc-item-in 0.42–0.48s staggered · close delay on mouse leave" source="components/layout/glc-recovered-site-header.tsx (live header on this page)" single="light">
+        <Specimen code="K9" title="Mega menu open / close, header scrolled state, mobile drawer" token="glmc-panel-in 0.32s · glmc-item-in 0.42–0.48s staggered · close delay on mouse leave" source="components/layout/glc-recovered-site-header.tsx (live header on this page)" single="light">
           {() => <p className="glc-body">Use the real header above: hover Services or Company; scroll past 40px for the scrolled shadow; narrow the window below 1024px and tap ≡ for the drawer.</p>}
         </Specimen>
         <p className="bg-white px-4 py-4 text-[13px] text-[color:var(--glc-muted-light)] sm:px-8">Not found on any live page: pivot-expand reveals and width-expanding accordion rails (the 400/60px rail in design-system §1 is not in use today).</p>

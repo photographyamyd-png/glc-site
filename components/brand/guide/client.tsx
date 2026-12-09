@@ -35,7 +35,7 @@ export function RevealOnView({ children, delay = 0 }: { children: ReactNode; del
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}s` }}
-      className={`transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"}`}
+      className={`glc-reveal transition-[opacity,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${inView ? "translate-y-0 opacity-100" : "translate-y-7 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100"}`}
     >
       {children}
     </div>

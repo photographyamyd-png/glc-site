@@ -29,7 +29,7 @@ export function SectionHeading({
 }) {
   const c = glc.text[t];
   return (
-    <div className={`${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
+    <div className={`glc-heading ${align === "center" ? "mx-auto text-center" : ""} ${className}`}>
       <div className={align === "center" ? "" : glc.spine}>
         <p className={`${glc.eyebrow} ${c.main}`}>{eyebrow}</p>
         <Tag id={id} className={`${glc.space.eyebrowToH2} ${glc.h2} ${c.main} ${align === "center" ? "mx-auto" : ""} max-w-[24ch]`}>

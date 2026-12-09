@@ -191,6 +191,69 @@ export const BRAND_CHOICES: BrandChoice[] = [
       { id: "96", label: "96px", usedOn: "Homepage, service pages", vars: { "--glc-section-pad": "96px" } },
     ],
   },
+  {
+    code: "X14",
+    title: "Main menu label style",
+    conflict: "In the live header, About, Process, Coverage and Proof are all caps (weight 600), but Services and Company are mixed case and bolder (700) because they are buttons.",
+    attr: "glc-navcase",
+    status: "proposed",
+    proposed: "upper",
+    options: [
+      { id: "upper", label: "All caps, one weight", usedOn: "Header links About, Process, Coverage, Proof", attr: "upper" },
+      { id: "mixed", label: "Mixed case, one weight", usedOn: "Header menus Services, Company", attr: "mixed" },
+      { id: "live", label: "Leave as today (both)", usedOn: "Every page header today", attr: "live" },
+    ],
+  },
+  {
+    code: "X15",
+    title: "Stat number size",
+    conflict: "Stat numbers are white everywhere but come in three sizes: about 30px in the snow hero, 44px in this guide, and up to 80px in the homepage stats band.",
+    status: "proposed",
+    proposed: "44",
+    options: [
+      { id: "30", label: "Compact (30px)", usedOn: "Snow hero stats", vars: { "--glc-stat-max": "30px" } },
+      { id: "44", label: "Medium (44px)", usedOn: "This guide", vars: { "--glc-stat-max": "44px" } },
+      { id: "80", label: "Large (80px)", usedOn: "Homepage stats band (stat-cell)", vars: { "--glc-stat-max": "80px" } },
+    ],
+  },
+  {
+    code: "X16",
+    title: "Card hover",
+    conflict: "Cards lift on hover on the homepage and snow, only change border colour on hauling, and do nothing on several service pages.",
+    attr: "glc-hover",
+    status: "proposed",
+    proposed: "lift",
+    options: [
+      { id: "lift", label: "Lift 4px and zoom the photo", usedOn: "Homepage service cards, snow cards, this guide", attr: "lift" },
+      { id: "border", label: "Yellow border, no movement", usedOn: "Hauling cards", attr: "border" },
+      { id: "none", label: "No hover effect", usedOn: "Several service-page cards", attr: "none" },
+    ],
+  },
+  {
+    code: "X17",
+    title: "Section heading alignment",
+    conflict: "Most section headings sit left with a yellow spine, but homepage proof, FAQ and CTA headings are centred with no spine.",
+    attr: "glc-heading",
+    status: "proposed",
+    proposed: "spine",
+    options: [
+      { id: "spine", label: "Left with yellow spine", usedOn: "Snow, hauling, this guide", attr: "spine" },
+      { id: "center", label: "Centred, no spine", usedOn: "Homepage proof, FAQ and CTA headings", attr: "center" },
+    ],
+  },
+  {
+    code: "X18",
+    title: "Scroll reveal",
+    conflict: "Homepage sections rise and fade in as they scroll into view; most service pages appear with no animation.",
+    attr: "glc-reveal",
+    status: "proposed",
+    proposed: "rise",
+    options: [
+      { id: "rise", label: "Rise and fade", usedOn: "Homepage (view-reveal-up), this guide", attr: "rise" },
+      { id: "fade", label: "Fade only", usedOn: "Not used today", attr: "fade" },
+      { id: "none", label: "No animation", usedOn: "Most service-page sections", attr: "none" },
+    ],
+  },
 ];
 
 export const CHOICES_STORAGE_KEY = "glc-brand-choices-v1";

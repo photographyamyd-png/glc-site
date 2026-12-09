@@ -1279,7 +1279,7 @@ details.foundations-hub-details[open] {
 .glc-stat {
   font-family: var(--glc-font-display);
   font-weight: 700;
-  font-size: clamp(32px, 3.2vw, 44px);
+  font-size: clamp(28px, 4.4vw, var(--glc-stat-max, 44px));
   line-height: 1;
   letter-spacing: -0.02em;
 }
@@ -1530,3 +1530,35 @@ html[data-glc-darkcard="panel"] .glc-glass {
   height: 720px;
   overflow: hidden;
 }
+
+/* Brand guide choice switches X14–X18 (lib/brand/choices.ts). Unlayered so they beat Tailwind utilities. */
+/* X14 main menu labels: one font, one weight, one case */
+html[data-glc-navcase="upper"] .gl-header__nav-links > a,
+html[data-glc-navcase="upper"] .gl-header__nav-links .gl-nav-mega-trigger,
+html[data-glc-navcase="mixed"] .gl-header__nav-links > a,
+html[data-glc-navcase="mixed"] .gl-header__nav-links .gl-nav-mega-trigger {
+  font-family: var(--glc-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+html[data-glc-navcase="upper"] .gl-header__nav-links > a,
+html[data-glc-navcase="upper"] .gl-header__nav-links .gl-nav-mega-trigger { text-transform: uppercase; }
+html[data-glc-navcase="mixed"] .gl-header__nav-links > a,
+html[data-glc-navcase="mixed"] .gl-header__nav-links .gl-nav-mega-trigger { text-transform: none; letter-spacing: 0.01em; }
+/* X16 card hover */
+html[data-glc-hover="border"] .glc-brand .group:hover,
+html[data-glc-hover="border"] .glc-brand a.glc-card:hover,
+html[data-glc-hover="border"] .glc-brand article:hover { transform: none; border-color: var(--glc-yellow); }
+html[data-glc-hover="border"] .glc-brand .group:hover img,
+html[data-glc-hover="none"] .glc-brand .group:hover img { transform: none; }
+html[data-glc-hover="none"] .glc-brand .group:hover,
+html[data-glc-hover="none"] .glc-brand article:hover,
+html[data-glc-hover="none"] .glc-brand a:is(.glc-card, .glc-glass, .glc-panel):hover { transform: none; }
+/* X17 section heading alignment */
+html[data-glc-heading="center"] .glc-heading { margin-inline: auto; text-align: center; }
+html[data-glc-heading="center"] .glc-heading .glc-spine { border-left: 0; padding-left: 0; }
+html[data-glc-heading="center"] .glc-heading :is(.glc-h2, .glc-lede) { margin-inline: auto; }
+/* X18 scroll reveal */
+html[data-glc-reveal="fade"] .glc-reveal { transform: none !important; }
+html[data-glc-reveal="none"] .glc-reveal { transform: none !important; opacity: 1 !important; transition: none !important; }
