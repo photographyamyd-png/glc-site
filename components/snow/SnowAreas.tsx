@@ -4,7 +4,6 @@ import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowContainer, snowLede, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
-import { SnowLayers } from "@/components/snow/SnowLayers";
 
 const TILE_IMAGES: Record<(typeof SNOW.areas.links)[number]["image"], SnowHubRaster> =
   SNOW_HUB_PAGE_IMAGES.areas;
@@ -22,10 +21,9 @@ export function SnowAreas() {
   return (
     <section
       id="coverage"
-      className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden view-reveal lg:scroll-mt-[72px]"
+      className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-areas-h2"
     >
-      <SnowLayers tone="light" mark="bottom-right" stack="top-left" />
       <div className={snowContainer}>
         <SnowSectionHead
           id="snow-areas-h2"

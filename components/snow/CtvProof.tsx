@@ -3,7 +3,7 @@ import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { CtvVideo } from "@/components/snow/CtvVideo";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowBtn, snowContainer, snowSpace, snowText } from "@/components/snow/snow-ui";
-import { SnowLayers } from "@/components/snow/SnowLayers";
+import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ctvSnowFeature } from "@/lib/site/ctv-snow-feature";
 
 /**
@@ -16,23 +16,19 @@ export function CtvProof() {
   return (
     <section
       id="ctv"
-      className="section-major snow-band band-dark-field relative isolate scroll-mt-2 overflow-hidden view-reveal lg:scroll-mt-[72px]"
+      className="section-major snow-band band-dark-field relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-ctv-h2"
     >
-      {/* Seam: solid yellow edge marks the break from the light band above. */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-1 bg-[color:var(--y)]" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(165deg,rgb(242_183_5/0.10),transparent_45%)]"
+        className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(165deg,rgb(242_183_5/0.12),transparent_50%)]"
         aria-hidden
       />
-      <SnowLayers tone="dark" mark="center-right" stack="top-left" seam={false} />
+      <ClaudeLogicWatermark placement="center-right" mode="on-dark" className="opacity-[0.1]" />
 
       <div className={`${snowContainer} grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14`}>
         {/* Media card */}
-        <div className="relative min-w-0 lg:col-span-7">
-        {/* Offset yellow plate behind the media: used once on the page. */}
-        <div className="pointer-events-none absolute -bottom-3 -left-3 h-full w-full bg-[color:var(--y)] sm:-bottom-5 sm:-left-5" aria-hidden />
-        <figure className="relative flex min-w-0 flex-col overflow-hidden border border-white/12 bg-[color:var(--ink-deep)] shadow-[0_24px_60px_rgb(0_0_0/0.5)]">
+        <figure className="relative flex min-w-0 flex-col overflow-hidden border border-white/12 shadow-[0_24px_60px_rgb(0_0_0/0.4)] lg:col-span-7">
           <div className="relative aspect-video min-h-0">
             <CtvVideo variant="cinema" />
           </div>
@@ -46,10 +42,9 @@ export function CtvProof() {
             </div>
           </figcaption>
         </figure>
-        </div>
 
-        {/* Copy in a glass panel, as on the excavation solution cards. */}
-        <div className="flex min-w-0 flex-col border border-white/12 bg-[rgb(10_12_11/0.45)] p-6 backdrop-blur-sm sm:p-8 lg:col-span-5">
+        {/* Copy sits directly on the band: no nested panel. */}
+        <div className="flex min-w-0 flex-col lg:col-span-5">
           <SnowSectionHead
             id="snow-ctv-h2"
             tone="dark"

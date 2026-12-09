@@ -4,7 +4,6 @@ import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowBtn, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
-import { SnowLayers } from "@/components/snow/SnowLayers";
 
 const SERVICE_IMAGES: Record<(typeof SNOW.services.items)[number]["image"], SnowHubRaster> =
   SNOW_HUB_PAGE_IMAGES.services;
@@ -55,10 +54,9 @@ export function SnowServices() {
   return (
     <section
       id="services"
-      className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden view-reveal lg:scroll-mt-[72px]"
+      className="section-major snow-band band-light relative scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-services-h2"
     >
-      <SnowLayers tone="light" mark="top-left" stack="bottom-right" />
       <div className={snowContainer}>
         <SnowSectionHead
           id="snow-services-h2"
