@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ProcessConnectedBand } from "@/components/design-library/ProcessConnectedBand";
 import { WhyChooseGlassBand } from "@/components/design-library/WhyChooseGlassBand";
+import { HomeCapabilityBentoSection } from "@/components/ground-level/home-copy-lab/HomeCapabilityBentoSection";
 import { MegaLinkList } from "@/components/design-library/MegaLinkList";
 import { MegaPanelCard } from "@/components/design-library/MegaPanelCard";
 import { MegaPanelShell } from "@/components/design-library/MegaPanelShell";
@@ -69,6 +70,13 @@ export default function DesignLibrarySandboxPage() {
           { icon: "camera", title: "You get proof", text: "GPS times and camera footage after each visit." },
         ]}
       />
+      <div className="h-24" />
+      {/* Homepage #capabilities rows, the live component as-is. */}
+      <div className="relative z-30 flex items-center gap-3 border-y-2 border-[color:var(--y)] bg-[color:var(--ink-deep)] px-4 py-3 text-white sm:px-8">
+        <span className="bg-[color:var(--y)] px-2 py-0.5 font-label text-sm font-bold text-[color:var(--ink-deep)]">C1</span>
+        <span className="font-label text-sm font-semibold uppercase tracking-[0.1em]">Capability rows (homepage)</span>
+      </div>
+      <HomeCapabilityBentoSection />
       <div className="h-24" />
       {/* Header mega menu pieces, reused as an in-page section. */}
       <MegaPanelShell

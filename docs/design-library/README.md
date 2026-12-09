@@ -30,6 +30,7 @@ Motif geometry comes from the site's own assets: `public/images/Logos/claude-log
 | Mega panel shell | `components/design-library/MegaPanelShell.tsx` | Dark photo panel + glass intro + grid |
 | Mega link column | `components/design-library/MegaLinkList.tsx` | Company list with growing yellow dash |
 | Mega menu spec | `docs/design-library/mega-menu.md` | Layout, tokens, type, every transition, drawer, a11y |
+| C1 Capability rows (homepage) | `components/ground-level/home-copy-lab/HomeCapabilityBentoSection.tsx` | Live homepage #capabilities: thumbnail rows, lift + yellow border + photo zoom on hover; shown on /sandbox/design-library/ |
 | Hauling page sections H1-H11 | `components/design-library/HaulingSectionsLibrary.tsx` | Same live components and props, labelled |
 | Preview | `/sandbox/design-library/` and `/sandbox/design-library/hauling/` | Dev + Vercel Preview only |
 
