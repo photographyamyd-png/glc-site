@@ -19,6 +19,8 @@ import {
 import { QuoteFormCard, SelectInput, TextArea, TextInput } from "@/components/brand/forms";
 import { BrandTabs, StaticDrawer, StaticMegaCompany, StaticMegaServices } from "@/components/brand/guide/client";
 import { GuideGroup, GuideToc, Specimen } from "@/components/brand/guide/Specimen";
+import { ChoicesPanel, OpenChoicesButton } from "@/components/brand/guide/ChoicesPanel";
+import { BRAND_CHOICES } from "@/lib/brand/choices";
 import { GridOverlay, SectionRhythm, SpacingScale, WIREFRAMES } from "@/components/brand/guide/Wireframes";
 import { FaqAccordion, PlateImage, VideoFrame } from "@/components/brand/interactive";
 import { Breadcrumbs, DataTable, Dividers, Marquee, MobileCallBar, PageNav, PullQuote } from "@/components/brand/misc";
@@ -84,6 +86,7 @@ const SERVICE_ITEMS = [
 ] as const;
 
 const TOC = [
+  { id: "g-x", label: "X Choices" },
   { id: "g-a", label: "A Foundations" },
   { id: "g-t", label: "T Type" },
   { id: "g-b", label: "B Buttons" },
@@ -154,6 +157,53 @@ export default function BrandGuidePage() {
       </header>
 
       <GuideToc groups={TOC} />
+
+      <GuideGroup
+        id="g-x"
+        letter="X"
+        title="Contradictions and choices"
+        intro="Every place the live site does the same job two or more ways. Each row is one switch in the Choices panel (yellow button, bottom right). Pick an option and the whole guide, including the live header and footer, restyles at once. Once you approve your picks they become the single source in the code and the written guide, and every page is updated to match."
+      >
+        <div className="bg-white px-4 py-6 sm:px-8">
+          <OpenChoicesButton />
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[720px] border-collapse text-left text-[14px] leading-snug">
+              <thead>
+                <tr className="border-b-2 border-[color:var(--glc-ink)] font-[family-name:var(--glc-font-condensed)] text-[13px] uppercase tracking-[0.06em]">
+                  <th className="py-2 pr-3">#</th>
+                  <th className="py-2 pr-3">Choice</th>
+                  <th className="py-2 pr-3">The contradiction today</th>
+                  <th className="py-2 pr-3">Options (where used)</th>
+                  <th className="py-2">Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                {BRAND_CHOICES.map((c) => (
+                  <tr key={c.code} className="border-b border-[color:var(--glc-line)] align-top">
+                    <td className="py-3 pr-3 font-bold">{c.code}</td>
+                    <td className="py-3 pr-3 font-semibold">{c.title}</td>
+                    <td className="py-3 pr-3">{c.conflict}</td>
+                    <td className="py-3 pr-3">
+                      <ul className="grid gap-1">
+                        {c.options.map((o) => (
+                          <li key={o.id}>
+                            <strong className="font-semibold">{o.label}</strong>
+                            <span className="text-[color:var(--glc-muted-light)]"> · {o.usedOn}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td className="py-3">
+                      {c.options.find((o) => o.id === c.proposed)?.label}
+                      <span className="block text-[12px] font-semibold uppercase text-[color:var(--glc-muted-light)]">{c.status === "amy" ? "Amy decided" : "Proposed"}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </GuideGroup>
 
       {/* A FOUNDATIONS ------------------------------------------------------------------------ */}
       <GuideGroup id="g-a" letter="A" title="Foundations" intro="Colour, surfaces, depth and the GLC motifs. Square corners everywhere; round only for process step dots.">
@@ -648,6 +698,7 @@ export default function BrandGuidePage() {
       </GuideGroup>
 
       <div id="site-footer-anchor" />
+      <ChoicesPanel />
     </div>
   );
 }

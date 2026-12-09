@@ -1202,13 +1202,13 @@ details.foundations-hub-details[open] {
   .glc-container { padding-inline: 24px; }
 }
 @media (min-width: 1024px) {
-  .glc-container { padding: 80px 40px; }
+  .glc-container { padding: var(--glc-section-pad, 80px) 40px; }
 }
 
 /* Type */
 .glc-h1 {
   font-family: var(--glc-font-display);
-  font-weight: 700;
+  font-weight: var(--glc-h1-weight, 700);
   text-transform: uppercase;
   font-size: clamp(46px, 6.4vw, 92px);
   line-height: 0.92;
@@ -1221,7 +1221,7 @@ details.foundations-hub-details[open] {
   font-family: var(--glc-font-display);
   font-weight: 700;
   text-transform: uppercase;
-  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-size: clamp(2rem, var(--glc-h2-vw, 3.4vw), var(--glc-h2-max, 3rem));
   line-height: 1.02;
   letter-spacing: -0.01em;
   text-wrap: balance;
@@ -1269,7 +1269,7 @@ details.foundations-hub-details[open] {
 .glc-body {
   font-family: var(--glc-font-body);
   font-size: 16px;
-  line-height: 1.65;
+  line-height: var(--glc-body-lh, 1.65);
 }
 .glc-small {
   font-family: var(--glc-font-body);
@@ -1335,9 +1335,9 @@ details.foundations-hub-details[open] {
   gap: 10px;
   text-align: center;
   border: 2px solid transparent;
-  border-radius: 0;
+  border-radius: var(--glc-btn-radius, 0px);
   font-family: var(--glc-font-condensed);
-  font-size: 14px;
+  font-size: var(--glc-btn-fs, 14px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.08em;
@@ -1346,8 +1346,8 @@ details.foundations-hub-details[open] {
   cursor: pointer;
   transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease);
 }
-.glc-btn--lg { min-height: 56px; padding: 6px 32px; }
-.glc-btn--md { min-height: 48px; padding: 4px 24px; }
+.glc-btn--lg { min-height: var(--glc-btn-h-lg, 56px); padding: 6px 32px; }
+.glc-btn--md { min-height: var(--glc-btn-h-md, 48px); padding: 4px 24px; }
 .glc-btn--primary { background: var(--glc-yellow); border-color: var(--glc-yellow); color: var(--glc-ink); }
 .glc-btn--primary:hover,
 .glc-btn--primary.is-hover { background: var(--glc-yellow-hover); border-color: var(--glc-yellow-hover); }
@@ -1477,6 +1477,42 @@ textarea.glc-input { min-height: 120px; resize: vertical; }
 @keyframes glc-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+
+/* ---- Brand guide choice switches (lib/brand/choices.ts). Attributes live on <html>. ---- */
+/* X5 heading accent */
+html[data-glc-accent="highlight"] .glc-h2 > span:last-child:not(:first-child) {
+  display: inline;
+  color: inherit;
+  background: linear-gradient(transparent 58%, var(--glc-yellow) 58%, var(--glc-yellow) 92%, transparent 92%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+html[data-glc-accent="highlight"] .glc-band-dark .glc-h2 > span:last-child:not(:first-child),
+html[data-glc-accent="highlight"] .glc-on-dark .glc-h2 > span:last-child:not(:first-child) { color: var(--glc-white); }
+html[data-glc-accent="highlight"] .glc-h2 > span:last-child:not(:first-child)::before { content: ""; display: block; }
+html[data-glc-accent="none"] .glc-h2 > span:last-child:not(:first-child),
+html[data-glc-accent="none"] .glc-h1 > span:last-child { color: inherit; }
+/* X6 eyebrow mark */
+html[data-glc-eyebrow="dash"] .glc-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  margin-right: 10px;
+  vertical-align: middle;
+  background: var(--glc-yellow);
+}
+/* X11 light card style */
+html[data-glc-card="shadow"] .glc-card { border-color: transparent; box-shadow: var(--glc-shadow-card); }
+html[data-glc-card="plate"] .glc-card { border-color: var(--glc-ink); box-shadow: 10px 10px 0 var(--glc-yellow); }
+/* X12 dark card style */
+html[data-glc-darkcard="panel"] .glc-glass {
+  background: var(--glc-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgb(255 255 255 / 0.12);
 }
 
 } /* end @layer components (GLC brand system) */
