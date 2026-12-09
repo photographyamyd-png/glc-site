@@ -80,7 +80,7 @@ const HOME_SECTIONS = [
 ] as const;
 
 const TOC = [
-  { id: "g-r", label: "R Routes" },
+  { id: "g-u", label: "U Routes" },
   { id: "g-h", label: "H Heroes" },
   { id: "g-v", label: "V Videos" },
   { id: "g-k", label: "K Motion" },
@@ -124,7 +124,7 @@ export default function BrandLivePage() {
       <GuideToc groups={TOC} />
 
       {/* R ROUTES */}
-      <GuideGroup id="g-r" letter="R" title="Every live route" intro="Route → template / component files → matching brand-guide codes. Generated from the registry, so new pages appear here automatically.">
+      <GuideGroup id="g-u" letter="U" title="Every live route" intro="Route → template / component files → matching brand-guide codes. Generated from the registry, so new pages appear here automatically.">
         <div className="overflow-x-auto bg-white px-4 py-6 sm:px-8">
           <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
             <thead>

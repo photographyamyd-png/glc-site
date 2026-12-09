@@ -101,9 +101,9 @@ export function StatItem({ t, value, label }: { t: Tone; value: string; label: s
 
 /** Trust row used under heroes. */
 export const TRUST_STATS = [
-  { value: "24/7", label: "Dispatch at your trigger depth" },
-  { value: "GPS", label: "Logged times and camera footage" },
-  { value: "Insured", label: "Certificates on signing" },
+  { value: "6", label: "Service lines, one crew" },
+  { value: "Free", label: "Site assessments and written quotes" },
+  { value: "Insured", label: "Liability certificates on request" },
   { value: "WSIB", label: "Compliant crews" },
 ] as const;
 

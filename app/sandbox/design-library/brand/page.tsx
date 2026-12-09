@@ -21,6 +21,8 @@ import { BrandTabs, StaticDrawer, StaticMegaCompany, StaticMegaServices } from "
 import { GuideGroup, GuideToc, Specimen } from "@/components/brand/guide/Specimen";
 import { ChoicesPanel, OpenChoicesButton } from "@/components/brand/guide/ChoicesPanel";
 import { APPROVED_ON, BRAND_CHOICES } from "@/lib/brand/choices";
+import { PAGE_TEMPLATES } from "@/lib/brand/content-rules";
+import { ContentRulesTable, SiteCheckTable } from "@/components/brand/guide/ContentRules";
 import { GridOverlay, SectionRhythm, SpacingScale, WIREFRAMES } from "@/components/brand/guide/Wireframes";
 import { FaqAccordion, PlateImage, VideoFrame } from "@/components/brand/interactive";
 import { Breadcrumbs, DataTable, Dividers, Marquee, MobileCallBar, PageNav, PullQuote } from "@/components/brand/misc";
@@ -64,12 +66,17 @@ function sandboxHidden() {
 const nav = applySiteContactToNavigation(navigation as NavigationConfig);
 
 const EXC = (f: string, alt: string): Img => ({ src: `/images/services/Excavation/${f}`, alt });
+/** Photo from a service folder (folder and file names contain spaces, so encode them). */
+const SVC = (folder: string, f: string, alt: string): Img => ({ src: encodeURI(`/images/services/${folder}/${f}`), alt });
+
+/** Examples mix every service line: the guide governs the whole site, not one page. */
 const IMG = {
-  hero: SNOW_HUB_PAGE_IMAGES.hero,
-  proof: SNOW_HUB_PAGE_IMAGES.proof,
-  quote: { src: SNOW_HUB_PAGE_IMAGES.quote.src, alt: "Loader clearing snow from loading docks" },
-  barrie: SNOW_HUB_PAGE_IMAGES.areas.lot,
-  orillia: SNOW_HUB_PAGE_IMAGES.areas.plaza,
+  hero: EXC("excavation-002.jpg", "Excavation crew preparing a commercial building pad"),
+  proof: SVC("Foundations", "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock- Drainage,  (10 of 34).jpg", "Foundation work on a commercial site"),
+  quote: SVC("Hauling", "Ground Level Contracting.jpg", "Ground Level Contracting equipment on a job site"),
+  barrie: EXC("excavation-004.jpg", "Excavation on a commercial site in Barrie"),
+  orillia: SVC("Grading", "Construction Excavation Ground Level Contracting Barrie, Simcoe County, Orillia.jpg", "Grading a commercial lot"),
+  hauling: SVC("Hauling", "Ground Level Contracting.jpg", "Hauling equipment on a commercial site"),
   exc1: EXC("excavation-001.jpg", "Excavator digging a commercial site"),
   exc2: EXC("excavation-002.jpg", "Excavation crew preparing a building pad"),
   exc3: EXC("excavation-003.jpg", "Grading equipment on a commercial lot"),
@@ -77,16 +84,17 @@ const IMG = {
 };
 
 const SERVICE_ITEMS = [
-  { img: SNOW_HUB_PAGE_IMAGES.services.lot, title: "Your lot, cleared before you open", text: "Parking lots and access lanes planned around your opening time.", short: "Lots and lanes cleared before you open.", badge: "Before your first shift" },
-  { img: SNOW_HUB_PAGE_IMAGES.services.salt, title: "Salted, sanded, safe", text: "Pre-storm anti-icing, salting and sanding, plus refreeze checks whenever temperatures drop.", short: "Anti-icing, salting and refreeze checks." },
-  { img: SNOW_HUB_PAGE_IMAGES.services.hauling, title: "Piles hauled, not just pushed", text: "Off-site snow hauling when piles block stalls, sightlines, docks or lanes.", short: "Piles hauled off site, stalls back." },
-  { img: SNOW_HUB_PAGE_IMAGES.services.emergency, title: "2 a.m. storm? Already moving", text: "24/7 dispatch at your trigger depth. No call required.", short: "24/7 dispatch at your trigger depth." },
-  { img: SNOW_HUB_PAGE_IMAGES.services.heavy, title: "Heavy snow. No problem.", text: "Loaders keep docks, yards and truck routes usable in deep snow.", short: "Loaders for docks, yards and deep snow." },
-  { img: SNOW_HUB_PAGE_IMAGES.services.portfolio, title: "One contact, every site", text: "One standard and consolidated invoicing for multi-site properties.", short: "One standard and one invoice, every site." },
+  { img: EXC("excavation-001.jpg", "Excavator digging a commercial site"), title: "Excavation and site prep", text: "Mass excavation, trenching and building pads for commercial projects.", short: "Mass excavation, trenching and pads.", badge: "Most requested" },
+  { img: SVC("Grading", "Construction Excavation Ground Level Contracting Barrie, Simcoe County, Orillia.jpg", "Grading a commercial lot"), title: "Grading", text: "Rough and fine grading, compaction and pads, laser and GPS finished.", short: "Rough and fine grade, compaction, pads." },
+  { img: SVC("Foundations", "Ground Level Contracting - Excavation, Foundations, Industrial Construction - Barrie, Orilla, Simcoe County - Muskoka Bedrock- Drainage,  (10 of 34).jpg", "Foundation work on a commercial site"), title: "Foundations and civil", text: "Footings, shoring and civil infrastructure built to drawing.", short: "Footings, shoring, infrastructure." },
+  { img: SVC("Drainage-and-Hardscaping", "GR2405~1.JPG", "Drainage and hardscaping work"), title: "Drainage and hardscaping", text: "Storm systems, culverts and catch basins, grading tied to storm.", short: "Storm systems, culverts, pavers." },
+  { img: SVC("Hauling", "Ground Level Contracting.jpg", "Hauling equipment on a commercial site"), title: "Hauling and site clearing", text: "Haulage, demolition debris and site logistics on schedule.", short: "Haulage, demo and site logistics." },
+  { img: SNOW_HUB_PAGE_IMAGES.services.lot, title: "Snow removal", text: "Commercial plowing, salting and hauling for plazas and industrial sites.", short: "Commercial plowing and salting." },
 ] as const;
 
 const TOC = [
   { id: "g-x", label: "X Choices" },
+  { id: "g-r", label: "R Content rules" },
   { id: "g-a", label: "A Foundations" },
   { id: "g-t", label: "T Type" },
   { id: "g-b", label: "B Buttons" },
@@ -145,7 +153,7 @@ export default function BrandGuidePage() {
             </p>
           </div>
           <p className="glc-lede mt-6 text-white/90">
-            Every token, component, layout and section type, numbered so you can say &quot;change C3&quot;. Each item is shown on a light band and a dark band.
+            This guide governs every page on the site: home, about, contact, the services index, all six service pages, location pages and resource articles. Every token, component, layout and section type is numbered so you can say &quot;change C3&quot;. Each item is shown on a light band and a dark band.
             Items marked <span className="glc-chip glc-chip--yellow">New variant — needs approval</span> do not exist on the live site in that tone yet. Approve or reject each one right on the item, or all together in the Choices panel.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -205,6 +213,46 @@ export default function BrandGuidePage() {
         </div>
       </GuideGroup>
 
+      <GuideGroup
+        id="g-r"
+        letter="R"
+        title="Content and structure rules"
+        intro="How many sections each page gets, how much goes in each section, and what to do when a page breaks a rule. These apply to every page on the site. Each rule is a pick in the Choices panel, under Content rules; the table below shows which pages pass today."
+      >
+        <div className="bg-white px-4 py-6 sm:px-8">
+          <OpenChoicesButton />
+          <h3 className="glc-h3 mt-8">Rules R1–R13</h3>
+          <div className="mt-4">
+            <ContentRulesTable />
+          </div>
+          <h3 className="glc-h3 mt-12">Site today vs these rules</h3>
+          <div className="mt-4">
+            <SiteCheckTable />
+          </div>
+          <h3 className="glc-h3 mt-12">Page templates</h3>
+          <p className="glc-body mt-2 max-w-[70ch]">One template per page type. Tones alternate dark and light, so no two neighbours match (R13d).</p>
+          <ul className="mt-6 grid gap-4 lg:grid-cols-2">
+            {PAGE_TEMPLATES.map((p) => (
+              <li key={p.name} className="glc-card glc-rail-top p-5 sm:p-6">
+                <p className="glc-h3 glc-h3--sm">{p.name}</p>
+                <p className="glc-small mt-1 text-[color:var(--glc-muted-light)]">{p.covers}</p>
+                <ol className="mt-4 grid gap-1 text-[14px] leading-snug">
+                  {p.order.map((o, i) => (
+                    <li key={o} className="flex gap-3">
+                      <span className="w-6 shrink-0 font-bold">{i + 1}</span>
+                      <span>{o}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p className="glc-small mt-4 border-t border-[color:var(--glc-line)] pt-3">
+                  <strong className="font-semibold">Limits:</strong> {p.limits}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </GuideGroup>
+
       {/* A FOUNDATIONS ------------------------------------------------------------------------ */}
       <GuideGroup id="g-a" letter="A" title="Foundations" intro="Colour, surfaces, depth and the GLC motifs. Square corners everywhere; round only for process step dots.">
         <Specimen code="A1" title="Colours" token="--glc-yellow · --glc-yellow-hover · --glc-ink · --glc-panel · --glc-canvas · --glc-white · --glc-line · --glc-glass" source="design-system.mdc core tokens, live site CSS">
@@ -233,7 +281,7 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="A3" title="Shadows" token="--glc-shadow-card (light cards, FAQ) · --glc-shadow-raised (panels over photos)" source="Snow FAQ cards, hero action panel">
+        <Specimen code="A3" title="Shadows" token="--glc-shadow-card (light cards, FAQ) · --glc-shadow-raised (panels over photos)" source="Homepage service cards, hauling panels; snow preview FAQ">
           {(t) => (
             <div className="grid gap-6 sm:grid-cols-3">
               <div className={`${tone(t, glc.card, glc.panel)} p-5 text-[13px]`}>None (default)</div>
@@ -242,7 +290,7 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="A4" title="Grain and warm glow" token="GlcGrain (6% screen) · GlcGlow (yellow radial 16%)" source="Snow mockup hero, components/design-library/GlcLayers.tsx" newTone="light" note="Dark bands only on the live site.">
+        <Specimen code="A4" title="Grain and warm glow" token="GlcGrain (6% screen) · GlcGlow (yellow radial 16%)" source="Homepage and hauling dark bands (components/design-library/GlcLayers.tsx); snow mockup" newTone="light" note="Dark bands only on the live site.">
           {(t) => (
             <div className={`relative h-40 overflow-hidden ${tone(t, "bg-[color:var(--glc-canvas)]", "bg-[color:var(--glc-ink)]")}`}>
               <GlcGrain className={t === "light" ? "mix-blend-multiply" : ""} />
@@ -251,7 +299,7 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="A5" title="GLC L-mark watermark" token="ClaudeLogicWatermark / GlcMark · on dark 0.22 opacity · on light 0.18" source="Homepage, snow coverage (#11), mockup">
+        <Specimen code="A5" title="GLC L-mark watermark" token="ClaudeLogicWatermark / GlcMark · on dark 0.22 opacity · on light 0.18" source="Homepage (ClaudeLogicWatermark), service-page dark bands; snow coverage #11">
           {(t) => (
             <div className={`relative h-48 overflow-hidden ${tone(t, "bg-[color:var(--glc-canvas)]", "bg-[color:var(--glc-ink)]")}`}>
               {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
@@ -259,14 +307,14 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="A6" title="Stack lines" token="GlcStackLines tone=dark|light · rotate -14deg" source="Snow mockup, coverage #11">
+        <Specimen code="A6" title="Stack lines" token="GlcStackLines tone=dark|light · rotate -14deg" source="Service-page dark bands (GlcMotifs); snow mockup">
           {(t) => (
             <div className={`relative h-40 overflow-hidden ${tone(t, "bg-[color:var(--glc-canvas)]", "bg-[color:var(--glc-ink)]")}`}>
               <GlcStackLines tone={t} className="left-0 top-4 -rotate-[14deg]" />
             </div>
           )}
         </Specimen>
-        <Specimen code="A7" title="Accent shard divider" token="GlcShard direction=down (under a dark band) | up (over one)" source="Snow preview #6 hero edge, mockup process band" newTone="light">
+        <Specimen code="A7" title="Accent shard divider" token="GlcShard direction=down (under a dark band) | up (over one)" source="Band edges site-wide; first shown in snow preview #6" newTone="light">
           {(t) => (
             <div className={tone(t, "bg-[color:var(--glc-canvas)]", "bg-[color:var(--glc-ink)]")}>
               <GlcShard direction={t === "dark" ? "down" : "up"} />
@@ -277,21 +325,21 @@ export default function BrandGuidePage() {
 
       {/* T TYPE ------------------------------------------------------------------------------- */}
       <GuideGroup id="g-t" letter="T" title="Typography" intro={`${GLC_FONTS.display}. ${GLC_FONTS.condensed}. ${GLC_FONTS.body}. Nothing below 12px.`}>
-        <Specimen code="T1" title="H1, three lines, last line accent" token="glc-h1 · Oswald 700 caps · clamp(46px, 6.4vw, 92px) · lh 0.92" source="Snow hero (white first line) + homepage three-act" newTone="light" note="Light tone keeps the last line ink (yellow fails contrast).">
+        <Specimen code="T1" title="H1, three lines, last line accent" token="glc-h1 · Oswald 700 caps · clamp(46px, 6.4vw, 92px) · lh 0.92" source="Homepage three-act H1 (GLHero), all service-page H1s" newTone="light" note="Light tone keeps the last line ink (yellow fails contrast).">
           {(t) => (
             <p className={`${glc.h1} ${main(t)}`}>
-              <span>Commercial</span> <span>snow removal</span> <span>in Barrie &amp; Orillia</span>
+              <span>Commercial</span> <span>site work</span> <span>in Barrie &amp; Orillia</span>
             </p>
           )}
         </Specimen>
         <Specimen code="T2" title="H2 on the yellow spine, with eyebrow" token="glc-spine + glc-eyebrow + glc-h2 · Oswald 700 caps · clamp(32px, 3.4vw, 48px) · lh 1.02 · balance" source="Every section header (SectionHeading)" note="Dark: last line yellow. Light: last line ink; the spine carries the yellow. The yellow highlighter bar is retired.">
-          {(t) => <SectionHeading t={t} eyebrow="How it works" lines={["How a commercial snow contract works", "in Barrie and Orillia"]} lede="Lede sits under the heading: Roboto 18px, line height 1.6, max 65 characters." />}
+          {(t) => <SectionHeading t={t} eyebrow="How it works" lines={["How a project works", "from first call to handover"]} lede="Lede sits under the heading: Roboto 18px, line height 1.6, max 65 characters." />}
         </Specimen>
         <Specimen code="T3" title="H3 / card and step titles" token="glc-h3 · Roboto Condensed 600 caps · 20 → 24px · glc-h3--sm 18 → 20px" source="Cards, steps, panels">
           {(t) => (
             <div className="grid gap-3">
-              <p className={`${glc.h3} ${main(t)}`}>Salted, sanded, safe</p>
-              <p className={`${glc.h3Sm} ${main(t)}`}>Small title: book winter coverage</p>
+              <p className={`${glc.h3} ${main(t)}`}>Excavation and site prep</p>
+              <p className={`${glc.h3Sm} ${main(t)}`}>Small title: get your project priced</p>
             </div>
           )}
         </Specimen>
@@ -299,7 +347,7 @@ export default function BrandGuidePage() {
           {(t) => <p className={`${glc.eyebrow} ${main(t)}`}>As seen on CTV News Barrie</p>}
         </Specimen>
         <Specimen code="T5" title="Lede" token="glc-lede · Roboto 18px / 1.6 · max 65ch" source="Section intros">
-          {(t) => <p className={`${glc.lede} ${main(t)}`}>We plow, salt and haul for utility sites, national-brand locations, plazas and offices in Barrie and Orillia.</p>}
+          {(t) => <p className={`${glc.lede} ${main(t)}`}>Excavation, grading, foundations, drainage, hauling and snow removal for commercial sites in Barrie, Orillia and Simcoe County.</p>}
         </Specimen>
         <Specimen code="T6" title="Body and small text" token="glc-body · Roboto 16px / 1.65 · glc-small 14px / 1.5 · floor 12px (chips, captions)" source="Cards, paragraphs, captions">
           {(t) => (
@@ -316,16 +364,16 @@ export default function BrandGuidePage() {
               <p className={`${glc.body} ${main(t)}`}>
                 See how we work on our <a className={glc.link} href="#">about page</a>.
               </p>
-              <ArrowLink t={t} href="#">Commercial snow removal in Barrie</ArrowLink>
+              <ArrowLink t={t} href="#">Excavation in Barrie</ArrowLink>
             </div>
           )}
         </Specimen>
         <Specimen code="T8" title="Lists" token="glc-list · 10×3px yellow dash bullet" source="New shared list style" newTone="both">
           {(t) => (
             <ul className={`${glc.list} ${glc.body} ${main(t)}`}>
-              <li>Pre-storm anti-icing</li>
-              <li>Salting and sanding for freeze-thaw</li>
-              <li>Refreeze checks between snowfalls</li>
+              <li>Site assessment and written quote</li>
+              <li>Excavation, grading and drainage</li>
+              <li>Hauling and final walk-through</li>
             </ul>
           )}
         </Specimen>
@@ -336,13 +384,13 @@ export default function BrandGuidePage() {
 
       {/* B BUTTONS ---------------------------------------------------------------------------- */}
       <GuideGroup id="g-b" letter="B" title="Buttons and calls" intro="Two styles × two sizes. Primary = yellow fill. Secondary = outline (white on dark, ink on light). Large 56px: hero, form submit, hero calls. Medium 48px: section CTAs and section calls. Roboto Condensed 600 caps 14px.">
-        <Specimen code="B1" title="Primary, large (56px)" token="btn('primary','lg') → glc-btn glc-btn--lg glc-btn--primary" source="Snow #3 button system">
+        <Specimen code="B1" title="Primary, large (56px)" token="btn('primary','lg') → glc-btn glc-btn--lg glc-btn--primary" source="Header and homepage CTAs (.cta-hero-fill), service-page buttons">
           {(t) => <a href="#" className={btn("primary", "lg", t)}>Get a free quote</a>}
         </Specimen>
         <Specimen code="B2" title="Primary, medium (48px)" token="btn('primary','md')" source="Section CTAs">
           {(t) => <a href="#" className={btn("primary", "md", t)}>Book your free site walk</a>}
         </Specimen>
-        <Specimen code="B3" title="Secondary outline, large and medium" token="btn('secondary','lg'|'md', tone)" source="Snow #3 outline buttons" newTone="light">
+        <Specimen code="B3" title="Secondary outline, large and medium" token="btn('secondary','lg'|'md', tone)" source="Homepage and hauling secondary buttons" newTone="light">
           {(t) => (
             <div className="flex flex-wrap gap-3">
               <a href="#" className={btn("secondary", "lg", t)}>Watch the segment</a>
@@ -362,27 +410,27 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="B5" title="Call buttons, large (name + number, always)" token="CallButtons size=lg · glc-btn--call" source="Snow hero action panel" newTone="light">
+        <Specimen code="B5" title="Call buttons, large (name + number, always)" token="CallButtons size=lg · glc-btn--call" source="Header call buttons (DispatchOwnerPhoneButtons), every page" newTone="light">
           {(t) => <CallButtons t={t} size="lg" />}
         </Specimen>
-        <Specimen code="B6" title="Call buttons, medium" token="CallButtons size=md" source="Snow quote + FAQ side card" newTone="light">
+        <Specimen code="B6" title="Call buttons, medium" token="CallButtons size=md" source="Header call buttons, quote and FAQ sections site-wide" newTone="light">
           {(t) => <CallButtons t={t} size="md" />}
         </Specimen>
         <Specimen code="B7" title="Text link with arrow" token="ArrowLink · glc-arrow-link" source="Coverage panels, hauling H4 Learn more">
           {(t) => <ArrowLink t={t} href="#">Learn more</ArrowLink>}
         </Specimen>
-        <Specimen code="B8" title="Sticky page nav (On this page)" token="PageNav · 13px condensed links, 2px yellow active underline, md quote button" source="Snow page (SnowPageNav)" newTone="dark">
+        <Specimen code="B8" title="Sticky page nav (On this page)" token="PageNav · 13px condensed links, 2px yellow active underline, md quote button" source="Long service pages (drainage, foundations); snow page nav" newTone="dark">
           {(t) => <PageNav t={t} items={[{ label: "Who we serve", href: "#" }, { label: "How it works", href: "#" }, { label: "Services", href: "#" }, { label: "Service area", href: "#" }, { label: "FAQ", href: "#" }]} />}
         </Specimen>
-        <Specimen code="B9" title="Mobile call bar (phones, fixed bottom)" token="MobileCallBar · charcoal calls + yellow quote · 56px" source="Snow page (MobileCallBar)" single="dark">
+        <Specimen code="B9" title="Mobile call bar (phones, fixed bottom)" token="MobileCallBar · charcoal calls + yellow quote · 56px" source="Every page on phones (new site-wide); snow page MobileCallBar" single="dark">
           {() => <MobileCallBar className="mx-auto max-w-[390px]" />}
         </Specimen>
       </GuideGroup>
 
       {/* C CARDS ------------------------------------------------------------------------------ */}
       <GuideGroup id="g-c" letter="C" title="Cards and info cards" intro="Light bands: solid white card, 1px line. Dark bands: glass over photos, panel (#2E2B28) on flat ink. Every card type found on the live site, rebuilt from tokens.">
-        <Specimen code="C1" title="Content card (white / panel)" token="ContentCard · glc-card | glc-panel" source="Homepage + snow light cards">
-          {(t) => <ContentCard t={t} variant="panel" title="Commercial-only routes">Our trucks are never tied up on driveways when your lot needs clearing.</ContentCard>}
+        <Specimen code="C1" title="Content card (white / panel)" token="ContentCard · glc-card | glc-panel" source="Homepage and service-page light cards">
+          {(t) => <ContentCard t={t} variant="panel" title="One crew, start to finish">The same crew takes the site from first dig to final grade.</ContentCard>}
         </Specimen>
         <Specimen code="C2" title="Glass panel (square corners)" token="glc-glass · rgb(10 12 11/.45) · blur 12px · 1px white/10" source="Why choose band (mockup), mega menu intro" newTone="light" note="Light tone is a frosted white card.">
           {(t) =>
@@ -390,15 +438,15 @@ export default function BrandGuidePage() {
               <div className="relative overflow-hidden p-6">
                 <div className="absolute inset-0 bg-[url('/images/services/Excavation/excavation-001.jpg')] bg-cover bg-center" aria-hidden />
                 <div className="relative">
-                  <ContentCard t="dark" title="Proof, not promises">GPS arrival and finish times plus camera footage.</ContentCard>
+                  <ContentCard t="dark" title="Written quotes">Scope, schedule and price in writing before work starts.</ContentCard>
                 </div>
               </div>
             ) : (
-              <FrostCard title="Proof, not promises">GPS arrival and finish times plus camera footage.</FrostCard>
+              <FrostCard title="Written quotes">Scope, schedule and price in writing before work starts.</FrostCard>
             )
           }
         </Specimen>
-        <Specimen code="C3" title="Photo service card" token="PhotoServiceCard · 16:9 photo · 4px yellow top rail · whole card links · no numbers, no plate" source="Snow #3 service cards" newTone="dark">
+        <Specimen code="C3" title="Photo service card" token="PhotoServiceCard · 16:9 photo · 4px yellow top rail · whole card links · no numbers, no plate" source="Homepage services bento, mega menu service cards; snow preview #3" newTone="dark">
           {(t) => (
             <div className="grid gap-4 sm:grid-cols-2">
               <PhotoServiceCard t={t} {...SERVICE_ITEMS[0]} />
@@ -406,19 +454,19 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="C4" title="Proof / icon card" token="ProofCard · 48px icon tile + small title + 14px line" source="Snow mockup 'split' stack" newTone="dark">
+        <Specimen code="C4" title="Proof / icon card" token="ProofCard · 48px icon tile + small title + 14px line" source="Drainage and hauling proof points; snow mockup" newTone="dark">
           {(t) => (
             <div className="grid gap-3">
-              <ProofCard t={t} icon="camera" title="On camera" text="Every machine records every visit" />
-              <ProofCard t={t} icon="doc" title="In writing" text="Trigger depth, scope and price" />
+              <ProofCard t={t} icon="walk" title="Site assessed" text="We walk the site before we price it" />
+              <ProofCard t={t} icon="doc" title="In writing" text="Scope, schedule and price" />
             </div>
           )}
         </Specimen>
         <Specimen code="C5" title="Stat card" token="StatCard · top rail · glc-stat" source="Hauling H1 glass stat cards, homepage stats band" newTone="light">
           {(t) => (
             <div className="grid gap-4 sm:grid-cols-3">
-              <StatCard t={t} value="24/7" label="Dispatch at your trigger depth" icon="clock" />
-              <StatCard t={t} value="GPS" label="Logged arrival and finish" icon="gps" />
+              <StatCard t={t} value="6" label="Service lines, one crew" icon="loader" />
+              <StatCard t={t} value="3" label="Service areas: Barrie, Orillia, Simcoe County" icon="pin" />
               <StatCard t={t} value="WSIB" label="Compliant crews" icon="shield" />
             </div>
           )}
@@ -426,7 +474,7 @@ export default function BrandGuidePage() {
         <Specimen code="C6" title="Testimonial / quote block" token="TestimonialCard · placeholder until a client approves a quote" source="Homepage GLTestimonials pattern" newTone="dark">
           {(t) => <TestimonialCard t={t} />}
         </Specimen>
-        <Specimen code="C7" title="CTA card" token="CtaCard · rail top · primary md" source="Snow hero action panel (compact)" newTone="light">
+        <Specimen code="C7" title="CTA card" token="CtaCard · rail top · primary md" source="Service-page hero panels and CTA bands" newTone="light">
           {(t) => <CtaCard t={t} />}
         </Specimen>
         <Specimen code="C8" title="Capability row" token="CapabilityRow · thumbnail + title + text · lift + yellow left border + photo zoom on hover" source="Homepage #capabilities (HomeCapabilityBentoSection, library C1)" newTone="dark">
@@ -440,7 +488,7 @@ export default function BrandGuidePage() {
         <Specimen code="C9" title="Field service card" token="FieldCard · icon + title + text + Learn more" source="Hauling H4 (glc-dna services-grid-section)" newTone="light">
           {(t) => (
             <div className="grid gap-4 sm:grid-cols-2">
-              <FieldCard t={t} icon="truck" title="Site clearing" text="Debris, soil and snow hauled off site on schedule." />
+              <FieldCard t={t} icon="truck" title="Site clearing" text="Debris and soil hauled off site on schedule." />
               <FieldCard t={t} icon="loader" title="Loader support" text="Loaders on call for yards, docks and stockpiles." />
             </div>
           )}
@@ -456,15 +504,15 @@ export default function BrandGuidePage() {
           {(t) => (
             <div className="grid gap-4 sm:grid-cols-2">
               <FaqCard t={t} n={1} q="How much does site hauling cost?" />
-              <FaqCard t={t} n={2} q="Do you haul snow off site?" />
+              <FaqCard t={t} n={2} q="Do you supply fill and aggregate?" />
             </div>
           )}
         </Specimen>
-        <Specimen code="C12" title="Photo tile" token="PhotoTile · full photo + scrim + white caption · zoom on hover" source="Snow coverage Barrie panel, services bento">
+        <Specimen code="C12" title="Photo tile" token="PhotoTile · full photo + scrim + white caption · zoom on hover" source="Homepage services bento, coverage panels">
           {() => (
             <div className="grid gap-4 sm:grid-cols-2">
               <PhotoTile img={IMG.exc3} title="Grading" caption="Lots levelled to drawing" />
-              <PhotoTile img={IMG.barrie} title="Barrie" caption="Home routes" />
+              <PhotoTile img={IMG.hauling} title="Hauling" caption="Loads moved on schedule" />
             </div>
           )}
         </Specimen>
@@ -472,7 +520,7 @@ export default function BrandGuidePage() {
           {(t) => (
             <div className="grid gap-4 sm:grid-cols-2">
               <ServiceIconCard t={t} icon="loader" title="Excavation" text="Mass excavation, trenching and site prep." />
-              <ServiceIconCard t={t} icon="flake" title="Snow removal" text="Commercial plowing, salting and hauling." />
+              <ServiceIconCard t={t} icon="truck" title="Hauling" text="Site clearing, debris and soil removal." />
             </div>
           )}
         </Specimen>
@@ -510,14 +558,14 @@ export default function BrandGuidePage() {
 
       {/* F FORMS ------------------------------------------------------------------------------ */}
       <GuideGroup id="g-f" letter="F" title="Forms" intro="Fields always sit on white (form card), so they look the same on light and dark bands. 52px fields, 2px border, 16px text (no zoom on iOS).">
-        <Specimen code="F1" title="Text input" token="glc-label + glc-input" source="Snow quote form, contact form">
+        <Specimen code="F1" title="Text input" token="glc-label + glc-input" source="Contact form, quote forms site-wide">
           {(t) => (
             <div className={`${glc.card} p-5`}>
               <TextInput id={`f1-${t}`} label="Name" />
             </div>
           )}
         </Specimen>
-        <Specimen code="F2" title="Select" token="glc-input on <select>" source="Snow quote form (property type)">
+        <Specimen code="F2" title="Select" token="glc-input on <select>" source="Quote forms (service needed)">
           {(t) => (
             <div className={`${glc.card} p-5`}>
               <SelectInput id={`f2-${t}`} label="Property type" options={["Plaza", "Industrial", "Office"]} />
@@ -538,17 +586,17 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="F5" title="Submit" token="btn('primary','lg') full width" source="Snow quote form">
+        <Specimen code="F5" title="Submit" token="btn('primary','lg') full width" source="Contact and quote forms site-wide">
           {(t) => <button type="button" className={`${btn("primary", "lg", t)} w-full`}>Request my free quote</button>}
         </Specimen>
-        <Specimen code="F6" title="Quote form card" token="QuoteFormCard · white card + yellow top rail" source="Snow preview #3 quote form" note="Demo only: does not submit.">
+        <Specimen code="F6" title="Quote form card" token="QuoteFormCard · white card + yellow top rail" source="One quote form for every service page (fields: name, phone, site address, service needed)" note="Demo only: does not submit.">
           {(t) => <QuoteFormCard t={t} idPrefix={`f6-${t}`} />}
         </Specimen>
       </GuideGroup>
 
       {/* I INTERACTIVE ------------------------------------------------------------------------ */}
       <GuideGroup id="g-i" letter="I" title="Interactive" intro="Native, keyboard-friendly patterns. Motion respects reduced-motion settings. Live scroll and hover demos with replay buttons are on the live inventory page.">
-        <Specimen code="I1" title="FAQ accordion (first open, rest closed)" token="FaqAccordion · native <details> · yellow toggle in both states, icon rotates 45°" source="Snow FAQ (SnowFaqAccordion)" newTone="dark">
+        <Specimen code="I1" title="FAQ accordion (first open, rest closed)" token="FaqAccordion · native <details> · yellow toggle in both states, icon rotates 45°" source="Home FAQ, foundations hub accordions, service-page FAQs" newTone="dark">
           {(t) => <FaqAccordion t={t} items={SAMPLE_FAQ} name={`i1-${t}`} />}
         </Specimen>
         <Specimen code="I2" title="Tabs" token="BrandTabs · 4px yellow selected underline · 44px targets" source="Drainage StickyTabBox, homepage capabilities rail, testimonials tabs" newTone="both" note="One shared tab style replaces the per-page tab sets.">
@@ -556,17 +604,17 @@ export default function BrandGuidePage() {
             <BrandTabs
               t={t}
               tabs={[
-                { label: "Seasonal", body: "Fixed price for the season, every event included." },
-                { label: "Per event", body: "Billed each time we roll at your trigger depth." },
-                { label: "Hybrid", body: "A base price plus per-event billing over a cap." },
+                { label: "Excavation", body: "Mass excavation, trenching and building pads." },
+                { label: "Drainage", body: "Culverts, catch basins and grading tied to storm." },
+                { label: "Hauling", body: "Site clearing, debris and soil removal." },
               ]}
             />
           )}
         </Specimen>
-        <Specimen code="I3" title="Video frame (CTV style)" token="VideoFrame · one 1px frame · plain title + date · red CTV bar kept" source="Snow CTV (CtvVideo), mockup layout" newTone="light">
+        <Specimen code="I3" title="Video frame (CTV style)" token="VideoFrame · one 1px frame · plain title + date · red CTV bar kept" source="Homepage and service videos; CTV segment (snow page) is today's only press piece" newTone="light">
           {(t) => <VideoFrame t={t} />}
         </Specimen>
-        <Specimen code="I4" title="Image on yellow offset plate" token="glc-plate (max two per page: hero action panel + one featured photo)" source="Snow mockup split photo, hero panel">
+        <Specimen code="I4" title="Image on yellow offset plate" token="glc-plate (max two per page: hero action panel + one featured photo)" source="Featured photos on any page (max two plates)">
           {() => <PlateImage img={IMG.proof} />}
         </Specimen>
         <Specimen code="I5" title="Chips and badges" token="glc-chip --ink | --yellow | --outline · 12px condensed caps" source="Service card badges, CTV 'Media' chip">
@@ -595,7 +643,7 @@ export default function BrandGuidePage() {
             </div>
           )}
         </Specimen>
-        <Specimen code="Q3" title="FAQ with sticky side panel" token="FaqSection (S7)" source="Snow preview #4 side panel" full newTone="dark">
+        <Specimen code="Q3" title="FAQ with sticky side panel" token="FaqSection (S7)" source="Service-page FAQs with a call card" full newTone="dark">
           {(t) => <FaqSection t={t} />}
         </Specimen>
       </GuideGroup>
@@ -625,7 +673,7 @@ export default function BrandGuidePage() {
       {/* S SECTIONS --------------------------------------------------------------------------- */}
       <GuideGroup id="g-s" letter="S" title="Section types" intro="Each section has a fixed default tone so pages alternate. Both tones shown; the non-default one is a new variant.">
         <Specimen code="S1" title={SECTION_KIT.hero.label} token="HeroSection · default dark · GLC layers + shard + plate" source={SECTION_KIT.hero.source} full newTone="light">
-          {(t) => <HeroSection t={t} img={IMG.hero} lines={["Commercial", "snow removal", "in Barrie & Orillia"]} />}
+          {(t) => <HeroSection t={t} img={IMG.hero} lines={["Commercial", "site work", "in Barrie & Orillia"]} />}
         </Specimen>
         <Specimen code="S2" title={SECTION_KIT.splitProof.label} token="SplitProofSection · default light · text | photo (plate) | proof cards · photo first on phones" source={SECTION_KIT.splitProof.source} full newTone="dark">
           {(t) => <SplitProofSection t={t} img={IMG.proof} />}
@@ -661,13 +709,13 @@ export default function BrandGuidePage() {
         <Specimen code="M1" title="Dividers" token="1px seam · 4px yellow rail (full / 96px)" source="design-system.mdc §2 seams">
           {(t) => <Dividers t={t} />}
         </Specimen>
-        <Specimen code="M2" title="Marquee / trust strip" token="Marquee · 30s loop · stops on reduced motion" source="Homepage GLMarqueeBand, SnowTrustStrip" newTone="light">
-          {(t) => <Marquee t={t} items={["Barrie", "Orillia", "Simcoe County", "24/7 dispatch", "WSIB compliant"]} />}
+        <Specimen code="M2" title="Marquee / trust strip" token="Marquee · 30s loop · stops on reduced motion" source="Homepage GLMarqueeBand, service trust strips" newTone="light">
+          {(t) => <Marquee t={t} items={["Excavation", "Grading", "Foundations", "Drainage", "Hauling", "Snow removal", "Barrie", "Orillia", "Simcoe County"]} />}
         </Specimen>
         <Specimen code="M3" title="Data table" token="DataTable · yellow 4px header rule · scrolls inside its box on phones" source="New shared component" newTone="both">
           {(t) => <DataTable t={t} />}
         </Specimen>
-        <Specimen code="M4" title="Pull quote" token="PullQuote · spine + Oswald display line" source="Snow CTV supporting line" newTone="light">
+        <Specimen code="M4" title="Pull quote" token="PullQuote · spine + Oswald display line" source="Any page: one display line to break up long copy" newTone="light">
           {(t) => <PullQuote t={t} />}
         </Specimen>
         <Specimen code="M5" title="Icon set" token="GlcLineIcon · 1.8 stroke · currentColor" source="components/design-library/GlcLineIcon.tsx">
@@ -706,8 +754,8 @@ export default function BrandGuidePage() {
 function WhyRowList({ t }: { t: Tone }) {
   const rows = [
     { title: "Owners on the phone", text: "Terry and Ramon answer their own phones." },
-    { title: "Proof on every visit", text: "GPS times and camera footage." },
-    { title: "Commercial only", text: "Never tied up on driveways." },
+    { title: "Written quotes", text: "Scope, schedule and price in writing." },
+    { title: "Commercial focus", text: "Sites, plazas and industrial work." },
   ];
   return (
     <div>

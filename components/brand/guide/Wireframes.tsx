@@ -82,7 +82,7 @@ export const WIREFRAMES: readonly { code: string; title: string; source: string;
   {
     code: "L3",
     title: "12-column asymmetric 6/6 and 7/5",
-    source: "Snow hero (7/5), CTV media feature (7/5), quote (6/6)",
+    source: "Homepage hero (7/5), service-page heroes, media feature (7/5), quote (6/6)",
     render: (t) => (
       <Frame
         t={t}
@@ -188,7 +188,7 @@ export const WIREFRAMES: readonly { code: string; title: string; source: string;
   {
     code: "L8",
     title: "List + sticky side panel",
-    source: "FAQ with side card (snow #4), home FAQ, foundations hub accordions",
+    source: "Home FAQ, foundations hub accordions, FAQ with side card",
     render: (t) => (
       <Frame
         t={t}

@@ -42,7 +42,7 @@ export function MobileCallBar({ className = "" }: { className?: string }) {
 /** M1: breadcrumbs. */
 export function Breadcrumbs({ t }: { t: Tone }) {
   const c = glc.text[t];
-  const crumbs = ["Home", "Services", "Snow removal"];
+  const crumbs = ["Home", "Services", "Excavation and site preparation"];
   return (
     <nav aria-label={`Breadcrumb (${t} example)`}>
       <ol className={`flex flex-wrap items-center gap-2 ${glc.small} ${c.muted}`}>
@@ -95,9 +95,9 @@ export function Marquee({ t, items }: { t: Tone; items: readonly string[] }) {
 export function DataTable({ t }: { t: Tone }) {
   const c = glc.text[t];
   const rows = [
-    ["Seasonal", "Fixed price for the season", "Plazas, offices"],
-    ["Per event", "Billed each time we roll", "Low-traffic lots"],
-    ["Hybrid", "Base plus per-event over a cap", "Multi-site portfolios"],
+    ["Fixed price", "One written price for the agreed scope", "Defined site work"],
+    ["Unit rate", "Per load, per hour or per cubic metre", "Hauling, variable quantities"],
+    ["Seasonal", "Fixed price for the winter", "Snow removal contracts"],
   ];
   return (
     <div className="overflow-x-auto">
@@ -128,7 +128,7 @@ export function PullQuote({ t }: { t: Tone }) {
   const c = glc.text[t];
   return (
     <blockquote className={`${glc.spine}`}>
-      <p className={`font-[family-name:var(--glc-font-display)] text-[clamp(1.5rem,2.4vw,2rem)] font-bold uppercase leading-[1.1] ${c.main}`}>Lots that wait are already late.</p>
+      <p className={`font-[family-name:var(--glc-font-display)] text-[clamp(1.5rem,2.4vw,2rem)] font-bold uppercase leading-[1.1] ${c.main}`}>Get the ground right first.</p>
       <footer className={`mt-3 ${glc.small} ${c.muted}`}>Editorial pull line, one per page at most</footer>
     </blockquote>
   );

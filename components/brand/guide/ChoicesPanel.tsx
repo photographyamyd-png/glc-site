@@ -23,6 +23,32 @@ import {
   type VariantItem,
   type VariantReviews,
 } from "@/lib/brand/review";
+import {
+  CONTENT_RULES,
+  CONTENT_STORAGE_KEY,
+  loadRuleSelection,
+  saveRuleSelection,
+  summarizeRules,
+  type RuleSelection,
+} from "@/lib/brand/content-rules";
+
+type Pickable = {
+  code: string;
+  title: string;
+  conflict: string;
+  status: "approved" | "proposed";
+  proposed: string;
+  options: readonly { id: string; label: string; usedOn?: string }[];
+};
+
+/** Rules Amy has explicitly picked (stored), as opposed to still showing the suggestion. */
+function pickedRuleCodes(): Set<string> {
+  try {
+    return new Set(Object.keys(JSON.parse(window.localStorage.getItem(CONTENT_STORAGE_KEY) ?? "{}") as RuleSelection));
+  } catch {
+    return new Set();
+  }
+}
 
 function load(): ChoiceSelection {
   try {
@@ -52,15 +78,20 @@ export function ChoicesPanel() {
   const [unlocked, setUnlocked] = useState<Record<string, boolean>>({});
   const [copied, setCopied] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [rules, setRules] = useState<RuleSelection>({});
+  const [rulesPicked, setRulesPicked] = useState<Set<string>>(new Set());
 
   const syncReviews = useCallback(() => setReviews(loadReviews()), []);
 
   useEffect(() => {
     const s = load();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- saved picks live in localStorage, readable only after mount
     setSel(s);
     setMounted(true);
     applySelection(s);
     syncReviews();
+    setRules(loadRuleSelection());
+    setRulesPicked(pickedRuleCodes());
     const scan = () => setVariants(scanVariants());
     const t = window.setTimeout(scan, 300);
     const onOpen = () => setOpen(true);
@@ -85,7 +116,17 @@ export function ChoicesPanel() {
     }
   };
 
+  const pickRule = (code: string, id: string) => {
+    const stored = { ...(JSON.parse(window.localStorage.getItem(CONTENT_STORAGE_KEY) ?? "{}") as RuleSelection), [code]: id };
+    saveRuleSelection(stored);
+    setRules(loadRuleSelection());
+    setRulesPicked(new Set(Object.keys(stored)));
+  };
+
   const reset = () => {
+    saveRuleSelection(null);
+    setRules(loadRuleSelection());
+    setRulesPicked(new Set());
     const d = defaultSelection();
     setSel(d);
     applySelection(d);
@@ -100,7 +141,7 @@ export function ChoicesPanel() {
 
   const copy = async () => {
     try {
-      const text = `My brand choices:\n${summarizeSelection(sel)}\n\n${summarizeReviews(variants, reviews)}`;
+      const text = `My brand choices:\n${summarizeSelection(sel)}\n\nMy content rules:\n${summarizeRules(rules)}\n\n${summarizeReviews(variants, reviews)}`;
       await navigator.clipboard.writeText(text);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2500);
@@ -110,26 +151,35 @@ export function ChoicesPanel() {
   };
 
   const toReview = variants.filter((v) => !reviews[v.key]).length;
+  const rulesLeft = CONTENT_RULES.filter((r) => !rulesPicked.has(r.code)).length;
 
   if (!mounted) return null;
 
-  const fieldset = (c: BrandChoice) => (
+  const fieldset = (c: BrandChoice) => choiceSet(c, sel[c.code], (id) => pick(c.code, id));
+  const ruleSet = (r: (typeof CONTENT_RULES)[number]) =>
+    choiceSet({ ...r, conflict: r.rule, status: "proposed" }, rules[r.code], (id) => pickRule(r.code, id), rulesPicked.has(r.code) ? "Picked" : "Needs your pick");
+
+  const choiceSet = (c: Pickable, value: string | undefined, onPick: (id: string) => void, flag?: string) => (
     <fieldset key={c.code} className={`py-4 ${c.status === "approved" ? "" : "border-b border-[color:var(--glc-line)] last:border-b-0"}`}>
       <legend className="flex flex-wrap items-center gap-2">
         <span className={`bg-[color:var(--glc-yellow)] px-2 py-0.5 ${cond} text-[13px] font-bold`}>{c.code}</span>
         <span className={`${cond} text-[15px] font-semibold uppercase tracking-[0.04em]`}>{c.title}</span>
-        {c.status === "approved" ? null : <span className="bg-[#b3261e] px-2 py-0.5 text-[12px] font-semibold text-white">Needs your pick</span>}
+        {flag ? (
+          <span className={`px-2 py-0.5 text-[12px] font-semibold text-white ${flag === "Picked" ? "bg-[#1f7a3a]" : "bg-[#b3261e]"}`}>{flag}</span>
+        ) : c.status === "approved" ? null : (
+          <span className="bg-[#b3261e] px-2 py-0.5 text-[12px] font-semibold text-white">Needs your pick</span>
+        )}
       </legend>
       <p className="mt-2 text-[13px] leading-snug text-[color:var(--glc-muted-light)]">{c.conflict}</p>
       <div className="mt-3 grid gap-2">
         {c.options.map((o) => {
-          const on = sel[c.code] === o.id;
+          const on = value === o.id;
           return (
             <label
               key={o.id}
               className={`flex min-h-11 cursor-pointer items-start gap-3 border px-3 py-2 ${on ? "border-[color:var(--glc-ink)] bg-[color:var(--glc-yellow)]/20" : "border-[color:var(--glc-line)]"}`}
             >
-              <input type="radio" name={c.code} value={o.id} checked={on} onChange={() => pick(c.code, o.id)} className="mt-1 h-4 w-4 accent-[color:var(--glc-ink)]" />
+              <input type="radio" name={c.code} value={o.id} checked={on} onChange={() => onPick(o.id)} className="mt-1 h-4 w-4 accent-[color:var(--glc-ink)]" />
               <span className="min-w-0">
                 <span className="block text-[15px] font-semibold">
                   {o.label}
@@ -137,7 +187,7 @@ export function ChoicesPanel() {
                     <span className="ml-2 text-[12px] font-semibold uppercase text-[color:var(--glc-muted-light)]">{c.status === "approved" ? "approved" : "suggested"}</span>
                   ) : null}
                 </span>
-                <span className="block text-[12px] leading-snug text-[color:var(--glc-muted-light)]">Used on: {o.usedOn}</span>
+                {o.usedOn ? <span className="block text-[12px] leading-snug text-[color:var(--glc-muted-light)]">Used on: {o.usedOn}</span> : null}
               </span>
             </label>
           );
@@ -162,7 +212,7 @@ export function ChoicesPanel() {
         aria-controls="glc-choices-panel"
         className={`fixed bottom-4 right-4 z-[1000] inline-flex min-h-12 max-w-[calc(100vw-2rem)] items-center gap-2 border-2 border-[color:var(--glc-ink)] bg-[color:var(--glc-yellow)] px-4 ${cond} text-[14px] font-semibold uppercase tracking-[0.06em] text-[color:var(--glc-ink)] shadow-[0_10px_30px_rgb(0_0_0/0.35)]`}
       >
-        Choices · {OPEN.length} picks{variants.length ? ` + ${toReview} variants to review` : ""}
+        Choices · {OPEN.length + rulesLeft} picks{variants.length ? ` + ${toReview} variants to review` : ""}
       </button>
 
       {open ? (
@@ -186,8 +236,15 @@ export function ChoicesPanel() {
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 py-4">
-              {heading(`Needs your pick (${OPEN.length})`, "Open contradictions. The suggested option is shown until you choose.")}
-              <div className="bg-[color:var(--glc-yellow)]/10 px-3">{OPEN.map(fieldset)}</div>
+              {OPEN.length ? (
+                <>
+                  {heading(`Needs your pick (${OPEN.length})`, "Open contradictions. The suggested option is shown until you choose.")}
+                  <div className="bg-[color:var(--glc-yellow)]/10 px-3">{OPEN.map(fieldset)}</div>
+                </>
+              ) : null}
+
+              {heading(`Content rules — needs your pick (${rulesLeft} of ${CONTENT_RULES.length} left)`, "Sections per page, items per section and if/then rules for every page on the site. The suggested option is shown until you pick.")}
+              <div className="bg-[color:var(--glc-yellow)]/10 px-3">{CONTENT_RULES.map(ruleSet)}</div>
 
               {heading(`New variants to approve (${toReview} of ${variants.length} left)`, "Tones that don't exist on the live site yet. Tap again to undo.")}
               <ul className="grid">

@@ -70,3 +70,11 @@ To bring back a section from an older version: `git show <commit>:components/sno
 - Live-page motion demos are now K1–K9, so their codes don't clash with the choices.
 - Decisions: one accent (ink plus spine on light bands, because yellow on light fails contrast); square glassmorphism; at most two plates per page; 12px floor. Fonts are on the guide pages only until rollout.
 - Next: Amy picks, then the defaults are made permanent, then the snow page is rebuilt on `components/brand/`, then every other page is audited and updated.
+
+### Update 2026-12-09 evening
+
+- Amy approved all 18 style choices (X1–X18). They are locked in `lib/brand/choices.ts`, `docs/brand/BRAND-GUIDE.md` and `.cursor/rules/design-system.mdc`.
+- The guide is now site-wide. Examples use all six services and photos from every service folder, and source lines name live pages first. The snow page is one source among many.
+- New group R (content and structure rules) is waiting for Amy's picks. It covers sections per page, FAQs per page, cards, words, CTA bands, technical-spec sections, if/then rules and page templates for every page type, plus a PASS/FAIL table per page. Data: `lib/brand/content-rules.ts`.
+- 45 new-variant items still need approve or reject.
+- On the live inventory page, the routes group is now U (it was R).

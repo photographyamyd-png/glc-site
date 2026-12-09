@@ -69,15 +69,15 @@ export function HeroSection({ t = "dark", img, headingAs = "h2", lines }: { t?: 
               <span>{lines[2]}</span>
             </H>
             <p className={`mt-8 max-w-[36rem] ${glc.spine} ${glc.lede} ${c.main}`}>
-              Plowing, salting and hauling for plazas, offices and industrial sites. 24/7 dispatch and every visit GPS-logged.
+              Excavation, grading, foundations, drainage, hauling and snow removal for commercial sites across Barrie, Orillia and Simcoe County.
             </p>
           </div>
           <div className="min-w-0 lg:col-span-5">
             <div className={glc.plate}>
               <div className={`${tone(t, glc.card, glc.panel)} p-6 shadow-[var(--glc-shadow-raised)] sm:p-8`}>
-                <p className={`${glc.h3Sm} ${c.main}`}>Book winter coverage before the next storm</p>
+                <p className={`${glc.h3Sm} ${c.main}`}>Get your project priced before it starts</p>
                 <a href="#quote" className={`${btn("primary", "lg", t)} mt-6 w-full`}>Get a free quote</a>
-                <p className={`mt-3 text-center ${glc.small} ${c.muted}`}>Free site walk. Written price. No obligation.</p>
+                <p className={`mt-3 text-center ${glc.small} ${c.muted}`}>Free site assessment. Written quote. No obligation.</p>
                 <div className={`mt-6 border-t pt-5 ${tone(t, "border-[color:var(--glc-line)]", "border-white/15")}`}>
                   <p className={`${glc.small} ${c.muted}`}>Rather talk now? The owners pick up.</p>
                   <CallButtons t={t} size="lg" className="mt-3 lg:grid-cols-1 xl:grid-cols-2" />
@@ -96,10 +96,10 @@ export function HeroSection({ t = "dark", img, headingAs = "h2", lines }: { t?: 
 
 /* S2 SPLIT PROOF -------------------------------------------------------------------------------- */
 export const PROOF_POINTS: readonly { icon: GlcLineIconName; title: string; text: string }[] = [
-  { icon: "camera", title: "On camera", text: "Every machine records every visit" },
-  { icon: "clock", title: "Out early", text: "Crews roll ahead of the storm" },
-  { icon: "flake", title: "Ice upkeep", text: "Not just snow checks" },
-  { icon: "doc", title: "In writing", text: "Trigger depth, scope and price" },
+  { icon: "walk", title: "Site assessed", text: "We walk the site before we price it" },
+  { icon: "doc", title: "In writing", text: "Scope, schedule and price" },
+  { icon: "shield", title: "Insured", text: "Liability coverage, WSIB compliant" },
+  { icon: "phone", title: "Owners on the phone", text: "Terry and Ramon answer their own calls" },
 ];
 
 export function SplitProofSection({ t = "light", img }: { t?: Tone; img: Img }) {
@@ -109,11 +109,11 @@ export function SplitProofSection({ t = "light", img }: { t?: Tone; img: Img }) 
       <div className={glc.container}>
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[1.1fr_1fr_0.9fr] lg:gap-10">
           <div className="min-w-0">
-            <SectionHeading t={t} eyebrow="Who we serve" lines={["Snow removal for critical sites", "in Barrie and Orillia"]} />
+            <SectionHeading t={t} eyebrow="Who we serve" lines={["Site work for commercial projects", "in Barrie and Orillia"]} />
             <p className={`${glc.space.headToLede} ${glc.body} ${glc.text[t].main}`}>
-              Utility and critical-infrastructure properties, national-brand restaurant and retail locations, plazas, warehouses and offices. Sites that can&apos;t close for a storm.
+              Developers, general contractors, property managers and municipalities. Projects that need the ground right before anything is built on it.
             </p>
-            <a href="#quote" className={`${btn("primary", "md", t)} mt-8`}>Book a site walk</a>
+            <a href="#quote" className={`${btn("primary", "md", t)} mt-8`}>Book a site assessment</a>
           </div>
           <div className="-order-1 min-w-0 md:order-none">
             <PlateImage img={img} className="h-full" aspect="aspect-[16/9] md:aspect-auto md:h-full md:min-h-[340px]" />
@@ -136,7 +136,7 @@ export function CardGridSection({ t = "light", items }: { t?: Tone; items: reado
   return (
     <Band t={t} label="Card grid example">
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="What we do" lines={["What we plow, salt and haul", "in Barrie and Orillia"]} lede="Six ways we keep your property open, all winter." />
+        <SectionHeading t={t} eyebrow="What we do" lines={["Six services, one crew", "across Simcoe County"]} lede="From the first dig to the last load hauled, and the winter after." />
         <ul className={`${glc.space.headToContent} grid ${glc.space.gridGap} sm:grid-cols-2 lg:grid-cols-3`}>
           {items.map((it) => (
             <li key={it.title}>
@@ -145,8 +145,8 @@ export function CardGridSection({ t = "light", items }: { t?: Tone; items: reado
           ))}
         </ul>
         <div className={`${glc.space.contentToCta} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
-          <p className={`${glc.h3Sm} ${glc.text[t].main}`}>Also serving retail plazas and office campuses.</p>
-          <a href="#quote" className={btn("primary", "md", t)}>Get a quote for your lot</a>
+          <p className={`${glc.h3Sm} ${glc.text[t].main}`}>Not sure which service you need? Tell us about the site.</p>
+          <a href="#quote" className={btn("primary", "md", t)}>Get a quote for your project</a>
         </div>
       </div>
     </Band>
@@ -155,10 +155,10 @@ export function CardGridSection({ t = "light", items }: { t?: Tone; items: reado
 
 /* S4 PROCESS ----------------------------------------------------------------------------------- */
 export const PROCESS_STEPS: readonly { icon: GlcLineIconName; title: string; text: string }[] = [
-  { icon: "walk", title: "Free site walk", text: "We walk your lot and mark hazards, pile areas and priority zones." },
-  { icon: "doc", title: "Written plan and price", text: "Trigger depth, response time and what is included, in writing." },
-  { icon: "truck", title: "We roll at your trigger", text: "Crews dispatch automatically, day or night. No call required." },
-  { icon: "camera", title: "You get proof", text: "GPS-logged times plus camera footage from every visit." },
+  { icon: "walk", title: "Free site assessment", text: "We walk the site and note access, soil, drainage and hazards." },
+  { icon: "doc", title: "Written scope and price", text: "Schedule, scope and what is included, in writing." },
+  { icon: "truck", title: "We mobilize", text: "Crews and equipment arrive on the agreed date." },
+  { icon: "check", title: "Handover", text: "A final walk-through with you before we leave the site." },
 ];
 
 export function ProcessSection({ t = "dark" }: { t?: Tone }) {
@@ -168,7 +168,7 @@ export function ProcessSection({ t = "dark" }: { t?: Tone }) {
     <Band t={t} label="Process example">
       <Layers t={t} />
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="How it works" lines={["How a commercial snow contract works", "in Barrie and Orillia"]} />
+        <SectionHeading t={t} eyebrow="How it works" lines={["How a project works", "from first call to handover"]} />
         <ol className={`relative ${glc.space.headToContent} grid gap-8 md:grid-cols-4 md:gap-6`}>
           <span
             className="pointer-events-none absolute bottom-[30px] left-[29px] top-[30px] w-0.5 bg-[repeating-linear-gradient(180deg,var(--glc-yellow)_0_10px,transparent_10px_18px)] md:bottom-auto md:left-[30px] md:right-[12%] md:h-0.5 md:w-auto md:bg-[repeating-linear-gradient(90deg,var(--glc-yellow)_0_10px,transparent_10px_18px)]"
@@ -186,8 +186,8 @@ export function ProcessSection({ t = "dark" }: { t?: Tone }) {
           ))}
         </ol>
         <div className={`${glc.space.contentToCta} flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6`}>
-          <a href="#quote" className={btn("primary", "md", t)}>Book your free site walk</a>
-          <p className={`${glc.small} ${c.muted}`}>Free site walk. Written price. No obligation.</p>
+          <a href="#quote" className={btn("primary", "md", t)}>Book your free site assessment</a>
+          <p className={`${glc.small} ${c.muted}`}>Free site assessment. Written quote. No obligation.</p>
         </div>
       </div>
     </Band>
@@ -207,15 +207,15 @@ export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; ba
     <Band t={t} label="Coverage example">
       <Layers t={t} />
       <div className={glc.container}>
-        <SectionHeading t={t} eyebrow="Coverage" lines={["Snow removal in Barrie, Orillia", "and Simcoe County"]} lede="Commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing." />
+        <SectionHeading t={t} eyebrow="Coverage" lines={["Commercial site work in Barrie, Orillia", "and Simcoe County"]} lede="One crew and one standard across the county, all year." />
         <ul className={`${glc.space.headToContent} grid gap-4 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_auto] lg:gap-5`}>
           <li className="group relative isolate flex min-h-[420px] flex-col justify-end overflow-hidden bg-[color:var(--glc-ink)] lg:row-span-2 lg:min-h-[560px]">
             <Image src={barrie.src} alt={barrie.alt} fill sizes="(min-width:1024px) 54vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-[1.06] motion-reduce:group-hover:scale-100" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgb(30_28_26/0.95)] via-[rgb(30_28_26/0.55)] to-[rgb(30_28_26/0.05)]" aria-hidden />
             <a href="#" className="relative flex flex-col px-6 pb-8 pt-10 after:absolute after:inset-0 after:content-[''] sm:px-9">
               <span className="font-[family-name:var(--glc-font-display)] text-[clamp(2.75rem,5vw,4rem)] font-bold uppercase leading-[0.9] text-white">Barrie</span>
-              <span className={`mt-4 max-w-[46ch] ${glc.body} text-white/85`}>Plazas, offices and industrial parks from the Bayfield and Dunlop corridors to the Highway 400 business parks.</span>
-              <span className={`mt-6 ${glc.arrowLink} text-[color:var(--glc-yellow)]`}>Commercial snow removal in Barrie <Icon name="arrow" className="size-4" /></span>
+              <span className={`mt-4 max-w-[46ch] ${glc.body} text-white/85`}>Commercial sites, plazas and industrial parks from the Bayfield and Dunlop corridors to the Highway 400 business parks.</span>
+              <span className={`mt-6 ${glc.arrowLink} text-[color:var(--glc-yellow)]`}>Our work in Barrie <Icon name="arrow" className="size-4" /></span>
             </a>
             <span className="absolute inset-x-0 bottom-0 h-1.5 origin-left scale-x-0 bg-[color:var(--glc-yellow)] transition-transform duration-500 group-hover:scale-x-100" aria-hidden />
           </li>
@@ -224,8 +224,8 @@ export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; ba
               <div className="flex flex-col">
                 <span className={`inline-flex items-center gap-2 ${glc.eyebrow} ${c.muted}`}><Icon name="pin" className="size-4" /> Highway 11 corridor</span>
                 <h3 className={`mt-3 font-[family-name:var(--glc-font-display)] text-[2.25rem] font-bold uppercase leading-none ${c.main}`}>Orillia</h3>
-                <p className={`mt-3 ${glc.body} ${c.muted}`}>Plazas, medical sites and industrial yards along Memorial Avenue, West Street and Coldwater Road.</p>
-                {link("Snow removal in Orillia")}
+                <p className={`mt-3 ${glc.body} ${c.muted}`}>Commercial and industrial sites along Memorial Avenue, West Street and Coldwater Road.</p>
+                {link("Our work in Orillia")}
               </div>
               <div className="relative hidden aspect-[3/4] self-start overflow-hidden sm:block">
                 <Image src={orillia.src} alt={orillia.alt} fill sizes="144px" className="object-cover" />
@@ -235,8 +235,8 @@ export function CoverageSection({ t = "light", barrie, orillia }: { t?: Tone; ba
           <li className={`relative flex flex-col ${card} ${glc.railTop} p-6 sm:p-8`}>
             <span className={`inline-flex items-center gap-2 ${glc.eyebrow} ${c.muted}`}><Icon name="pin" className="size-4" /> Region-wide</span>
             <h3 className={`mt-3 font-[family-name:var(--glc-font-display)] text-[2.25rem] font-bold uppercase leading-none ${c.main}`}>Simcoe County</h3>
-            <p className={`mt-3 max-w-[52ch] ${glc.body} ${c.muted}`}>The same 24/7 dispatch and GPS-logged proof of service across the rest of the county.</p>
-            {link("Regional ice management")}
+            <p className={`mt-3 max-w-[52ch] ${glc.body} ${c.muted}`}>The same crews and written quotes across the rest of the county.</p>
+            {link("Service area")}
           </li>
         </ul>
       </div>
@@ -255,12 +255,12 @@ export function MediaFeatureSection({ t = "dark" }: { t?: Tone }) {
           <VideoFrame t={t} />
         </div>
         <div className={`min-w-0 lg:col-span-5 ${surface(t)} p-6 sm:p-8`}>
-          <SectionHeading t={t} eyebrow="As seen on CTV News Barrie" lines={["When Barrie needed winter answers", "CTV called us"]} />
+          <SectionHeading t={t} eyebrow="As seen on CTV News Barrie" lines={["Local experts", "on CTV News Barrie"]} />
           <p className={`${glc.space.headToLede} ${glc.body} ${c.main}`}>
-            CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving.
+            CTV News Barrie put Ground Level Contracting on camera to explain how Simcoe County sites keep moving. Any service video or press piece uses this layout.
           </p>
           <div className={`${glc.space.contentToCta} flex flex-col gap-3 sm:flex-row sm:flex-wrap`}>
-            <a href="#quote" className={btn("primary", "md", t)}>Lock in your lot</a>
+            <a href="#quote" className={btn("primary", "md", t)}>Get a quote</a>
             <a href="https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/" target="_blank" rel="noopener noreferrer" className={btn("secondary", "md", t)}>
               Watch the segment
             </a>
@@ -273,9 +273,9 @@ export function MediaFeatureSection({ t = "dark" }: { t?: Tone }) {
 
 /* S7 FAQ --------------------------------------------------------------------------------------- */
 export const SAMPLE_FAQ = [
-  { q: "How much does commercial snow removal cost?", a: "It depends on lot size, service frequency, ice control and hauling, and the contract type. We walk your site for free and send a written price before the first storm." },
-  { q: "How fast do you respond to a snowfall?", a: "Dispatch runs 24/7. Standard accounts are cleared by your agreed opening time." },
-  { q: "How do I prove you were on site?", a: "Every visit is GPS-logged with arrival and finish times, and every piece of equipment carries cameras." },
+  { q: "How much does a commercial project cost?", a: "It depends on site size, access, soil and scope. We assess the site for free and send a written quote before work starts." },
+  { q: "Which areas do you serve?", a: "Barrie, Orillia and the rest of Simcoe County." },
+  { q: "Can you take on the whole site?", a: "Yes. We can take a site from excavation and grading through drainage and hauling, or handle one stage for your general contractor." },
   { q: "Are you insured?", a: "Yes. We are fully insured with commercial liability coverage and our crews are WSIB compliant." },
 ] as const;
 
@@ -286,7 +286,7 @@ export function FaqSection({ t = "light" }: { t?: Tone }) {
       <div className={`${glc.container} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-[calc(var(--header)+24px)]">
-            <SectionHeading t={t} eyebrow="Frequently asked" lines={["Snow removal FAQ", "for Barrie and Orillia"]} />
+            <SectionHeading t={t} eyebrow="Frequently asked" lines={["Common questions", "about working with us"]} />
             <div className={`${glc.space.headToContent} ${tone(t, glc.card, glc.panel)} p-6`}>
               <p className={`${glc.h3Sm} ${c.main}`}>Still unsure? Call the owners</p>
               <p className={`mt-2 ${glc.small} ${c.muted}`}>Terry and Ramon answer their own phones.</p>
@@ -316,7 +316,7 @@ export function QuoteSection({ t = "dark", img }: { t?: Tone; img: Img }) {
       ) : null}
       <div className={`${glc.container} grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14`}>
         <div className="min-w-0 lg:col-span-6">
-          <SectionHeading t={t} eyebrow="Get started" lines={["Get a price", "for your lot"]} lede="Send your address, property type and opening hours. We'll review the site and send a written quote." />
+          <SectionHeading t={t} eyebrow="Get started" lines={["Get a price", "for your project"]} lede="Send the site address, the service you need and your timeline. We'll review it and send a written quote." />
           <p className={`${glc.space.headToContent} ${glc.eyebrow} ${c.main}`}>Call now</p>
           <CallButtons t={t} size="md" className="mt-3 max-w-[32rem]" />
         </div>
@@ -336,9 +336,9 @@ export function WhyChooseSection({ t = "dark", img }: { t?: Tone; img: Img }) {
   const dark = t === "dark";
   const c = glc.text[t];
   const cards: { icon: GlcLineIconName; title: string; text: string }[] = [
-    { icon: "camera", title: "Proof, not promises", text: "GPS arrival and finish times plus camera footage you can send to your insurer." },
-    { icon: "clock", title: "Out ahead of the storm", text: "Dispatch at your trigger depth, day or night. No call needed." },
-    { icon: "flake", title: "Ice maintenance", text: "Refreeze checks and treatment whenever temperatures drop." },
+    { icon: "phone", title: "Owners on the phone", text: "Terry and Ramon answer their own calls and walk every site." },
+    { icon: "doc", title: "Written quotes", text: "Scope, schedule and price in writing before work starts." },
+    { icon: "shield", title: "Insured and WSIB compliant", text: "Commercial liability coverage on every job." },
   ];
   return (
     <Band t={t} label="Why choose example">
@@ -350,7 +350,7 @@ export function WhyChooseSection({ t = "dark", img }: { t?: Tone; img: Img }) {
       ) : null}
       <Layers t={t} />
       <div className={glc.container}>
-        <SectionHeading t={t} align="center" eyebrow="Why property managers switch" lines={["Why choose", "Ground Level"]} lede="Commercial-only routes, so our trucks are never tied up on driveways." />
+        <SectionHeading t={t} align="center" eyebrow="Why clients come back" lines={["Why choose", "Ground Level"]} lede="Commercial crews for excavation, site work and winter operations." />
         <ul className={`${glc.space.headToContent} grid ${glc.space.gridGap} md:grid-cols-3`}>
           {cards.map((card) => (
             <li key={card.title} className={`${dark ? glc.glass : "border border-[color:var(--glc-line)] bg-white/70 backdrop-blur-[12px]"} p-6 sm:p-8`}>

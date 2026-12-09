@@ -50,7 +50,7 @@ export function TextArea({ id, label }: { id: string; label: string }) {
   );
 }
 
-/** F6: quote form card (fields from the live snow quote form: name, phone, address, property type). */
+/** F6: quote form card (name, phone, site address, service needed). One form for every service page. */
 export function QuoteFormCard({ t, idPrefix }: { t: Tone; idPrefix?: string }) {
   const p = idPrefix ?? `qf-${t}`;
   return (
@@ -59,8 +59,8 @@ export function QuoteFormCard({ t, idPrefix }: { t: Tone; idPrefix?: string }) {
       <form className="mt-5 space-y-4" aria-label="Quote form example">
         <TextInput id={`${p}-name`} label="Name" />
         <TextInput id={`${p}-phone`} label="Phone" optional type="tel" />
-        <TextInput id={`${p}-address`} label="Property address" />
-        <SelectInput id={`${p}-type`} label="Property type" options={["Plaza", "Industrial", "Office", "Multi-unit", "Other"]} />
+        <TextInput id={`${p}-address`} label="Site address" />
+        <SelectInput id={`${p}-type`} label="Service needed" options={["Excavation and site preparation", "Grading", "Foundations and civil", "Drainage and hardscaping", "Hauling and site clearing", "Snow removal", "Not sure yet"]} />
         <button type="button" className={`${btn("primary", "lg", "light")} w-full`}>
           Request my free quote
         </button>

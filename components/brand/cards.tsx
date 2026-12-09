@@ -110,8 +110,8 @@ export function CtaCard({ t }: { t: Tone }) {
   const c = glc.text[t];
   return (
     <div className={`${tone(t, glc.card, glc.panel)} ${glc.railTop} p-6 sm:p-8`}>
-      <p className={`${glc.h3} ${c.main}`}>Book winter coverage before the next storm</p>
-      <p className={`mt-2 ${glc.body} ${c.muted}`}>Free site walk. Written price. No obligation.</p>
+      <p className={`${glc.h3} ${c.main}`}>Get your project priced before it starts</p>
+      <p className={`mt-2 ${glc.body} ${c.muted}`}>Free site assessment. Written quote. No obligation.</p>
       <a href="#quote" className={`${btn("primary", "md", t)} mt-5 w-full sm:w-auto`}>Get a free quote</a>
     </div>
   );

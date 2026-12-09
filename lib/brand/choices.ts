@@ -196,7 +196,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Main menu label style",
     conflict: "In the live header, About, Process, Coverage and Proof are all caps (weight 600), but Services and Company are mixed case and bolder (700) because they are buttons.",
     attr: "glc-navcase",
-    status: "proposed",
+    status: "approved",
     proposed: "upper",
     options: [
       { id: "upper", label: "All caps, one weight", usedOn: "Header links About, Process, Coverage, Proof", attr: "upper" },
@@ -208,7 +208,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X15",
     title: "Stat number size",
     conflict: "Stat numbers are white everywhere but come in three sizes: about 30px in the snow hero, 44px in this guide, and up to 80px in the homepage stats band.",
-    status: "proposed",
+    status: "approved",
     proposed: "44",
     options: [
       { id: "30", label: "Compact (30px)", usedOn: "Snow hero stats", vars: { "--glc-stat-max": "30px" } },
@@ -221,7 +221,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Card hover",
     conflict: "Cards lift on hover on the homepage and snow, only change border colour on hauling, and do nothing on several service pages.",
     attr: "glc-hover",
-    status: "proposed",
+    status: "approved",
     proposed: "lift",
     options: [
       { id: "lift", label: "Lift 4px and zoom the photo", usedOn: "Homepage service cards, snow cards, this guide", attr: "lift" },
@@ -234,7 +234,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Section heading alignment",
     conflict: "Most section headings sit left with a yellow spine, but homepage proof, FAQ and CTA headings are centred with no spine.",
     attr: "glc-heading",
-    status: "proposed",
+    status: "approved",
     proposed: "spine",
     options: [
       { id: "spine", label: "Left with yellow spine", usedOn: "Snow, hauling, this guide", attr: "spine" },
@@ -246,7 +246,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Scroll reveal",
     conflict: "Homepage sections rise and fade in as they scroll into view; most service pages appear with no animation.",
     attr: "glc-reveal",
-    status: "proposed",
+    status: "approved",
     proposed: "rise",
     options: [
       { id: "rise", label: "Rise and fade", usedOn: "Homepage (view-reveal-up), this guide", attr: "rise" },

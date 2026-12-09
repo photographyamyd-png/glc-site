@@ -98,16 +98,16 @@ export function btn(variant: BtnVariant, size: BtnSize, t: Tone = "dark"): strin
  * `source` records which preview or page the approved look came from.
  */
 export const SECTION_KIT = {
-  hero: { tone: "dark", label: "Hero", source: "Snow preview #6 (GLC layers) + current hero video" },
-  splitProof: { tone: "light", label: "Split proof (Who we serve)", source: "Snow mockup, section 'split'" },
-  cardGrid: { tone: "light", label: "Card grid (Services)", source: "Snow preview #3 service cards" },
-  process: { tone: "dark", label: "Process", source: "Snow mockup connected process band" },
-  coverage: { tone: "light", label: "Coverage", source: "Snow preview #11 asymmetric panels" },
-  media: { tone: "dark", label: "Media feature (CTV)", source: "Snow mockup layout" },
-  faq: { tone: "light", label: "FAQ", source: "Snow preview #4 side panel" },
-  quote: { tone: "dark", label: "Quote", source: "Snow preview #3 quote form" },
-  whyChoose: { tone: "dark", label: "Why choose glass band", source: "Snow mockup, saved in the design library" },
-  ctaBand: { tone: "dark", label: "Mid-page CTA band", source: "Hauling page H5" },
+  hero: { tone: "dark", label: "Hero", source: "Homepage GLHero and service-page heroes; layered graphics first shown in snow preview #6" },
+  splitProof: { tone: "light", label: "Split proof (Who we serve)", source: "Homepage Who we serve (GLWhoWeServe); three-column layout from the snow mockup" },
+  cardGrid: { tone: "light", label: "Card grid (Services)", source: "Homepage services bento, service-page card grids; card style from snow preview #3" },
+  process: { tone: "dark", label: "Process", source: "Hauling and foundations process bands; connected layout from the snow mockup" },
+  coverage: { tone: "light", label: "Coverage", source: "Service-page coverage sections; asymmetric panels from snow preview #11" },
+  media: { tone: "dark", label: "Media feature (video)", source: "Homepage project reel and the CTV segment" },
+  faq: { tone: "light", label: "FAQ", source: "Home FAQ and service-page FAQs; side panel from snow preview #4" },
+  quote: { tone: "dark", label: "Quote", source: "Contact page and service-page quote sections" },
+  whyChoose: { tone: "dark", label: "Why choose glass band", source: "Homepage #why band; glass version from the snow mockup" },
+  ctaBand: { tone: "dark", label: "Mid-page CTA band", source: "Hauling H5, homepage final CTA band" },
 } as const satisfies Record<string, { tone: Tone; label: string; source: string }>;
 
 export type SectionKind = keyof typeof SECTION_KIT;

@@ -1,6 +1,8 @@
 # GLC brand guide (single source of truth)
 
-**Status (2026-12-09):** X1–X13 approved by Amy (final rules below). X14–X18 and the new-variant items still need her pick. Nothing is applied to live pages yet.
+**Status (2026-12-09):** all 18 style choices (X1–X18) approved by Amy. The content rules (R) and the 45 new-variant items still need her pick. Nothing is applied to live pages yet.
+
+**Scope:** this guide governs every page on the site: home, about, contact, the services index, all six service pages (excavation, grading, foundations, drainage and hardscaping, hauling, snow removal), location pages and resource articles. The snow page is one source among many, not the template.
 
 **Visual guide (preview and dev only, noindex, under the robots-disallowed `/sandbox/` path):**
 
@@ -20,7 +22,7 @@
 | Shared components | `components/brand/` (primitives, cards, sections, forms, interactive, misc, video-frame) |
 | Guide-only helpers | `components/brand/guide/` |
 
-Every item below carries the same code as on the guide page. "New variant" means that tone does not exist on the live site yet and needs approval.
+Every item below carries the same code as on the guide page. Examples use all six services and photos from every service folder. "New variant" means that tone does not exist on the live site yet and needs approval.
 
 ---
 
@@ -28,7 +30,7 @@ Every item below carries the same code as on the guide page. "New variant" means
 
 Every place the live site does the same job two or more ways. Each one is a single switch in the **Choices** panel (the yellow button, bottom right; a bottom sheet on phones). Picking an option restyles the whole guide at once, including the live header and footer shown on it. Picks are saved in the browser and can be copied as text with "Copy my picks".
 
-X1–X13 were approved by Amy on 2026-12-09 and are now locked (the panel shows them collapsed, with "Unlock to change"). X14–X18 are open: the suggested option shows until Amy picks.
+X1–X18 were approved by Amy on 2026-12-09 and are locked (the panel shows them collapsed, with "Unlock to change").
 
 | # | Choice | The contradiction today | Options (where used today) | Default |
 |---|---|---|---|---|
@@ -45,17 +47,19 @@ X1–X13 were approved by Amy on 2026-12-09 and are now locked (the panel shows 
 | X11 | Light card style | Border, shadow or yellow plate. | **Thin border** (snow coverage, guide) · soft shadow (homepage service cards) · yellow offset plate (snow #3) | Border — **approved Dec 9** |
 | X12 | Dark card style | Glass on home, excavation, drainage; solid panels on hauling, foundations, snow. | **Frosted glass** (home, excavation, drainage) · solid charcoal panel (hauling, foundations, snow) | Glass, square corners — **approved Dec 9** |
 | X13 | Section padding (desktop) | Home and service sections 96 top / 112 bottom; snow rebuild 80. | **80px** (snow rebuild, guide) · 96px (homepage, service pages) | 80px — **approved Dec 9** |
-| X14 | Main menu labels | About, Process, Coverage, Proof are all caps (600); Services and Company are mixed case (700) because they are buttons. | **All caps, one weight** · mixed case, one weight · leave as today | All caps (suggested; needs Amy’s pick) |
-| X15 | Stat number size | White everywhere, three sizes. | Compact 30px (snow hero) · **Medium 44px** (guide) · Large 80px (homepage stats band) | 44px (suggested; needs Amy’s pick) |
-| X16 | Card hover | Lift on homepage and snow; border only on hauling; none on several service pages. | **Lift 4px and zoom the photo** · yellow border, no movement · none | Lift (suggested; needs Amy’s pick) |
-| X17 | Section heading alignment | Mostly left on a yellow spine; homepage proof, FAQ and CTA headings centred. | **Left with spine** (snow, hauling, guide) · centred, no spine (homepage proof, FAQ, CTA) | Left with spine (suggested; needs Amy’s pick) |
-| X18 | Scroll reveal | Homepage sections rise and fade in; most service pages don't animate. | **Rise and fade** (homepage, guide) · fade only (not used) · none (most service pages) | Rise and fade (suggested; needs Amy’s pick) |
+| X14 | Main menu labels | About, Process, Coverage, Proof are all caps (600); Services and Company are mixed case (700) because they are buttons. | **All caps, one weight** · mixed case, one weight · leave as today | All caps — **approved Dec 9** |
+| X15 | Stat number size | White everywhere, three sizes. | Compact 30px (snow hero) · **Medium 44px** (guide) · Large 80px (homepage stats band) | 44px — **approved Dec 9** |
+| X16 | Card hover | Lift on homepage and snow; border only on hauling; none on several service pages. | **Lift 4px and zoom the photo** · yellow border, no movement · none | Lift — **approved Dec 9** |
+| X17 | Section heading alignment | Mostly left on a yellow spine; homepage proof, FAQ and CTA headings centred. | **Left with spine** (snow, hauling, guide) · centred, no spine (homepage proof, FAQ, CTA) | Left with spine — **approved Dec 9** |
+| X18 | Scroll reveal | Homepage sections rise and fade in; most service pages don't animate. | **Rise and fade** (homepage, guide) · fade only (not used) · none (most service pages) | Rise and fade — **approved Dec 9** |
 
 How a switch works: each option sets CSS variables (`--glc-font-body`, `--glc-h1-weight`, `--glc-h2-max`, `--glc-body-lh`, `--glc-btn-fs`, `--glc-btn-h-lg/md`, `--glc-btn-radius`, `--glc-section-pad`, `--glc-stat-max`) or a data attribute on `<html>` (`data-glc-accent`, `-eyebrow`, `-card`, `-darkcard`, `-navcase`, `-hover`, `-heading`, `-reveal`). To add a new contradiction, add an entry to `BRAND_CHOICES` and a CSS rule keyed on its variable or attribute. Then add a row here.
 
 ---
 
 ## Approved rules (Amy, 2026-12-09)
+
+Also approved: main menu labels all caps in one weight (X14) · stat numbers 44px (X15) · card hover lifts 4px and zooms the photo (X16) · section headings left-aligned on the yellow spine (X17) · sections rise and fade in on scroll (X18).
 
 Oswald 700 caps headlines (H1 weight 700) · Roboto body, line height 1.65 · Roboto Condensed for labels, eyebrows and buttons · H2 48px on desktop · yellow last line is the only heading accent · plain eyebrows, the yellow spine carries the colour · buttons 14px labels, 56px large / 48px medium, square corners · light cards: thin 1px border · dark cards: frosted glass, square · desktop section padding 80px.
 
@@ -75,6 +79,53 @@ Every item badged "New variant — needs approval" (a tone that doesn't exist on
 
 ---
 
+## R: Content and structure rules (needs Amy's pick)
+
+These apply to every page. Each rule is a pick in the Choices panel under "Content rules"; the guide's "Site today vs these rules" table shows PASS / FAIL per page and updates when a pick changes. Data: `lib/brand/content-rules.ts`.
+
+| # | Rule | Options | Suggested |
+|---|---|---|---|
+| R1 | Sections per service page, fixed order: Hero (D) → Who we serve / proof (L) → Process (D) → Service cards (L) → Media / proof (D) → Coverage (L) → Quote (D) → FAQ (L) | 7 / 8 / 10 | 8 |
+| R2 | Homepage sections | 8 / 9 / 10 | 9 |
+| R3 | About and contact: minimum sections | 3–5 / 2–4 / 1 is fine | 3–5 |
+| R4 | FAQs per page: accordion, all closed at first, unique to each page, FAQ schema = visible questions | 5 / 6 / 8 | 5 |
+| R4b | FAQ answer length | 40 / 60 / 80 words | 60 |
+| R5 | Cards per grid, multiples of 3 | 3 / 6 / 9 | 6 |
+| R6 | Process steps | 3 / 4 / 5 | 4 |
+| R7 | Hero: H1 ≤ 8 words, sub-line ≤ 25 words, 1 primary + 1 secondary button plus the call buttons, trust row ≤ 4 items | Approve / Reject | Approve |
+| R8 | Section intro ≤ 2 sentences, longer moves to a split layout with a photo | Approve / Reject | Approve |
+| R9 | Card copy: title ≤ 6 words, text ≤ N words | 15 / 20 / 30 | 20 |
+| R10 | Visible words per service page; phone page length ≤ 9,000px | 700 / 900 / 1,200 | 900 |
+| R11 | ≤ 2 full-width CTA bands per page (mid-page and final quote); one primary button per section | Approve / Reject | Approve |
+| R12 | Long "technical specifications & project FAQ" sections | Move to a resources article and link / Remove / Keep collapsed | Move and link |
+| R13a–j | If/then: long intro → split layout · more than 6 items → keep best 6, link a sub-page · list over 5 bullets → cards or cut · two same-tone neighbours → reorder or flip · no image → GLC motif layer · long FAQ answer → shorten and link · unapproved claim → remove · towns: Barrie, Orillia, Simcoe County only · photo used elsewhere → pick another · video → poster, muted, no sound autoplay, pauses for reduced motion | Approve / Reject each | Approve |
+
+### Site today vs these rules (measured 2026-12-09, suggested picks)
+
+| Page | Sections | FAQs | Words | Phone length | Result |
+|---|---|---|---|---|---|
+| Home | 9 | 19 | 1,150 | 13,737px | Fail (FAQs, length) |
+| About | 1 | 0 | 95 | short | Fail (too thin) |
+| Contact | 1 | 0 | 103 | short | Fail (too thin) |
+| Services index | 3 | 0 | 271 | short | Pass |
+| Excavation | 8 | 9 | 659 | 10,598px | Fail (FAQs, length) |
+| Grading | 9 | 5 | 656 | 12,295px | Fail (sections, length) |
+| Foundations | 9 | 5 | 935 | 13,081px | Fail (sections, words, length) |
+| Drainage & hardscaping | 20 | 8 | 4,348 | 32,832px | Fail (all four) |
+| Hauling | 11 | 9 | 1,019 | 16,348px | Fail (all four) |
+| Snow (this branch) | 8 | 8 | 1,084 | 11,915px | Fail (FAQs, words, length) |
+
+### Page templates
+
+- **Home:** Hero (D) → Services grid (L) → Why choose (D) → Capability rows (L) → Process (D) → Proof and projects (L) → Media (D) → FAQ (L) → Final quote / CTA (D).
+- **Service page (one template for all six services):** Hero (D) → Who we serve / proof (L) → Process (D) → Service cards (L) → Media / proof (D) → Coverage (L) → Quote (D) → FAQ (L).
+- **About:** Hero (D) → Our story and the owners (L) → Why choose (D) → Coverage (L) → CTA band (D).
+- **Contact:** Hero with both call buttons (D) → Quote form and phones (L) → Coverage (D) → FAQ (L).
+- **Services index:** Hero (D) → Six service cards (L) → Why choose (D) → FAQ (L) → CTA band (D).
+- **Location page:** Hero (D) → Services in this area (L) → Local projects / proof (D) → Coverage and nearby areas (L) → Quote (D) → Local FAQ (L).
+- **Resource article:** Article header and body (L) → Related services and CTA (D). Long FAQs and technical specifications live here (R12).
+
+---
 ## Part 1: brand system (`/sandbox/design-library/brand/`)
 
 ### A: Foundations
@@ -163,15 +214,15 @@ L1 centred header + 3-column grid · L2 split 50/50 · L3 12-column 6/6 and 7/5 
 ### S: Section types (both tones each)
 | Code | Section | Default tone | Source |
 |---|---|---|---|
-| S1 | Hero | dark | Snow preview #6 + current hero video |
-| S2 | Split proof (Who we serve) | light | Snow mockup |
-| S3 | Card grid (Services) | light | Snow preview #3 |
-| S4 | Process | dark | Snow mockup |
-| S5 | Coverage | light | Snow preview #11 |
-| S6 | Media feature (CTV) | dark | Snow mockup |
-| S7 | FAQ with side panel | light | Snow preview #4 |
-| S8 | Quote | dark | Snow preview #3 |
-| S9 | Why choose (glass band) | dark | Snow mockup, saved in the library |
+| S1 | Hero | dark | Homepage GLHero and service-page heroes; layered graphics from snow preview #6 |
+| S2 | Split proof (Who we serve) | light | Homepage GLWhoWeServe; layout from the snow mockup |
+| S3 | Card grid (Services) | light | Homepage services bento, service-page grids; card style from snow #3 |
+| S4 | Process | dark | Hauling and foundations process bands; layout from the snow mockup |
+| S5 | Coverage | light | Service-page coverage; panels from snow #11 |
+| S6 | Media feature (video) | dark | Homepage project reel, CTV segment |
+| S7 | FAQ with side panel | light | Home and service-page FAQs; side panel from snow #4 |
+| S8 | Quote | dark | Contact page and service-page quote sections |
+| S9 | Why choose (glass band) | dark | Homepage #why band; glass version from the snow mockup |
 | S10 | Mid-page CTA band | dark | Hauling H5 |
 
 ### M: More reusable pieces
@@ -181,7 +232,7 @@ M1 dividers · M2 marquee / trust strip · M3 data table · M4 pull quote · M5 
 
 ## Part 2: live-site inventory (`/sandbox/design-library/brand/live/`)
 
-- **R:** every live route (services, foundations sub-pages, locations, resources) with its template file and the brand codes that replace it.
+- **U:** every live route (services, foundations sub-pages, locations, resources) with its template file and the brand codes that replace it.
 - **H:** every page hero side by side at 1440 (H-1 homepage "From Concept to Creation", H-2 hauling, H-3 excavation, H-4 drainage, H-5 foundations hub, H-6 grading, H-7 snow (snow-only), H-8 about).
 - **V:** videos with scrims and posters. V1 snow hero loop (snow-only) · V2 project reel loop · V3 CTV player (snow-only).
 - **K:** motion demos with replay and timing tokens. K1 hero-stage stagger · K2 view-reveal-up · K3 intersection reveal · K4 count-up · K5 button physics · K6 card hover · K7 parallax motifs · K8 band seams and rails · K9 mega menu, scrolled header, drawer. All respect reduced motion. (Renamed from X to K so the codes don't clash with the choices.)
