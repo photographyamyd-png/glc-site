@@ -1,6 +1,6 @@
 # GLC brand guide (single source of truth)
 
-**Status (2026-12-09):** all 18 style choices (X1–X18) approved by Amy. The content rules (R) and the 45 new-variant items still need her pick. Nothing is applied to live pages yet.
+**Status (2026-12-09):** all 18 style choices (X1–X18) and all content rules (R1–R13) approved by Amy. The 45 new-variant items carry Claude's recommendation and still need her review. Nothing is applied to live pages yet.
 
 **Scope:** this guide governs every page on the site: home, about, contact, the services index, all six service pages (excavation, grading, foundations, drainage and hardscaping, hauling, snow removal), location pages and resource articles. The snow page is one source among many, not the template.
 
@@ -65,7 +65,7 @@ Oswald 700 caps headlines (H1 weight 700) · Roboto body, line height 1.65 · Ro
 
 ## New variants to approve
 
-Every item badged "New variant — needs approval" (a tone that doesn't exist on the live site yet) has Approve / Reject buttons on the item itself and is also listed in the Choices panel under "New variants to approve". Approved panes get a green outline; rejected panes are dimmed and marked "Rejected — won't be used". "Copy my picks" lists approved, rejected and still-to-review variants. Verdicts are recorded here once Amy sends them.
+Every item badged "New variant — needs approval" (a tone that doesn't exist on the live site yet) has Approve / Reject buttons on the item itself and is also listed in the Choices panel under "New variants to approve". Approved panes get a green outline; rejected panes are dimmed and marked "Rejected — won't be used". "Copy my picks" lists approved, rejected and still-to-review variants. Each item shows Claude's recommendation: reject the off-tone section variants (S1 light, S2 dark, S3 dark, S4 light, S5 dark, S6 light, S7 dark, S8 light, S9 light, S10 light) because page templates fix every section's tone; reject C2 glass on light (glass is dark-only, X12); approve every other component variant, because components must work on both bands. The panel has an "Accept all Claude recommendations" button. Verdicts are recorded here once Amy sends them.
 
 ## Fixed decisions (already approved)
 
@@ -79,11 +79,11 @@ Every item badged "New variant — needs approval" (a tone that doesn't exist on
 
 ---
 
-## R: Content and structure rules (needs Amy's pick)
+## R: Content and structure rules (approved by Amy, 2026-12-09)
 
-These apply to every page. Each rule is a pick in the Choices panel under "Content rules"; the guide's "Site today vs these rules" table shows PASS / FAIL per page and updates when a pick changes. Data: `lib/brand/content-rules.ts`.
+These apply to every page and every future page build is checked against them. Amy approved every rule exactly as listed on 2026-12-09; the guide's "Site today vs these rules" table shows PASS / FAIL per page and updates when a pick changes. Data: `lib/brand/content-rules.ts`.
 
-| # | Rule | Options | Suggested |
+| # | Rule | Options | Approved |
 |---|---|---|---|
 | R1 | Sections per service page, fixed order: Hero (D) → Who we serve / proof (L) → Process (D) → Service cards (L) → Media / proof (D) → Coverage (L) → Quote (D) → FAQ (L) | 7 / 8 / 10 | 8 |
 | R2 | Homepage sections | 8 / 9 / 10 | 9 |
@@ -100,7 +100,7 @@ These apply to every page. Each rule is a pick in the Choices panel under "Conte
 | R12 | Long "technical specifications & project FAQ" sections | Move to a resources article and link / Remove / Keep collapsed | Move and link |
 | R13a–j | If/then: long intro → split layout · more than 6 items → keep best 6, link a sub-page · list over 5 bullets → cards or cut · two same-tone neighbours → reorder or flip · no image → GLC motif layer · long FAQ answer → shorten and link · unapproved claim → remove · towns: Barrie, Orillia, Simcoe County only · photo used elsewhere → pick another · video → poster, muted, no sound autoplay, pauses for reduced motion | Approve / Reject each | Approve |
 
-### Site today vs these rules (measured 2026-12-09, suggested picks)
+### Site today vs these rules (measured 2026-12-09, before the rollout)
 
 | Page | Sections | FAQs | Words | Phone length | Result |
 |---|---|---|---|---|---|

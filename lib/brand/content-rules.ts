@@ -44,7 +44,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "10", label: "10 sections", n: 10 },
     ],
     proposed: "8",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R2",
@@ -56,7 +56,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "10", label: "10 sections", n: 10 },
     ],
     proposed: "9",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R3",
@@ -68,7 +68,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "1", label: "1 section is fine", n: 1 },
     ],
     proposed: "3",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R4",
@@ -80,7 +80,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "8", label: "8 questions", n: 8 },
     ],
     proposed: "5",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R4b",
@@ -92,7 +92,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "80", label: "80 words", n: 80 },
     ],
     proposed: "60",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R5",
@@ -104,7 +104,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "9", label: "9 cards", n: 9 },
     ],
     proposed: "6",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R6",
@@ -116,7 +116,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "5", label: "5 steps", n: 5 },
     ],
     proposed: "4",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R7",
@@ -124,7 +124,7 @@ export const CONTENT_RULES: ContentRule[] = [
     rule: "H1 at most 8 words, sub-line at most 25 words, one primary and one secondary button plus the two call buttons, trust row at most 4 items.",
     options: yesNo,
     proposed: "approve",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R8",
@@ -132,7 +132,7 @@ export const CONTENT_RULES: ContentRule[] = [
     rule: "A section intro is at most 2 sentences. Anything longer moves to a split layout with a photo (V7 rule).",
     options: yesNo,
     proposed: "approve",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R9",
@@ -144,7 +144,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "30", label: "30 words", n: 30 },
     ],
     proposed: "20",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R10",
@@ -156,7 +156,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "1200", label: "1,200 words", n: 1200 },
     ],
     proposed: "900",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R11",
@@ -164,7 +164,7 @@ export const CONTENT_RULES: ContentRule[] = [
     rule: "At most 2 full-width CTA bands per page (one mid-page, one final quote), and one primary button per section.",
     options: yesNo,
     proposed: "approve",
-    status: "proposed",
+    status: "approved",
   },
   {
     code: "R12",
@@ -176,7 +176,7 @@ export const CONTENT_RULES: ContentRule[] = [
       { id: "collapse", label: "Keep, but collapsed" },
     ],
     proposed: "move",
-    status: "proposed",
+    status: "approved",
   },
   ...(
     [
@@ -191,7 +191,7 @@ export const CONTENT_RULES: ContentRule[] = [
       ["R13i", "Repeated photos", "If a photo is already used on another page, choose a different one."],
       ["R13j", "Video", "Every video has a poster image, is muted, never autoplays with sound, and pauses for reduced motion."],
     ] as const
-  ).map(([code, title, rule]) => ({ code, title: `If/then: ${title}`, rule, options: yesNo, proposed: "approve", status: "proposed" as const })),
+  ).map(([code, title, rule]) => ({ code, title: `If/then: ${title}`, rule, options: yesNo, proposed: "approve", status: "approved" as const })),
 ];
 
 export const CONTENT_STORAGE_KEY = "glc-brand-content-v1";

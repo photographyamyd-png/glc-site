@@ -9,6 +9,17 @@ alwaysApply: false
 
 # GLC copy-writing and content mapping (V7 — full modular parity)
 
+> **Approved content limits (Amy, 2026-12-09) — check every page build against these.** Source of truth: [`docs/brand/BRAND-GUIDE.md`](../../docs/brand/BRAND-GUIDE.md) §R and `lib/brand/content-rules.ts`.
+> - Service page: max 8 sections in the fixed order (Hero → Who we serve/proof → Process → Service cards → Media/proof → Coverage → Quote → FAQ); ≤ 900 visible words; phone length ≤ ~9,000px.
+> - Homepage ≤ 9 sections; about and contact 3–5 sections.
+> - FAQs: 5 per page, the most common questions, accordion with every answer closed, unique per page (no question repeated on another page), FAQ schema = visible questions only, answers ≤ 60 words (longer → shorten and link the detail).
+> - Hero: H1 ≤ 8 words, sub-line ≤ 25 words, one primary + one secondary button plus the two call buttons, trust row ≤ 4 items.
+> - Section intro ≤ 2 sentences (longer → split layout with photo). Card title ≤ 6 words, card text ≤ 20 words. Grids ≤ 6 cards in multiples of 3 (more → keep the best 6, link a sub-page). Process ≤ 4 steps. Lists ≤ 5 bullets (more → cards or cut).
+> - ≤ 2 full-width CTA bands per page; one primary button per section.
+> - "Technical specifications & project FAQ" sections move into a resources article, linked from the page.
+> - Only approved claims; towns Barrie, Orillia, Simcoe County only; no photo reused across pages; video has a poster, is muted, never autoplays with sound, pauses for reduced motion.
+
+
 Ensures **mapping** of copy to the DOM matches structural rules. **Full Z-order, tonal rhythm, assets, spacing, typography, motion, and palette** live in **`design-system.mdc`**.
 
 ## §1 — Layout and volume pivots

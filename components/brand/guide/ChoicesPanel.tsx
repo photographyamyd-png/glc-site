@@ -15,8 +15,10 @@ import {
 } from "@/lib/brand/choices";
 import {
   VARIANTS_EVENT,
+  acceptAllRecommendations,
   clearReviews,
   loadReviews,
+  recommendFor,
   scanVariants,
   setVerdict,
   summarizeReviews,
@@ -151,7 +153,9 @@ export function ChoicesPanel() {
   };
 
   const toReview = variants.filter((v) => !reviews[v.key]).length;
-  const rulesLeft = CONTENT_RULES.filter((r) => !rulesPicked.has(r.code)).length;
+  const openRules = CONTENT_RULES.filter((r) => r.status !== "approved");
+  const lockedRules = CONTENT_RULES.filter((r) => r.status === "approved");
+  const rulesLeft = openRules.filter((r) => !rulesPicked.has(r.code)).length;
 
   if (!mounted) return null;
 
@@ -243,10 +247,19 @@ export function ChoicesPanel() {
                 </>
               ) : null}
 
-              {heading(`Content rules — needs your pick (${rulesLeft} of ${CONTENT_RULES.length} left)`, "Sections per page, items per section and if/then rules for every page on the site. The suggested option is shown until you pick.")}
-              <div className="bg-[color:var(--glc-yellow)]/10 px-3">{CONTENT_RULES.map(ruleSet)}</div>
+              {openRules.length ? (
+                <>
+                  {heading(`Content rules — needs your pick (${rulesLeft} of ${openRules.length} left)`, "Sections per page, items per section and if/then rules for every page on the site. The suggested option is shown until you pick.")}
+                  <div className="bg-[color:var(--glc-yellow)]/10 px-3">{openRules.map(ruleSet)}</div>
+                </>
+              ) : null}
 
               {heading(`New variants to approve (${toReview} of ${variants.length} left)`, "Tones that don't exist on the live site yet. Tap again to undo.")}
+              {toReview ? (
+                <button type="button" onClick={() => acceptAllRecommendations(variants)} className="glc-btn glc-btn--md glc-btn--primary mt-3 w-full">
+                  Accept all Claude recommendations ({toReview})
+                </button>
+              ) : null}
               <ul className="grid">
                 {variants.map((it) => {
                   const v = reviews[it.key];
@@ -256,6 +269,9 @@ export function ChoicesPanel() {
                       <a href={`#${code}`} onClick={() => setOpen(false)} className="min-h-11 min-w-0 flex-1 py-2 text-[14px] leading-snug underline decoration-[color:var(--glc-yellow)] decoration-2 underline-offset-4">
                         {it.label}
                         {v ? <span className={`ml-2 text-[12px] font-bold uppercase ${v === "approved" ? "text-[#1f7a3a]" : ""}`}>{v}</span> : null}
+                        <span className="block text-[12px] text-[color:var(--glc-muted-light)] no-underline">
+                          Claude recommends: {recommendFor(it.key).verdict === "approved" ? "approve" : "reject"}
+                        </span>
                       </a>
                       <button
                         type="button"
@@ -302,6 +318,33 @@ export function ChoicesPanel() {
                         </button>
                       </div>
                       {unlocked[c.code] ? fieldset(c) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {lockedRules.length ? heading(`Approved content rules (${lockedRules.length})`, `${APPROVED_ON}. Every page is built and checked against these.`) : null}
+              <ul className="grid">
+                {lockedRules.map((r) => {
+                  const o = r.options.find((x) => x.id === rules[r.code]) ?? r.options[0];
+                  return (
+                    <li key={r.code} className="border-b border-[color:var(--glc-line)] py-2 last:border-b-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`${cond} text-[13px] font-bold`}>{r.code}</span>
+                        <span className="min-w-0 flex-1 text-[14px] leading-snug">
+                          {r.title}: <strong className="font-semibold">{o.label}</strong>
+                          {o.id !== r.proposed ? <span className="ml-1 text-[12px] font-bold uppercase text-[#b3261e]">changed</span> : null}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setUnlocked((u) => ({ ...u, [r.code]: !u[r.code] }))}
+                          aria-expanded={!!unlocked[r.code]}
+                          className="min-h-11 px-2 text-[13px] font-semibold underline underline-offset-4"
+                        >
+                          {unlocked[r.code] ? "Lock" : "Unlock to change"}
+                        </button>
+                      </div>
+                      {unlocked[r.code] ? ruleSet(r) : null}
                     </li>
                   );
                 })}

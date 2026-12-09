@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { VARIANTS_EVENT, loadReviews, setVerdict, variantKey, type VariantVerdict } from "@/lib/brand/review";
+import { VARIANTS_EVENT, loadReviews, recommendFor, setVerdict, variantKey, type VariantVerdict } from "@/lib/brand/review";
 
 /**
  * "New variant — needs approval" badge with Approve / Reject controls.
@@ -11,6 +11,7 @@ export function VariantReview({ code, title, tone }: { code: string; title: stri
   const key = variantKey(code, tone);
   const label = `${code} ${title} — ${tone} band`;
   const ref = useRef<HTMLSpanElement>(null);
+  const rec = recommendFor(key);
   const [v, setV] = useState<VariantVerdict | undefined>(undefined);
 
   useEffect(() => {
@@ -59,6 +60,12 @@ export function VariantReview({ code, title, tone }: { code: string; title: stri
       {badge}
       {btn("approved", "Approve", "border-[#1f7a3a] bg-[#1f7a3a] text-white")}
       {btn("rejected", "Reject", "border-[color:var(--glc-ink)] bg-[color:var(--glc-ink)] text-white")}
+      <span className="flex basis-full flex-wrap items-center gap-2 normal-case tracking-normal">
+        <span className={`border px-2 py-0.5 text-[12px] font-bold uppercase tracking-[0.06em] ${rec.verdict === "approved" ? "border-[#1f7a3a] bg-white text-[#1f7a3a]" : "border-[#b3261e] bg-white text-[#b3261e]"}`}>
+          Claude recommends: {rec.verdict === "approved" ? "approve" : "reject"}
+        </span>
+        <span className="max-w-[46ch] bg-white/90 px-1 text-[12px] font-normal leading-snug text-[color:var(--glc-ink)]">{rec.reason}</span>
+      </span>
     </span>
   );
 }

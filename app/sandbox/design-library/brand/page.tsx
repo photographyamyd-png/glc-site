@@ -217,7 +217,7 @@ export default function BrandGuidePage() {
         id="g-r"
         letter="R"
         title="Content and structure rules"
-        intro="How many sections each page gets, how much goes in each section, and what to do when a page breaks a rule. These apply to every page on the site. Each rule is a pick in the Choices panel, under Content rules; the table below shows which pages pass today."
+        intro="How many sections each page gets, how much goes in each section, and what to do when a page breaks a rule. These apply to every page on the site. Amy approved all of them on Dec 9 (they can still be unlocked in the Choices panel). The table below shows which pages pass today."
       >
         <div className="bg-white px-4 py-6 sm:px-8">
           <OpenChoicesButton />

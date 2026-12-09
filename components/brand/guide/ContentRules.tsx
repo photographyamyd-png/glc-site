@@ -58,7 +58,7 @@ export function ContentRulesTable() {
                 <td className="py-3">
                   {picked?.label}
                   <span className="block text-[12px] font-semibold uppercase text-[color:var(--glc-muted-light)]">
-                    {sel[r.code] === r.proposed ? "Suggested, needs your pick" : "Your pick"}
+                    {r.status === "approved" && sel[r.code] === r.proposed ? "Amy approved Dec 9" : sel[r.code] === r.proposed ? "Suggested, needs your pick" : "Changed from approved"}
                   </span>
                 </td>
               </tr>

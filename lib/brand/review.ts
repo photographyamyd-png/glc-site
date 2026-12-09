@@ -63,3 +63,25 @@ export function summarizeReviews(items: VariantItem[], r: VariantReviews): strin
   const line = (title: string, list: string[]) => `${title} (${list.length}): ${list.length ? list.join("; ") : "none"}`;
   return [line("Approved variants", by("approved")), line("Rejected variants", by("rejected")), line("Still to review", by(undefined))].join("\n");
 }
+
+/** Claude's recommendation for each new variant (2026-12-09). Amy can override each one. */
+export type Recommendation = { verdict: VariantVerdict; reason: string };
+
+const OFF_TONE_SECTION: Recommendation = {
+  verdict: "rejected",
+  reason: "Page templates fix each section's tone (R1, R13d), so this tone is never used.",
+};
+
+export function recommendFor(key: string): Recommendation {
+  const [code, tone] = key.split(":");
+  if (/^S\d+$/.test(code)) return OFF_TONE_SECTION;
+  if (code === "C2" && tone === "light") return { verdict: "rejected", reason: "Glass is for dark bands only (X12); light bands use the thin-border card (X11)." };
+  return { verdict: "approved", reason: "Components must work on both bands, so this tone is needed." };
+}
+
+/** Apply Claude's recommendation to every item not yet decided. */
+export function acceptAllRecommendations(items: VariantItem[]) {
+  const r = loadReviews();
+  for (const it of items) if (!r[it.key]) r[it.key] = recommendFor(it.key).verdict;
+  save(r);
+}
