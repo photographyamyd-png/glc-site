@@ -66,14 +66,8 @@ export function SnowQuote() {
           </p>
         </div>
         <aside className="min-w-0 lg:col-span-5">
-          <div className="border border-white/40 border-t-4 border-t-[color:var(--y)] bg-[rgb(250_250_248/0.9)] p-5 shadow-[0_30px_70px_rgb(0_0_0/0.45)] backdrop-blur-md sm:p-8">
-            <p className="flex items-center gap-3">
-              <span className="h-[3px] w-6 bg-[color:var(--y)]" aria-hidden />
-              <span className="eyebrow text-ink">Free site walk and written price</span>
-            </p>
-            <div className="mt-4">
+          <div className="border-t-4 border-[color:var(--y)] bg-[color:var(--brand-canvas)] p-5 shadow-[0_24px_64px_rgb(0_0_0/0.35)] sm:p-8">
             <SnowQuoteForm />
-            </div>
           </div>
         </aside>
       </div>

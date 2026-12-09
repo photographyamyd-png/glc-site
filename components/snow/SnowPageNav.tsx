@@ -28,7 +28,7 @@ export function SnowPageNav() {
         </ul>
         <Link
           href={SNOW.pageNavCta.href}
-          className={`${snowBtn.primarySm} shrink-0 shadow-none! max-sm:hidden`}
+          className={`${snowBtn.primarySm} hidden shrink-0 shadow-none! sm:inline-flex`}
         >
           {SNOW.pageNavCta.label}
         </Link>

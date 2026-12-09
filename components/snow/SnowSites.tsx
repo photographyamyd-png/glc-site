@@ -1,25 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
-import { SnowIcon } from "@/components/snow/SnowIcon";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
-import {
-  snowBtn,
-  snowCardLight,
-  snowCardTitle3,
-  snowContainer,
-  snowIconBadge,
-  snowSpace,
-  snowText,
-} from "@/components/snow/snow-ui";
+import { snowBtn, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 /**
- * Who we serve.
- * Layer 1: three differentiator cards (cameras, early roll-out, ice maintenance) straddle the
- *          hero's bottom edge, half on the dark video, half on this light band.
- * Layer 2: rule-of-3 split: copy | photo | stacked audience cards with icons.
- * Clients are described generically; `SNOW.sites.clients` renders nothing while empty.
+ * Who we serve: positioning for infrastructure-dependent organizations and national-brand
+ * sites, with the three operating facts that set the crew apart (cameras, early roll-out,
+ * ice maintenance). Clients are described generically; `SNOW.sites.clients` stays empty
+ * until a client gives written permission to be named, and nothing renders while it is empty.
  */
 export function SnowSites() {
   const { sites } = SNOW;
@@ -28,28 +18,12 @@ export function SnowSites() {
   return (
     <section
       id="sites"
-      className="section-major snow-band band-light-drift relative z-20 scroll-mt-2 lg:scroll-mt-[72px]"
+      className="section-major snow-band band-light-drift relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-sites-h2"
     >
-      <div className={`${snowContainer} pt-0!`}>
-        {/* Straddling differentiators */}
-        <ul className="relative -mt-20 grid gap-4 md:grid-cols-3 lg:-mt-24 lg:gap-6">
-          {sites.points.map((point) => (
-            <li key={point.title} className={`${snowCardLight} relative flex gap-4 p-5 md:flex-col md:gap-0 md:p-6 lg:p-7`}>
-              <span className="absolute inset-x-0 top-0 h-1 bg-[color:var(--y)]" aria-hidden />
-              <span className={snowIconBadge}>
-                <SnowIcon name={point.icon} />
-              </span>
-              <div className="min-w-0 md:mt-5">
-                <h3 className={`${snowCardTitle3} text-[color:var(--ink-deep)]`}>{point.title}</h3>
-                <p className={`${snowSpace.titleToText} ${snowText} text-[color:var(--ink-deep)]/80`}>{point.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <div className={`${snowSpace.headToContent} grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10`}>
-          <div className="min-w-0 lg:col-span-5">
+      <div className={snowContainer}>
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="min-w-0 lg:order-2 lg:col-span-7">
             <SnowSectionHead
               id="snow-sites-h2"
               tone="light"
@@ -58,6 +32,18 @@ export function SnowSites() {
               line2={sites.headingLine2}
               lede={sites.body}
             />
+
+            <ul className={`${snowSpace.headToContent} grid gap-4`}>
+              {sites.points.map((point) => (
+                <li
+                  key={point.title}
+                  className="border border-[color:var(--ink-deep)]/15 border-l-[6px] border-l-[color:var(--y)] bg-white px-5 py-4"
+                >
+                  <h3 className={`${snowH3Base} text-[color:var(--ink-deep)]`}>{point.title}</h3>
+                  <p className={`${snowSpace.titleToText} ${snowText} text-[color:var(--ink-deep)]`}>{point.text}</p>
+                </li>
+              ))}
+            </ul>
 
             {sites.clients.length > 0 ? (
               <ul className={`${snowSpace.headToContent} flex flex-wrap items-center gap-x-8 gap-y-4`} aria-label="Organizations we serve">
@@ -82,26 +68,13 @@ export function SnowSites() {
             </div>
           </div>
 
-          <figure className="hidden min-w-0 lg:col-span-3 lg:block">
-            <div className="relative aspect-[16/10] overflow-hidden bg-[color:var(--ink-deep)] shadow-[0_24px_50px_rgb(30_28_26/0.25)] lg:aspect-[3/5]">
-              <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(min-width: 1024px) 24vw, 100vw" />
-              <span className="absolute inset-x-0 bottom-0 h-1 bg-[color:var(--y)]" aria-hidden />
+          {/* Photo leads on phones (short 16:9), sits beside the copy from lg. No plate: the hero
+              panel and service cards are the only plated objects on the page. */}
+          <figure className="-order-1 min-w-0 lg:order-1 lg:col-span-5">
+            <div className="relative aspect-[16/9] overflow-hidden bg-[color:var(--ink-deep)] lg:aspect-[4/5]">
+              <Image src={photo.src} alt={photo.alt} fill className="object-cover" sizes="(min-width: 1024px) 36vw, 100vw" />
             </div>
           </figure>
-
-          <ul className="grid min-w-0 gap-4 lg:col-span-4">
-            {sites.audiences.map((a) => (
-              <li key={a.title} className={`${snowCardLight} flex gap-4 p-5`}>
-                <span className="flex size-11 shrink-0 items-center justify-center bg-[color:var(--ink-deep)] text-[color:var(--y)]">
-                  <SnowIcon name={a.icon} className="size-5" />
-                </span>
-                <div className="min-w-0">
-                  <h3 className={`${snowCardTitle3} text-[color:var(--ink-deep)]`}>{a.title}</h3>
-                  <p className={`mt-1 ${snowText} text-[color:var(--ink-deep)]/80`}>{a.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

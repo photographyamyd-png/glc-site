@@ -13,14 +13,13 @@ describe("snow hub page imagery", () => {
       SNOW_HUB_PAGE_IMAGES.hero.src,
       SNOW_HUB_PAGE_IMAGES.steps.src,
       SNOW_HUB_PAGE_IMAGES.proof.src,
-      SNOW_HUB_PAGE_IMAGES.faqPanel.src,
       SNOW_HUB_PAGE_IMAGES.quote.src,
       ...Object.values(SNOW_HUB_PAGE_IMAGES.services).map((r) => r.src),
       ...Object.values(SNOW_HUB_PAGE_IMAGES.areas).map((r) => r.src),
       SNOW_HUB_CTV_POSTER.src,
     ];
 
-    expect(srcs).toHaveLength(15);
-    expect(new Set(srcs).size).toBe(15);
+    expect(srcs).toHaveLength(14);
+    expect(new Set(srcs).size).toBe(14);
   });
 });

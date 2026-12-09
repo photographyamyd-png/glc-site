@@ -56,10 +56,10 @@ export const SNOW = {
   },
 
   stats: [
-    { value: "24/7", label: "Dispatch at your trigger depth", icon: "bolt" },
-    { value: "GPS", label: "Logged times and camera footage", icon: "pin" },
-    { value: "Insured", label: "Liability certificates on signing", icon: "shield" },
-    { value: "WSIB", label: "Compliant crews", icon: "hardhat" },
+    { value: "24/7", label: "Dispatch at your trigger depth" },
+    { value: "GPS", label: "Logged times and camera footage" },
+    { value: "Insured", label: "Liability certificates on signing" },
+    { value: "WSIB", label: "Compliant crews" },
   ],
 
   ctv: {
@@ -88,7 +88,6 @@ export const SNOW = {
         title: "Your lot, cleared before you open",
         support: "Parking lots and access lanes planned around your opening time.",
         image: "lot",
-        icon: "building",
       },
       {
         badge: "Proactive ice control",
@@ -96,28 +95,24 @@ export const SNOW = {
         support:
           "Pre-storm anti-icing, salting and sanding, plus ice checks and refreeze treatment whenever temperatures drop, not only after it snows.",
         image: "salt",
-        icon: "drop",
       },
       {
         badge: "No more mountains",
         title: "Piles hauled, not just pushed",
         support: "Off-site snow hauling when piles block stalls, sightlines, docks or access lanes.",
         image: "hauling",
-        icon: "truck",
       },
       {
         badge: "Storms don't wait",
         title: "2 a.m. storm? We're already moving",
         support: "24/7 dispatch at your trigger depth, automatically. No call required, no waiting for daylight.",
         image: "emergency",
-        icon: "bolt",
       },
       {
         badge: "Built for big storms",
         title: "Heavy snow. No problem.",
         support: "Loaders keep docks, yards and truck routes usable in deep snow.",
         image: "heavy",
-        icon: "loader",
       },
       {
         badge: "One call, every site",
@@ -125,7 +120,6 @@ export const SNOW = {
         support:
           "Coordinated winter service, one standard and consolidated invoicing for multi-site properties.",
         image: "portfolio",
-        icon: "layers",
       },
     ],
   },
@@ -151,26 +145,17 @@ export const SNOW = {
     body: "Beyond plazas and offices, we keep winter access open for infrastructure-dependent organizations: utility and critical-infrastructure properties, and national-brand restaurant and retail locations that have to stay open around the clock across Barrie, Orillia and Simcoe County.",
     points: [
       {
-        icon: "camera",
         title: "On camera, every visit",
         text: "Every truck and machine in our fleet carries cameras. Each visit is recorded on video as well as GPS-logged, so you have a record if a claim ever comes up.",
       },
       {
-        icon: "clock",
         title: "Out ahead of the storm",
         text: "Our crews head out early, ahead of the storm, so lots and entrances are being treated before traffic arrives.",
       },
       {
-        icon: "thermometer",
         title: "Ice maintenance, not just snow checks",
         text: "Slip-and-fall prevention keeps going whenever temperatures drop: ice checks, salting and refreeze treatment between snowfalls.",
       },
-    ],
-    /** Who we serve, described generically (no client names). */
-    audiences: [
-      { icon: "tower", title: "Utility and infrastructure sites", text: "Utility and critical-infrastructure properties that need safe access in any storm." },
-      { icon: "store", title: "National-brand locations", text: "Restaurant and retail locations that stay open around the clock." },
-      { icon: "building", title: "Plazas, offices and portfolios", text: "Retail plazas, office campuses and multi-site properties on one winter standard." },
     ],
     cta: "Get a free quote",
     /**
@@ -188,22 +173,18 @@ export const SNOW = {
     headingLine2: "in Barrie and Orillia",
     items: [
       {
-        icon: "clipboard",
         title: "Free site walk",
         text: "We walk your lot and mark hazards, pile areas and priority zones.",
       },
       {
-        icon: "file",
         title: "Written plan and price",
         text: "Trigger depth (typically 2.5 to 5 cm), response time and what is included, in writing. Seasonal, per-event or hybrid.",
       },
       {
-        icon: "truck",
         title: "We roll at your trigger, 24/7",
         text: "When snow hits your trigger depth, crews dispatch automatically, day or night. No call required.",
       },
       {
-        icon: "camera",
         title: "You get proof",
         text: "GPS-logged arrival and finish times plus camera footage from the equipment on every visit. Send it to your insurer or your tenants.",
       },
@@ -251,7 +232,6 @@ export const SNOW = {
     heading: "Snow removal FAQ for Barrie and Orillia",
     headingLine1: "Snow removal FAQ",
     headingLine2: "for Barrie and Orillia",
-    panelText: "Straight answers on pricing, response times, salting, hauling and proof of service. Still unsure? Call the owners directly.",
     items: [
       {
         q: "How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?",

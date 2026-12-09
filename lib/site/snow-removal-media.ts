@@ -280,8 +280,6 @@ export const SNOW_HUB_PAGE_IMAGES = {
     plaza: SNOW_MEDIA.plazaOrillia,
     campus: SNOW_MEDIA.skidSteerSimcoe,
   },
-  /** Decorative texture behind the FAQ side panel (rendered with alt=""). */
-  faqPanel: SNOW_MEDIA.yardSkidSteer,
   /** Critical-sites positioning block. */
   proof: SNOW_MEDIA.industrialProof,
   /** CTV segment poster (YouTube thumbnail) for the in-page player and VideoObject thumbnail. */
@@ -302,7 +300,6 @@ export function assertSnowHubPageImagesUnique(): void {
     SNOW_HUB_PAGE_IMAGES.hero.src,
     SNOW_HUB_PAGE_IMAGES.steps.src,
     SNOW_HUB_PAGE_IMAGES.proof.src,
-    SNOW_HUB_PAGE_IMAGES.faqPanel.src,
     SNOW_HUB_PAGE_IMAGES.quote.src,
     ...Object.values(SNOW_HUB_PAGE_IMAGES.services).map((r) => r.src),
     ...Object.values(SNOW_HUB_PAGE_IMAGES.areas).map((r) => r.src),

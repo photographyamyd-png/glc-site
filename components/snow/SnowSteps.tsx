@@ -2,8 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
-import { SnowIcon } from "@/components/snow/SnowIcon";
-import { snowBtn, snowCardGlass, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
+import { snowBtn, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 /**
@@ -42,24 +41,25 @@ export function SnowSteps() {
           line2={steps.headingLine2}
         />
 
-        <ol className={`relative ${snowSpace.headToContent} grid gap-8 lg:grid-cols-4 lg:gap-6`}>
-          {/* Thin connecting line through the circle centres. */}
+        <ol className={`relative ${snowSpace.headToContent} grid gap-8 lg:grid-cols-4`}>
+          {/* Rail */}
           <span
-            className="pointer-events-none absolute bottom-8 left-8 top-8 w-px bg-[color:var(--y)]/50 lg:bottom-auto lg:left-[12.5%] lg:right-[12.5%] lg:top-8 lg:h-px lg:w-auto"
+            className="pointer-events-none absolute bottom-6 left-7 top-6 w-[3px] bg-[color:var(--y)]/35 lg:bottom-auto lg:left-7 lg:right-7 lg:top-[26px] lg:h-[3px] lg:w-auto"
             aria-hidden
           />
           {steps.items.map((step, i) => (
-            <li key={step.title} className="relative grid grid-cols-[64px_1fr] gap-5 lg:flex lg:flex-col lg:items-center lg:text-center">
-              <span className="relative z-[1] flex size-16 items-center justify-center rounded-full bg-[color:var(--y)] text-[color:var(--ink-deep)] shadow-[0_0_0_8px_rgb(10_12_11),0_12px_28px_rgb(0_0_0/0.45)]">
-                <SnowIcon name={step.icon} className="size-7" />
-                <span className="absolute -right-1 -top-1 flex size-6 items-center justify-center rounded-full bg-[color:var(--ink-deep)] font-label text-xs font-semibold text-[color:var(--y)] ring-2 ring-[color:var(--y)]">
-                  {i + 1}
-                  <span className="sr-only">. </span>
-                </span>
+            <li key={step.title} className="relative grid grid-cols-[56px_1fr] gap-4 lg:block">
+              <span
+                className="relative z-[1] flex size-14 items-center justify-center bg-[color:var(--y)] font-serif text-2xl font-bold text-[color:var(--ink-deep)] shadow-[0_0_0_6px_rgb(10_12_11),0_10px_24px_rgb(0_0_0/0.4)]"
+                aria-hidden
+              >
+                {String(i + 1).padStart(2, "0")}
               </span>
-              <div className={`min-w-0 lg:mt-6 lg:px-2 ${snowCardGlass} p-5 lg:w-full`}>
-                <h3 className={`${snowH3Base} text-white`}>{step.title}</h3>
-                <p className={`${snowSpace.titleToText} ${snowText} text-white/85`}>{step.text}</p>
+              <div className="min-w-0 lg:mt-6 lg:pr-2">
+                <h3 className={`${snowH3Base} text-white`}>
+                  {step.title}
+                </h3>
+                <p className={`${snowSpace.titleToText} ${snowText} text-white/90`}>{step.text}</p>
               </div>
             </li>
           ))}
