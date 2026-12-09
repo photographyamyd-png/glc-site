@@ -20,7 +20,7 @@ import { QuoteFormCard, SelectInput, TextArea, TextInput } from "@/components/br
 import { BrandTabs, StaticDrawer, StaticMegaCompany, StaticMegaServices } from "@/components/brand/guide/client";
 import { GuideGroup, GuideToc, Specimen } from "@/components/brand/guide/Specimen";
 import { ChoicesPanel, OpenChoicesButton } from "@/components/brand/guide/ChoicesPanel";
-import { BRAND_CHOICES } from "@/lib/brand/choices";
+import { APPROVED_ON, BRAND_CHOICES } from "@/lib/brand/choices";
 import { GridOverlay, SectionRhythm, SpacingScale, WIREFRAMES } from "@/components/brand/guide/Wireframes";
 import { FaqAccordion, PlateImage, VideoFrame } from "@/components/brand/interactive";
 import { Breadcrumbs, DataTable, Dividers, Marquee, MobileCallBar, PageNav, PullQuote } from "@/components/brand/misc";
@@ -139,14 +139,14 @@ export default function BrandGuidePage() {
         <GlcGlow />
         <div className="glc-container">
           <div className="glc-spine">
-            <p className="glc-eyebrow text-white">Single source of truth · draft for Amy&apos;s approval</p>
+            <p className="glc-eyebrow text-white">Single source of truth · X1–X13 approved Dec 9</p>
             <p className="glc-h1 mt-3 text-white">
               <span>GLC</span> <span>brand</span> <span>guide</span>
             </p>
           </div>
           <p className="glc-lede mt-6 text-white/90">
             Every token, component, layout and section type, numbered so you can say &quot;change C3&quot;. Each item is shown on a light band and a dark band.
-            Items marked <span className="glc-chip glc-chip--yellow">New variant — needs approval</span> do not exist on the live site in that tone yet.
+            Items marked <span className="glc-chip glc-chip--yellow">New variant — needs approval</span> do not exist on the live site in that tone yet. Approve or reject each one right on the item, or all together in the Choices panel.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="/sandbox/design-library/brand/live/" className={btn("primary", "md")}>Live site inventory (real components, every page)</a>
@@ -195,7 +195,7 @@ export default function BrandGuidePage() {
                     </td>
                     <td className="py-3">
                       {c.options.find((o) => o.id === c.proposed)?.label}
-                      <span className="block text-[12px] font-semibold uppercase text-[color:var(--glc-muted-light)]">{c.status === "amy" ? "Amy decided" : "Proposed"}</span>
+                      <span className="block text-[12px] font-semibold uppercase text-[color:var(--glc-muted-light)]">{c.status === "approved" ? APPROVED_ON : "Needs your pick"}</span>
                     </td>
                   </tr>
                 ))}

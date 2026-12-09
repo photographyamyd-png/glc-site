@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Tone } from "@/lib/brand/glc-brand";
+import { VariantReview } from "@/components/brand/guide/VariantReview";
 
 /**
  * Brand guide frame: one numbered item, rendered on a light band AND a dark band.
@@ -34,12 +35,12 @@ export function Specimen({
       data-tone={t}
     >
       <p
-        className={`${full ? "absolute right-3 top-3 z-[60]" : "mb-4"} inline-flex flex-wrap items-center gap-2 font-[family-name:var(--glc-font-condensed)] text-[12px] font-semibold uppercase tracking-[0.08em] ${
+        className={`glc-review-row ${full ? "absolute right-3 top-3 z-[60]" : "mb-4"} inline-flex flex-wrap items-center gap-2 font-[family-name:var(--glc-font-condensed)] text-[12px] font-semibold uppercase tracking-[0.08em] ${
           t === "dark" ? "text-white/80" : "text-[color:var(--glc-muted-light)]"
         }`}
       >
         <span className={full ? "bg-black/60 px-2 py-1 text-white" : ""}>{t === "dark" ? "Dark band" : "Light band"}</span>
-        {isNew(t) ? <span className="bg-[color:var(--glc-yellow)] px-2 py-1 text-[color:var(--glc-ink)]">New variant — needs approval</span> : null}
+        {isNew(t) ? <VariantReview code={code} title={title} tone={t} /> : null}
       </p>
       {children(t)}
     </div>

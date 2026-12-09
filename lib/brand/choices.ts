@@ -28,8 +28,8 @@ export type BrandChoice = {
   options: ChoiceOption[];
   /** Option id shown as the default (Amy's decision or the proposal). */
   proposed: string;
-  /** "amy" = Amy already decided; "proposed" = Claude's recommendation awaiting approval. */
-  status: "amy" | "proposed";
+  /** "approved" = Amy approved (locked; X1–X13 on 2026-12-09); "proposed" = open, needs Amy’s pick. */
+  status: "approved" | "proposed";
 };
 
 const roboto = '"Roboto", system-ui, sans-serif';
@@ -42,7 +42,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X1",
     title: "Body font",
     conflict: "Every live page uses Source Sans 3; the snow rebuild and this guide use Roboto.",
-    status: "amy",
+    status: "approved",
     proposed: "roboto",
     options: [
       { id: "roboto", label: "Roboto", usedOn: "Snow rebuild, this guide", vars: { "--glc-font-body": roboto, "--font-source-sans": '"Roboto"' } },
@@ -53,7 +53,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X2",
     title: "Label, eyebrow and button font",
     conflict: "Eyebrows on every live page are Barlow Condensed; buttons mix Barlow and Source Sans; the guide uses Roboto Condensed.",
-    status: "amy",
+    status: "approved",
     proposed: "robotoC",
     options: [
       { id: "robotoC", label: "Roboto Condensed", usedOn: "Snow rebuild card titles, this guide", vars: { "--glc-font-condensed": robotoC, "--font-barlow-condensed": '"Roboto Condensed"' } },
@@ -64,7 +64,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X3",
     title: "Page headline (H1) weight",
     conflict: "H1s are weight 400 on home, excavation and live snow; 600 on about, contact and four service pages; 700 on hauling.",
-    status: "proposed",
+    status: "approved",
     proposed: "700",
     options: [
       { id: "700", label: "Bold (700)", usedOn: "Hauling", vars: { "--glc-h1-weight": "700" } },
@@ -76,7 +76,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X4",
     title: "Section heading (H2) size on desktop",
     conflict: "Live H2s come in 18 combinations from 18px to 58px; most pages sit at 30 to 36px, hauling and foundations at 46 to 58px, snow at 56px.",
-    status: "amy",
+    status: "approved",
     proposed: "48",
     options: [
       { id: "36", label: "36px", usedOn: "Home, excavation, drainage, grading", vars: { "--glc-h2-max": "2.25rem", "--glc-h2-vw": "2.6vw" } },
@@ -89,7 +89,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Heading accent",
     conflict: "The snow page uses three accents at once: yellow last line, yellow highlighter bar, and plain headings.",
     attr: "glc-accent",
-    status: "amy",
+    status: "approved",
     proposed: "line",
     options: [
       { id: "line", label: "Yellow last line", usedOn: "Home hero, hauling, snow process/CTV/quote", attr: "line" },
@@ -102,7 +102,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Eyebrow mark",
     conflict: "Hauling and homepage eyebrows start with a short yellow dash; snow and this guide use a plain eyebrow on the yellow spine.",
     attr: "glc-eyebrow",
-    status: "proposed",
+    status: "approved",
     proposed: "plain",
     options: [
       { id: "plain", label: "Plain (spine carries the yellow)", usedOn: "Snow, this guide", attr: "plain" },
@@ -113,7 +113,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X7",
     title: "Body text line spacing",
     conflict: "Paragraphs use 37 size and spacing combinations; line spacing ranges from 1.43 to 1.82.",
-    status: "proposed",
+    status: "approved",
     proposed: "165",
     options: [
       { id: "15", label: "Tight (1.5)", usedOn: "Homepage cards, drainage", vars: { "--glc-body-lh": "1.5" } },
@@ -125,7 +125,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X8",
     title: "Button label size",
     conflict: "Live buttons use 11px, 12px and 13px labels in Source Sans or Barlow; 11px is below the 12px minimum.",
-    status: "proposed",
+    status: "approved",
     proposed: "14",
     options: [
       { id: "12", label: "12px", usedOn: "Homepage, service pages", vars: { "--glc-btn-fs": "12px" } },
@@ -137,7 +137,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X9",
     title: "Button heights",
     conflict: "Live buttons are 32, 40, 41, 44, 45, 48, 50, 52 and 72px tall.",
-    status: "proposed",
+    status: "approved",
     proposed: "48-56",
     options: [
       { id: "44-48", label: "Compact (48 / 44)", usedOn: "Homepage, about, contact", vars: { "--glc-btn-h-lg": "48px", "--glc-btn-h-md": "44px" } },
@@ -148,7 +148,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X10",
     title: "Button corners",
     conflict: "Almost every button is square, but the homepage proof section, drainage and grading use fully rounded (pill) buttons.",
-    status: "proposed",
+    status: "approved",
     proposed: "square",
     options: [
       { id: "square", label: "Square", usedOn: "Most of the site, this guide", vars: { "--glc-btn-radius": "0px" } },
@@ -160,7 +160,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Card style on light bands",
     conflict: "Light cards use a thin border (guide), a soft shadow (homepage) or a yellow offset plate (snow #3).",
     attr: "glc-card",
-    status: "proposed",
+    status: "approved",
     proposed: "border",
     options: [
       { id: "border", label: "Thin border", usedOn: "Snow coverage, this guide", attr: "border" },
@@ -173,7 +173,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     title: "Card style on dark bands",
     conflict: "Dark cards are frosted glass on home, excavation and drainage, but solid charcoal panels on hauling, foundations and snow.",
     attr: "glc-darkcard",
-    status: "amy",
+    status: "approved",
     proposed: "glass",
     options: [
       { id: "glass", label: "Frosted glass", usedOn: "Home, excavation, drainage (Amy's pick)", attr: "glass" },
@@ -184,7 +184,7 @@ export const BRAND_CHOICES: BrandChoice[] = [
     code: "X13",
     title: "Section padding (desktop)",
     conflict: "Homepage and service sections use 96px top and 112px bottom; the snow rebuild uses 80px.",
-    status: "proposed",
+    status: "approved",
     proposed: "80",
     options: [
       { id: "80", label: "80px", usedOn: "Snow rebuild, this guide", vars: { "--glc-section-pad": "80px" } },
@@ -255,6 +255,8 @@ export const BRAND_CHOICES: BrandChoice[] = [
     ],
   },
 ];
+
+export const APPROVED_ON = "Amy approved Dec 9";
 
 export const CHOICES_STORAGE_KEY = "glc-brand-choices-v1";
 
