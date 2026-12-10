@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { GlcStackLines } from "@/components/design-library/GlcLayers";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
-import { snowContainer, snowLede, snowSpace } from "@/components/snow/snow-ui";
+import { snowContainer, snowSpace } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 
 const TILE_IMAGES: Record<(typeof SNOW.areas.links)[number]["image"], SnowHubRaster> =
@@ -41,16 +41,6 @@ function AreaLink({ href, phrase, city, className }: { href: string; phrase: str
       </span>
       <ArrowIcon className="mt-[3px] size-4 shrink-0" />
     </Link>
-  );
-}
-
-/** Rising panel borrowed from the hauling service cards (library H4). */
-function Wipe({ className }: { className: string }) {
-  return (
-    <span
-      className={`absolute inset-0 z-0 origin-bottom scale-y-0 transition-transform duration-500 ${EASE} group-hover:scale-y-100 group-focus-within:scale-y-100 motion-reduce:transition-none ${className}`}
-      aria-hidden
-    />
   );
 }
 
@@ -125,21 +115,20 @@ export function SnowAreas() {
           </li>
 
           {/* Orillia: light panel with photo inset; charcoal rises. */}
-          <li className="group relative isolate overflow-hidden border border-[color:var(--ink-deep)]/15 border-l-[6px] border-l-[color:var(--y)] bg-white">
-            <Wipe className="bg-[color:var(--charcoal-deep)]" />
+          <li className="group relative isolate overflow-hidden border border-[color:var(--g200)] bg-white/90 shadow-[0_8px_24px_rgb(0_0_0/0.06)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[color:var(--y)]/45 hover:shadow-[0_14px_36px_rgb(0_0_0/0.1)] motion-reduce:transform-none">
             <div className="relative z-10 grid gap-5 p-6 sm:grid-cols-[1fr_9.5rem] sm:p-8">
               <div className="flex flex-col">
-                <span className={`inline-flex items-center gap-2 font-label text-xs font-bold uppercase tracking-[0.16em] text-[color:var(--ink-deep)]/60 transition-colors duration-300 group-hover:text-[color:var(--y)] group-focus-within:text-[color:var(--y)]`}>
+                <span className={`inline-flex items-center gap-2 font-label text-xs font-bold uppercase tracking-[0.16em] text-[color:var(--text-600)]`}>
                   <PinIcon className="size-4" />
                   Highway 11 corridor
                 </span>
-                <h3 className={`mt-3 font-serif text-[2.25rem] font-bold uppercase leading-none text-[color:var(--ink-deep)] transition-colors duration-300 group-hover:text-white group-focus-within:text-white`}>
+                <h3 className={`mt-3 font-serif text-3xl font-bold uppercase leading-none text-ink`}>
                   {orillia.city}
                 </h3>
-                <p className={`mt-3 text-[15px] leading-[1.65] text-[color:var(--text-600)] transition-colors duration-300 sm:text-base group-hover:text-white/80 group-focus-within:text-white/80`}>
+                <p className={`mt-3 text-[15px] leading-[1.65] text-[color:var(--text-600)] sm:text-base`}>
                   {areas.orillia}
                 </p>
-                <AreaLink href={orillia.href} phrase={orillia.phrase} city={orillia.city} className={`text-[color:var(--ink-deep)] group-hover:text-[color:var(--y)] group-focus-within:text-[color:var(--y)]`} />
+                <AreaLink href={orillia.href} phrase={orillia.phrase} city={orillia.city} className={`text-[color:var(--ink-deep)]`} />
               </div>
               <div className="relative hidden aspect-[3/4] self-start overflow-hidden sm:block">
                 <Image
@@ -153,32 +142,23 @@ export function SnowAreas() {
             </div>
           </li>
 
-          {/* Simcoe County: solid yellow; charcoal rises, text turns yellow. */}
-          <li className="group relative isolate overflow-hidden bg-[color:var(--y)]">
-            <Wipe className="bg-[color:var(--charcoal-deep)]" />
-            <span
-              className={`pointer-events-none absolute -right-2 bottom-0 z-0 select-none font-serif text-[clamp(4.5rem,8vw,6.5rem)] font-bold uppercase leading-[0.8] tracking-[-0.04em] text-[rgb(30_28_26/0.1)] transition-colors duration-300 group-hover:text-white/[0.06] group-focus-within:text-white/[0.06]`}
-              aria-hidden
-            >
-              County
-            </span>
+          {/* Simcoe County: same soft card as Orillia, GLC mark as its graphic. */}
+          <li className="group relative isolate overflow-hidden border border-[color:var(--g200)] bg-white/90 shadow-[0_8px_24px_rgb(0_0_0/0.06)] transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[color:var(--y)]/45 hover:shadow-[0_14px_36px_rgb(0_0_0/0.1)] motion-reduce:transform-none">
+            {/* eslint-disable-next-line @next/next/no-img-element -- decorative SVG */}
+            <img src="/images/Logos/claude-logic-mark.svg" alt="" width={100} height={100} className="pointer-events-none absolute -bottom-6 -right-6 -z-10 w-40 opacity-[0.12]" aria-hidden />
             <div className="relative z-10 flex flex-col p-6 sm:p-8">
-              <span className={`inline-flex items-center gap-2 font-label text-xs font-bold uppercase tracking-[0.16em] text-[color:var(--ink-deep)] transition-colors duration-300 group-hover:text-[color:var(--y)] group-focus-within:text-[color:var(--y)]`}>
-                <PinIcon className="size-4" />
+              <span className="eyebrow inline-flex items-center gap-2 text-[color:var(--text-600)]">
+                <PinIcon className="size-4 text-[color:var(--y)]" />
                 Region-wide
               </span>
-              <h3 className={`mt-3 font-serif text-[2.25rem] font-bold uppercase leading-none text-[color:var(--ink-deep)] transition-colors duration-300 group-hover:text-white group-focus-within:text-white`}>
-                {simcoe.city}
-              </h3>
-              <p className={`mt-3 max-w-[52ch] text-[15px] leading-[1.65] text-[color:var(--ink-deep)] transition-colors duration-300 sm:text-base group-hover:text-white/80 group-focus-within:text-white/80`}>
-                {areas.simcoe}
-              </p>
-              <AreaLink href={simcoe.href} phrase={simcoe.phrase} city={simcoe.city} className={`text-[color:var(--ink-deep)] group-hover:text-[color:var(--y)] group-focus-within:text-[color:var(--y)]`} />
+              <h3 className="mt-3 font-serif text-3xl font-bold uppercase leading-none text-ink">{simcoe.city}</h3>
+              <p className="mt-3 max-w-[52ch] text-[15px] leading-[1.65] text-[color:var(--text-600)] sm:text-base">{areas.simcoe}</p>
+              <AreaLink href={simcoe.href} phrase={simcoe.phrase} city={simcoe.city} className="text-ink" />
             </div>
           </li>
         </ul>
 
-        <p className={`${snowSpace.contentToCta} border border-[color:var(--ink-deep)]/15 border-l-[6px] border-l-[color:var(--y)] bg-white px-5 py-4 ${snowLede} font-semibold text-[color:var(--ink-deep)]`}>
+        <p className={`${snowSpace.contentToCta} border-l-4 border-[color:var(--y)] pl-5 text-[15px] leading-[1.72] text-ink sm:text-base`}>
           {areas.body}
         </p>
       </div>

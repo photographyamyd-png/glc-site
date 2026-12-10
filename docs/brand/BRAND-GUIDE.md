@@ -257,3 +257,15 @@ The snow hero action box looked "blocky and flat" beside the live excavation her
 - **Stats:** glass tiles, Oswald number in yellow, `.eyebrow` label (as GLHero).
 - **Coverage / tags:** outlined `.eyebrow` chips (`border white/15`, `bg white/6%`).
 - **Section backgrounds:** GLC layers (grain, glow, stack lines, L-mark, shard dividers) on dark bands; warm yellow wash + GLC mark + stack lines on light bands.
+
+## Retired Dec 10 (Amy: "clunky big blocks and fonts"; "white box with just yellow layer")
+
+Removed from the guide and the snow page. Use the site's original components instead:
+
+| Retired | Use instead (source) |
+|---|---|
+| Boxed FAQ rows with square yellow +/x toggles, 17px question text | Site FAQ grid `GlcFaqDetailsGrid` (homepage `#home-faq`): one thin-line panel, yellow left edge, small chevrons |
+| White cards on a yellow offset plate (`glc-plate`), solid yellow cards | Homepage card: 1px `--g200` line, `bg-white/90`, soft shadow, lift 4px + yellow/45 border + photo zoom on hover (X11 now "soft shadow") |
+| 56px section headings with the yellow highlighter bar | Site section head: yellow spine, `.eyebrow`, Oswald 30/36px bold caps; yellow last line only on dark bands |
+| Solid charcoal / cream form panels with a yellow top bar | Frosted glass panel (GLHero), glass inputs, `.eyebrow` labels |
+| Dark CTA slab strips inside light sections | Light `panel-machined` row with a yellow button |

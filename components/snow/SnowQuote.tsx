@@ -66,7 +66,8 @@ export function SnowQuote() {
           </p>
         </div>
         <aside className="min-w-0 lg:col-span-5">
-          <div className="border-t-4 border-[color:var(--y)] bg-[color:var(--brand-canvas)] p-5 shadow-[0_24px_64px_rgb(0_0_0/0.35)] sm:p-8">
+          <div className="border border-white/10 bg-[rgb(10_12_11/0.45)] p-5 shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-7">
+            <p className="eyebrow mb-4 text-[color:var(--y)]">Free quote</p>
             <SnowQuoteForm />
           </div>
         </aside>

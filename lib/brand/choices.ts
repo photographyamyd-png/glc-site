@@ -161,7 +161,8 @@ export const BRAND_CHOICES: BrandChoice[] = [
     conflict: "Light cards use a thin border (guide), a soft shadow (homepage) or a yellow offset plate (snow #3).",
     attr: "glc-card",
     status: "approved",
-    proposed: "border",
+    /* Amended Dec 10 (Amy): the homepage card, thin line plus soft shadow, lift and yellow border on hover. */
+    proposed: "shadow",
     options: [
       { id: "border", label: "Thin border", usedOn: "Snow coverage, this guide", attr: "border" },
       { id: "shadow", label: "Soft shadow", usedOn: "Homepage service cards", attr: "shadow" },

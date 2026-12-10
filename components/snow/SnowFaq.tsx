@@ -2,9 +2,9 @@ import { GlcStackLines } from "@/components/design-library/GlcLayers";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
-import { SnowFaqAccordion } from "@/components/snow/SnowFaqAccordion";
+import { GlcFaqDetailsGrid } from "@/components/faq/GlcFaqDetailsGrid";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
-import { snowBtn, snowContainer, snowSpace } from "@/components/snow/snow-ui";
+import { snowBtn, snowContainer } from "@/components/snow/snow-ui";
 
 export function SnowFaq() {
   return (
@@ -18,26 +18,22 @@ export function SnowFaq() {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgb(242_183_5/0.18),transparent_55%)]" aria-hidden />
       <ClaudeLogicWatermark placement="bottom-left" mode="default" className="-z-10 opacity-[0.12]" />
       <GlcStackLines tone="light" className="-z-10 -right-24 top-16 rotate-[12deg] hidden opacity-70 lg:block" />
-      <div className={`${snowContainer} grid gap-10 lg:grid-cols-12 lg:gap-14`}>
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-[calc(var(--header)+88px)]">
-            <SnowSectionHead
-              id="snow-faq-h2"
-              tone="light"
-              eyebrow={SNOW.faq.eyebrow}
-              line1={SNOW.faq.headingLine1}
-              line2={SNOW.faq.headingLine2}
-            />
-            <div className={`${snowSpace.headToContent} hidden lg:block`}>
-              <Link href="#quote" className={snowBtn.primaryMd}>
-                {SNOW.pageNavCta.label}
-              </Link>
-            </div>
-          </div>
+      <div className={snowContainer}>
+        <SnowSectionHead
+          id="snow-faq-h2"
+          tone="light"
+          eyebrow={SNOW.faq.eyebrow}
+          line1={SNOW.faq.headingLine1}
+          line2={SNOW.faq.headingLine2}
+        />
+        {/* The site's FAQ grid (homepage F1), not a custom accordion. */}
+        <div className="mt-8 sm:mt-10">
+          <GlcFaqDetailsGrid items={SNOW.faq.items} groupName="snow-faq" tone="light" className="w-full" />
         </div>
-
-        <div className="lg:col-span-7">
-          <SnowFaqAccordion items={SNOW.faq.items} name="snow-faq" />
+        <div className="mx-auto mt-8 flex max-w-[52rem] justify-start">
+          <Link href="#quote" className={snowBtn.primaryMd}>
+            {SNOW.pageNavCta.label}
+          </Link>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { snowBtn } from "@/components/snow/snow-ui";
 const PROPERTY_TYPES = ["Plaza", "Industrial", "Office", "Multi-unit", "Other"] as const;
 
 const inputClass =
-  "mt-2 w-full min-h-[52px] border-2 border-[color:var(--g200)] bg-[color:var(--w)] px-3 py-2 font-sans text-base text-[color:var(--ink-deep)] outline-none focus:border-[color:var(--ink-deep)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
+  "mt-2 w-full min-h-12 border border-white/16 bg-[rgb(10_12_11/0.5)] px-3 py-2 font-sans text-base text-white placeholder:text-white/40 outline-none transition focus:border-[color:var(--y)]/80 [&>option]:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
 
 export function SnowQuoteForm() {
   const reactId = useId();
@@ -61,7 +61,7 @@ export function SnowQuoteForm() {
 
   if (status === "success") {
     return (
-      <p className="font-sans text-base text-[color:var(--ink-deep)]" role="status" aria-live="polite">
+      <p className="font-sans text-base text-white" role="status" aria-live="polite">
         {SNOW.finalCta.success}
       </p>
     );
@@ -82,7 +82,7 @@ export function SnowQuoteForm() {
       />
 
       <div>
-        <label htmlFor={`${baseId}-name`} className="font-sans text-sm font-semibold text-[color:var(--ink-deep)]">
+        <label htmlFor={`${baseId}-name`} className="eyebrow text-white">
           Name
         </label>
         <input
@@ -98,8 +98,8 @@ export function SnowQuoteForm() {
       </div>
 
       <div>
-        <label htmlFor={`${baseId}-phone`} className="font-sans text-sm font-semibold text-[color:var(--ink-deep)]">
-          Phone <span className="font-normal text-[color:var(--ink-muted)]">(optional)</span>
+        <label htmlFor={`${baseId}-phone`} className="eyebrow text-white">
+          Phone <span className="normal-case tracking-normal text-white/60">(optional)</span>
         </label>
         <input
           id={`${baseId}-phone`}
@@ -114,7 +114,7 @@ export function SnowQuoteForm() {
       </div>
 
       <div>
-        <label htmlFor={`${baseId}-address`} className="font-sans text-sm font-semibold text-[color:var(--ink-deep)]">
+        <label htmlFor={`${baseId}-address`} className="eyebrow text-white">
           Property address
         </label>
         <input
@@ -130,7 +130,7 @@ export function SnowQuoteForm() {
       </div>
 
       <div>
-        <label htmlFor={`${baseId}-type`} className="font-sans text-sm font-semibold text-[color:var(--ink-deep)]">
+        <label htmlFor={`${baseId}-type`} className="eyebrow text-white">
           Property type
         </label>
         <select
@@ -150,7 +150,7 @@ export function SnowQuoteForm() {
       </div>
 
       {status === "error" ? (
-        <p className="font-sans text-sm text-[color:var(--ink-deep)]" role="status" aria-live="polite">
+        <p className="font-sans text-sm text-white" role="status" aria-live="polite">
           {SNOW.finalCta.error}
         </p>
       ) : null}

@@ -1405,21 +1405,12 @@ details.foundations-hub-details[open] {
 .glc-rail-left { border-left: 4px solid var(--glc-yellow); }
 
 /* Yellow offset plate: max two per page (hero action panel + one featured photo). */
+/* Retired Dec 10 (Amy): the yellow offset plate. Featured photos now use the site's soft frame. */
 .glc-plate {
   position: relative;
   isolation: isolate;
-  padding: 0 14px 14px 0;
-}
-.glc-plate::before {
-  content: "";
-  position: absolute;
-  inset: 14px 0 0 14px;
-  z-index: -1;
-  background: var(--glc-yellow);
-}
-@media (min-width: 640px) {
-  .glc-plate { padding: 0 18px 18px 0; }
-  .glc-plate::before { inset: 18px 0 0 18px; }
+  border: 1px solid var(--g200, #e5e5e5);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
 }
 
 /* Chips */

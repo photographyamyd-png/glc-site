@@ -614,7 +614,7 @@ export default function BrandGuidePage() {
         <Specimen code="I3" title="Video frame (CTV style)" token="VideoFrame · one 1px frame · plain title + date · red CTV bar kept" source="Homepage and service videos; CTV segment (snow page) is today's only press piece" newTone="light">
           {(t) => <VideoFrame t={t} />}
         </Specimen>
-        <Specimen code="I4" title="Image on yellow offset plate" token="glc-plate (max two per page: hero action panel + one featured photo)" source="Featured photos on any page (max two plates)">
+        <Specimen code="I4" title="Featured photo (soft frame)" token="glc-plate · 1px line + soft shadow · yellow offset plate retired Dec 10" source="Featured photos on any page">
           {() => <PlateImage img={IMG.proof} />}
         </Specimen>
         <Specimen code="I5" title="Chips and badges" token="glc-chip --ink | --yellow | --outline · 12px condensed caps" source="Service card badges, CTV 'Media' chip">

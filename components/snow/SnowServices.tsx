@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
-import { snowBtn, snowContainer, snowH3Base, snowSpace, snowText } from "@/components/snow/snow-ui";
+import { snowBtn, snowContainer, snowSpace } from "@/components/snow/snow-ui";
 import { SNOW_HUB_PAGE_IMAGES, type SnowHubRaster } from "@/lib/site/snow-removal-media";
 
 const SERVICE_IMAGES: Record<(typeof SNOW.services.items)[number]["image"], SnowHubRaster> =
@@ -18,33 +18,35 @@ function ServiceCard({ item }: { item: (typeof SNOW.services.items)[number] }) {
   const media = SERVICE_IMAGES[item.image];
 
   return (
-    <li className="group relative sm:pb-2 sm:pr-2">
-      <div className="absolute bottom-0 left-2 right-0 top-2 hidden bg-[color:var(--y)] sm:block" aria-hidden />
-      <article className="relative grid h-full grid-cols-[104px_1fr] border border-[color:var(--ink-deep)]/15 bg-white transition-transform duration-200 ease-[var(--ease)] sm:flex sm:flex-col sm:group-hover:-translate-x-1 sm:group-hover:-translate-y-1 motion-reduce:transform-none">
-        <div className="relative min-h-[120px] overflow-hidden bg-[color:var(--ink-deep)] sm:aspect-[16/10] sm:min-h-0">
+    <li className="group relative">
+      <article className="relative grid h-full grid-cols-[104px_1fr] overflow-hidden border border-[color:var(--g200)] bg-white/90 shadow-[0_8px_24px_rgb(0_0_0/0.06)] transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 group-hover:border-[color:var(--y)]/45 group-hover:shadow-[0_14px_36px_rgb(0_0_0/0.1)] sm:flex sm:flex-col motion-reduce:transform-none">
+        <div className="relative min-h-[120px] overflow-hidden sm:aspect-[16/10] sm:min-h-0">
           <Image
             src={media.src}
             alt={media.alt}
             fill
-            className="object-cover transition-transform duration-500 ease-[var(--ease)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
+            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 104px"
           />
-          <span className="absolute left-0 top-0 hidden bg-[color:var(--ink-deep)] px-3 py-2 font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] sm:block">
+          <span className="eyebrow absolute left-3 top-3 hidden border border-white/15 bg-[rgb(10_12_11/0.5)] px-2.5 py-1 text-white backdrop-blur-sm sm:inline-block">
             {item.badge}
           </span>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col border-l-4 border-[color:var(--y)] px-4 py-4 sm:border-l-0 sm:border-t-4 sm:px-6 sm:py-5">
-          <h3 className={`${snowH3Base} text-[color:var(--ink-deep)]`}>
+        <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+          <h3 className="font-serif text-base font-bold uppercase leading-snug tracking-[0.04em] text-ink sm:text-lg">
             <Link
               href={SNOW.sectionCta.href}
-              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-[3px] focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--ink-deep)]"
+              className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-[color:var(--y)]"
             >
               {item.title}
               <span className="sr-only">: get a quote</span>
             </Link>
           </h3>
-          <p className={`${snowSpace.titleToText} ${snowText} text-[color:var(--ink-deep)]`}>{item.support}</p>
+          <p className="mt-1.5 text-sm leading-relaxed text-[color:var(--text-600)] sm:text-[15px]">{item.support}</p>
+          <span className="eyebrow mt-3 inline-flex items-center gap-1 text-ink transition-transform duration-300 group-hover:translate-x-1 motion-reduce:group-hover:translate-x-0">
+            Get a quote <span className="text-[color:var(--y)]" aria-hidden>&rarr;</span>
+          </span>
         </div>
       </article>
     </li>
@@ -74,14 +76,14 @@ export function SnowServices() {
           lede={services.subheading}
         />
 
-        <ul className={`${snowSpace.headToContent} grid gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-8`}>
+        <ul className={`${snowSpace.headToContent} grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3`}>
           {services.items.map((item) => (
             <ServiceCard key={item.title} item={item} />
           ))}
         </ul>
 
-        <div className={`${snowSpace.contentToCta} flex flex-col gap-4 border-l-4 border-[color:var(--y)] bg-[color:var(--ink-deep)] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8`}>
-          <p className="font-serif text-lg font-bold uppercase leading-tight tracking-[0.02em] text-white sm:text-xl">
+        <div className={`${snowSpace.contentToCta} panel-machined flex flex-col gap-4 border border-[color:var(--g200)] bg-white/90 p-4 shadow-[0_8px_24px_rgb(0_0_0/0.06)] sm:flex-row sm:items-center sm:justify-between sm:px-6`}>
+          <p className="text-[15px] leading-relaxed text-ink">
             {SNOW.alsoServing}
           </p>
           <Link href={SNOW.sectionCta.href} className={`${snowBtn.primaryMd} shrink-0`}>
