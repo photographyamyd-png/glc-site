@@ -113,3 +113,39 @@ Boxed FAQ rows with square yellow toggles; yellow offset plate (`glc-plate`) and
 - 45 light/dark variant items unreviewed; "Copy my picks" list not yet received.
 - Then the rollout continues: homepage, other five services, about, contact (one page at a time, preview → approval → live).
 - Older: content/site.json still lists Midland/Innisfil/Wasaga; Smart About Salt status unknown; Barrie "Home base" tag unconfirmed.
+
+## BRAND GUIDE — current state (2026-12-10) — the single source of truth
+
+**Preview links (Vercel preview, not live):**
+- Brand guide (system + Choices panel): https://groundlevelcontractinglaunchmay6-2wefd8qwh.vercel.app/sandbox/design-library/brand/
+- Live-site inventory: https://groundlevelcontractinglaunchmay6-2wefd8qwh.vercel.app/sandbox/design-library/brand/live/
+- Sections guide (Amy's Keep/Fix/Drop picks shown on real sections; branch `claude/project-thread-7j97w4`, does NOT yet have Dec 10 amendments): https://groundlevelcontractinglaunchmay6-lhk9teq40.vercel.app/sandbox/design-library/brand/sections/
+- Section review sheet (Amy's picks): https://claude.ai/artifact/7v5L8PEkU8aTTCuxDiasUw
+- Copy of the written guide in project files: /mnt/project-files/brand-guide/BRAND-GUIDE.md (snapshot of the repo file below, Dec 10).
+
+**Where it lives (branch `seo/snow-hub-local`):**
+- Written guide: `docs/brand/BRAND-GUIDE.md` (X1–X18 table, R content rules, Dec 10 amendment, Retired table).
+- Choices X1–X18: `lib/brand/choices.ts`. Content rules R1–R13: `lib/brand/content-rules.ts`. Palette/tokens list: `lib/brand/glc-brand.ts`. Variant review: `lib/brand/review.ts`.
+- Guide components: `components/brand/*` (cards, forms, interactive, sections, primitives, misc, video-frame). Pages: `app/sandbox/design-library/brand/` (+ `/live`).
+- CSS tokens: `app/globals.css` (`--glc-*`, `.glc-glass`, `.glc-plate`, `.glc-band-*`, `.glc-h1/h2`).
+- Section picks: `lib/brand/section-review.ts` (on `claude/project-thread-7j97w4`).
+- Agent rulebook `.cursor/rules/design-system.mdc` — still OUT OF DATE (names Source Sans/Barlow; lacks Dec 10 amendment).
+
+**Approved (Dec 9):** X1 Roboto body; X2 Roboto Condensed labels; X3 H1 700; X4 H2 48px; X5 yellow last line (dark bands); X6 plain eyebrow; X7 line-height 1.65; X8 button text 14px→ now 13px condensed; X10 square; X12 frosted glass dark; X13 80px section padding; X14 menu all caps one weight; X15 stats 44px; X16 hover lift 4px + photo zoom; X17 headings left with yellow spine; X18 rise+fade reveal. R rules: service page 8 sections, home 9, about/contact 3–5; 5 FAQs/page, answers <60 words; 6 cards/grid; 4 steps; card copy 20 words; ~900 words/service page; specs and long FAQs move to resources articles; R7, R8, R11, R13a–j approved.
+
+**Changed Dec 10 (Amy, from the snow page test):**
+- X9 buttons 56/48 → **48/44**, condensed `font-label` 13px, `cta-hero-fill` / `cta-outline-light`.
+- X11 light cards → **homepage soft card** (1px g200 line, bg-white/90, soft shadow, lift + yellow/45 border + photo zoom).
+- Dark panels/tiles = GLHero frosted glass only, **darkened**: panels rgb(10 12 11/.72), tiles/inputs/call buttons .70, cards on dark .62, hover .82 (`--glc-glass` = .72).
+- Stats = glass tiles (yellow Oswald number + `.eyebrow` label); coverage = outlined `.eyebrow` chips.
+- Section heads = yellow spine + eyebrow + Oswald 30/36px bold caps; yellow last line only on dark bands.
+- Backgrounds: GLC layers on dark bands (grain, glow, stack lines, L-mark, shard dividers); warm yellow wash + GLC mark + stack lines on light bands.
+- I1 FAQ = `GlcFaqDetailsGrid` (homepage). I4 = soft-frame photo.
+- **Retired:** boxed FAQ rows with square yellow toggles; yellow offset plate + solid yellow cards; 56px headings with highlighter bar; solid charcoal/cream panels with yellow top bar; dark CTA slabs inside light sections.
+- **Principle (Amy):** reuse the site's ORIGINAL components (homepage, excavation hero, glc-dna kit), never rebuild simplified copies. Reference look: live excavation hero.
+
+**Still unapproved / to do:**
+- Amy's sign-off on the amended guide as a whole.
+- 45 light/dark new-variant items (Approve/Reject in the Choices panel; "Copy my picks" list not received).
+- Port Dec 10 amendments to the sections guide branch and to `.cursor/rules/design-system.mdc`.
+- Then make the guide picks the defaults in globals.css and roll out page by page (snow → home → other five services → about, contact), preview → approval → live each time.
