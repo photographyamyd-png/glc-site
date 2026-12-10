@@ -54,7 +54,7 @@ export function WhyChooseGlassBand({
             {cards.map((c) => (
               <li
                 key={c.title}
-                className="border border-white/20 bg-white/[0.06] px-[26px] py-[30px] text-center backdrop-blur-[8px] transition-[border-color,transform] duration-200 [clip-path:polygon(0_0,calc(100%-22px)_0,100%_22px,100%_100%,22px_100%,0_calc(100%-22px))] hover:-translate-y-[3px] hover:border-[color:var(--y)] motion-reduce:hover:translate-y-0"
+                className="border border-white/20 bg-white/[0.06] px-[26px] py-[30px] text-center backdrop-blur-[8px] transition-[border-color,transform] duration-200 hover:-translate-y-[3px] hover:border-[color:var(--y)] motion-reduce:hover:translate-y-0"
               >
                 <GlcLineIcon name={c.icon} className="mx-auto mb-3.5 size-12 text-[color:var(--y)]" />
                 <h3 className="font-sans text-[19px] font-bold leading-tight">{c.title}</h3>

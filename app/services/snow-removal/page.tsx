@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SNOW_META } from "@/app/services/snow-removal/snow-content";
 import { CtvProof } from "@/components/snow/CtvProof";
 import { MobileCallBar } from "@/components/snow/MobileCallBar";
 import { SnowAreas } from "@/components/snow/SnowAreas";
@@ -9,7 +8,9 @@ import { SnowQuote } from "@/components/snow/SnowQuote";
 import { SnowPageNav } from "@/components/snow/SnowPageNav";
 import { SnowSchema } from "@/components/snow/SnowSchema";
 import { SnowServices } from "@/components/snow/SnowServices";
-import { SnowSteps } from "@/components/snow/SnowSteps";
+import { SNOW, SNOW_META } from "@/app/services/snow-removal/snow-content";
+import { GlcShard } from "@/components/design-library/GlcLayers";
+import { ProcessConnectedBand } from "@/components/design-library/ProcessConnectedBand";
 import { buildPageMetadata } from "@/lib/site/metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: SNOW_META.title,
@@ -47,8 +48,17 @@ export default function SnowRemovalPage() {
         <SnowHero />
         <SnowPageNav />
         <SnowServices />
-        <SnowSteps />
+        <div id="process" className="scroll-mt-2 lg:scroll-mt-[72px]">
+          <ProcessConnectedBand
+            id="snow-steps-h2"
+            eyebrow={SNOW.steps.eyebrow}
+            titleLead={SNOW.steps.headingLine1}
+            titleAccent={SNOW.steps.headingLine2}
+            steps={SNOW.steps.items.map((s, i) => ({ ...s, icon: (["walk", "doc", "truck", "camera"] as const)[i] }))}
+          />
+        </div>
         <SnowAreas />
+        <GlcShard className="relative z-[2] -mb-px bg-[color:var(--canvas,#fafafa)]" />
         <CtvProof />
         <SnowFaq />
         <SnowQuote />

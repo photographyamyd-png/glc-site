@@ -3,7 +3,8 @@ import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { CtvVideo } from "@/components/snow/CtvVideo";
 import { SnowSectionHead } from "@/components/snow/SnowSectionHead";
 import { snowBtn, snowContainer, snowSpace, snowText } from "@/components/snow/snow-ui";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
+import { GlcGlow, GlcGrain, GlcMark, GlcStackLines } from "@/components/design-library/GlcLayers";
+import { GlcLineIcon } from "@/components/design-library/GlcLineIcon";
 import { ctvSnowFeature } from "@/lib/site/ctv-snow-feature";
 
 /**
@@ -24,7 +25,10 @@ export function CtvProof() {
         className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(165deg,rgb(242_183_5/0.12),transparent_50%)]"
         aria-hidden
       />
-      <ClaudeLogicWatermark placement="center-right" mode="on-dark" className="opacity-[0.1]" />
+      <GlcGrain className="z-0" />
+      <GlcGlow className="z-0" at="80% 20%" />
+      <GlcMark placement="bottom-left" className="z-0" />
+      <GlcStackLines className="-right-20 top-16 z-0 rotate-12 opacity-50" />
 
       <div className={`${snowContainer} grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14`}>
         {/* Media card */}
@@ -66,6 +70,22 @@ export function CtvProof() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* "Why choose Ground Level" glass cards (design library), square corners per the brand rules. */}
+      <div className={`${snowContainer} pt-0!`}>
+        <ul className="grid gap-5 md:grid-cols-3">
+          {SNOW.sites.points.map((p, i) => (
+            <li
+              key={p.title}
+              className="relative border border-white/20 bg-white/[0.06] px-6 py-7 backdrop-blur-[8px] transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-[color:var(--y)] motion-reduce:hover:translate-y-0"
+            >
+              <GlcLineIcon name={(["camera", "clock", "flake"] as const)[i]} className="mb-3.5 size-11 text-[color:var(--y)]" />
+              <h3 className="font-sans text-[19px] font-bold leading-tight text-white">{p.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/80">{p.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

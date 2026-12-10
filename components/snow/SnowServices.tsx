@@ -1,3 +1,5 @@
+import { GlcStackLines } from "@/components/design-library/GlcLayers";
+import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import Image from "next/image";
 import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
@@ -54,9 +56,14 @@ export function SnowServices() {
   return (
     <section
       id="services"
-      className="section-major snow-band band-light relative scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
+      className="section-major snow-band band-light relative isolate scroll-mt-2 overflow-hidden lg:scroll-mt-[72px]"
       aria-labelledby="snow-services-h2"
     >
+      {/* Light-band layers, as on the live service pages: warm yellow wash, GLC mark, stack lines. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(242_183_5/0.12),rgb(255_255_255/0)_42%)]" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_15%_0%,rgb(242_183_5/0.18),transparent_55%)]" aria-hidden />
+      <ClaudeLogicWatermark placement="top-right" mode="default" className="-z-10 opacity-[0.12]" />
+      <GlcStackLines tone="light" className="-z-10 -left-24 top-24 -rotate-[14deg] hidden opacity-70 lg:block" />
       <div className={snowContainer}>
         <SnowSectionHead
           id="snow-services-h2"

@@ -145,15 +145,15 @@ export const SNOW = {
     points: [
       {
         title: "On camera, every visit",
-        text: "Every truck and machine in our fleet carries cameras. Each visit is recorded on video as well as GPS-logged, so you have a record if a claim ever comes up.",
+        text: "Every truck and machine carries cameras. Each visit is on video and GPS-logged, so you have a record if a claim comes up.",
       },
       {
         title: "Out ahead of the storm",
-        text: "Our crews head out early, ahead of the storm, so lots and entrances are being treated before traffic arrives.",
+        text: "Crews head out early, so lots and entrances are treated before traffic arrives.",
       },
       {
         title: "Ice maintenance, not just snow checks",
-        text: "Slip-and-fall prevention keeps going whenever temperatures drop: ice checks, salting and refreeze treatment between snowfalls.",
+        text: "Ice checks, salting and refreeze treatment between snowfalls, whenever temperatures drop.",
       },
     ],
     cta: "Get a free quote",

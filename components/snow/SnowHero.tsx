@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowCallButtons } from "@/components/snow/SnowCallNow";
 import { snowBtn } from "@/components/snow/snow-ui";
-import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
+import { GlcGlow, GlcGrain, GlcMark, GlcShard, GlcStackLines } from "@/components/design-library/GlcLayers";
 import { ThreeActHeadline } from "@/components/ui/ThreeActHeadline";
 import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
@@ -44,9 +44,13 @@ export function SnowHero() {
           aria-hidden
         />
       </div>
-      <ClaudeLogicWatermark placement="bottom-right" className="z-0" />
+      <GlcGrain className="z-0" />
+      <GlcGlow className="z-0" />
+      <GlcStackLines className="-left-[60px] top-[120px] z-0 -rotate-[14deg] opacity-50" />
+      <GlcMark placement="bottom-right" className="z-0" />
+      <GlcShard className="absolute inset-x-0 bottom-0 z-[5]" />
 
-      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-14 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-20 lg:pt-[calc(var(--site-header-offset)+4rem)]">
+      <div className="relative z-10 mx-auto w-full max-w-[min(100%,var(--max-bleed))] px-5 pb-24 pt-[calc(var(--site-header-offset)+2rem)] sm:px-10 lg:px-20 lg:pb-32 lg:pt-[calc(var(--site-header-offset)+4rem)]">
         <div className="mx-auto grid max-w-[var(--max)] gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Problem -> answer */}
           <div className="snow-hero-copy min-w-0 lg:col-span-7">
