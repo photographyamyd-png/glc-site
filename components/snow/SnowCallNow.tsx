@@ -8,7 +8,7 @@ export function SnowCallButtons({ className = "" }: { className?: string }) {
     <div className={`grid gap-3 sm:grid-cols-2 ${className}`}>
       {[terry, ramon].map((p) => (
         <a key={p.tel} href={`tel:${p.tel}`} className={snowBtn.callLg}>
-          <span className="text-xs font-semibold uppercase tracking-[0.12em]">Call {p.name}</span>
+          <span className="text-sm font-semibold uppercase tracking-[0.12em]">Call {p.name}</span>
           <span className="mt-0.5 text-base font-semibold">{p.display}</span>
         </a>
       ))}
@@ -18,14 +18,14 @@ export function SnowCallButtons({ className = "" }: { className?: string }) {
 
 const linkClass = {
   outline:
-    "cta-outline-light inline-flex min-h-[44px] min-w-0 w-full items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] sm:w-auto",
-  fill: "cta-hero-fill inline-flex min-h-[44px] min-w-0 w-full items-center justify-center px-5 py-3 text-center text-xs font-semibold uppercase tracking-[0.12em] sm:w-auto",
-  bar: "inline-flex min-h-14 min-w-0 items-center justify-center bg-[color:var(--y)] px-2 text-center font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] hover:bg-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]",
+    "cta-outline-light inline-flex min-h-[44px] min-w-0 w-full items-center justify-center px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] sm:w-auto",
+  fill: "cta-hero-fill inline-flex min-h-[44px] min-w-0 w-full items-center justify-center px-5 py-3 text-center text-sm font-semibold uppercase tracking-[0.12em] sm:w-auto",
+  bar: "inline-flex min-h-14 min-w-0 items-center justify-center bg-[color:var(--y)] px-2 text-center font-label text-sm font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] hover:bg-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]",
 } as const;
 
 /** Matches header: charcoal field, yellow type — offsets Terry’s yellow button. */
 const barRamon =
-  "inline-flex min-h-14 min-w-0 items-center justify-center bg-[color:var(--charcoal-deep)] px-2 text-center font-label text-[11px] font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--ink-deep)] hover:text-[color:var(--y)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
+  "inline-flex min-h-14 min-w-0 items-center justify-center bg-[color:var(--charcoal-deep)] px-2 text-center font-label text-sm font-semibold uppercase tracking-[0.12em] text-[color:var(--y)] hover:bg-[color:var(--ink-deep)] hover:text-[color:var(--y)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
 
 export function SnowCallNow({
   tone = "outline",

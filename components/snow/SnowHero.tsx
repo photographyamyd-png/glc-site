@@ -3,10 +3,9 @@ import Link from "next/link";
 import { SNOW } from "@/app/services/snow-removal/snow-content";
 import { SnowCallButtons } from "@/components/snow/SnowCallNow";
 import { snowBtn } from "@/components/snow/snow-ui";
-import { BackgroundLoopVideo } from "@/components/ui/BackgroundLoopVideo";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ThreeActHeadline } from "@/components/ui/ThreeActHeadline";
-import { SNOW_HUB_HERO_LOOP_VIDEO, SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
+import { SNOW_HUB_PAGE_IMAGES } from "@/lib/site/snow-removal-media";
 
 /**
  * Snow hub hero: the original field-footage loop behind a CTA-first layout.
@@ -25,22 +24,8 @@ export function SnowHero() {
       className="hero-stage band-dark-field relative isolate overflow-hidden"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        {SNOW_HUB_HERO_LOOP_VIDEO ? (
-          <BackgroundLoopVideo
-            src={SNOW_HUB_HERO_LOOP_VIDEO.src}
-            posterSrc={poster.src}
-            posterAlt={poster.alt}
-            ariaLabel={poster.alt}
-            decorative={false}
-            priority
-            preload="none"
-            deferVideoMount
-            showOverlay
-            posterSizes="100vw"
-            imageClassName="object-cover object-center"
-          />
-        ) : (
-          <Image
+        {/* Amy (2026-12-10): truck photo hero, no video. */}
+        <Image
             src={poster.src}
             alt={poster.alt}
             fill
@@ -49,7 +34,6 @@ export function SnowHero() {
             sizes="100vw"
             className="hero-bg-image object-cover object-[60%_center]"
           />
-        )}
         {/* Left-weighted scrim so the copy always reads over moving footage. */}
         <div
           className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_12_11/0.72)_0%,rgb(10_12_11/0.5)_45%,rgb(10_12_11/0.9)_100%)] lg:bg-[linear-gradient(90deg,rgb(10_12_11/0.9)_0%,rgb(10_12_11/0.55)_45%,rgb(10_12_11/0.05)_100%)]"

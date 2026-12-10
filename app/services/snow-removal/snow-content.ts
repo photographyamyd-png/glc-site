@@ -42,7 +42,7 @@ export const SNOW = {
     h1Line2: "snow removal",
     h1Line3: "in Barrie & Orillia",
     problem: "Contractor didn't show up in the last storm?",
-    sub: "We plow, salt and haul for utility and infrastructure sites, national-brand locations, plazas and offices in Barrie and Orillia. 24/7 dispatch at your trigger depth, and every visit GPS-logged and recorded on camera.",
+    sub: "We plow, salt and haul for utility sites, national-brand locations, plazas and offices. 24/7 dispatch, and every visit GPS-logged and on camera.",
     ctaPanelTitle: "Book winter coverage before the next storm",
     ctaPanelCallLead: "Rather talk now? The owners pick up.",
     primaryCta: "Get a free quote",
@@ -67,8 +67,8 @@ export const SNOW = {
     heading: "When Barrie needed winter answers, CTV called us",
     headingLine1: "When Barrie needed winter answers",
     headingLine2: "CTV called us",
-    body: "In January 2026, CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving. They did not call a driveway plow. They called a commercial snow removal crew. If you manage a plaza, warehouse or office lot in Barrie or Orillia, book now. Capacity goes to the properties that call first.",
-    supporting: "Lots that wait are already late.",
+    body: "In January 2026, CTV News Barrie put Ground Level Contracting on camera to talk road salt, ice control and what it takes to keep Simcoe County moving. They did not call a driveway plow. They called a commercial snow removal crew.",
+    supporting: "Fully insured. WSIB compliant. On camera every visit.",
     date: "Jan 8, 2026",
     articleUrl:
       "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/",
@@ -81,7 +81,7 @@ export const SNOW = {
     heading: "What we plow, salt and haul in Barrie and Orillia",
     headingLine1: "What we plow, salt and haul",
     headingLine2: "in Barrie and Orillia",
-    subheading: "Six ways we keep your property open, all winter.",
+    subheading: "For utility sites, national-brand locations, plazas and offices that have to stay open.",
     items: [
       {
         badge: "Before your first shift",
@@ -93,7 +93,7 @@ export const SNOW = {
         badge: "Proactive ice control",
         title: "Salted, sanded, safe",
         support:
-          "Pre-storm anti-icing, salting and sanding, plus ice checks and refreeze treatment whenever temperatures drop, not only after it snows.",
+          "Pre-storm anti-icing, salting and sanding, plus ice checks whenever temperatures drop.",
         image: "salt",
       },
       {
@@ -104,8 +104,8 @@ export const SNOW = {
       },
       {
         badge: "Storms don't wait",
-        title: "2 a.m. storm? We're already moving",
-        support: "24/7 dispatch at your trigger depth, automatically. No call required, no waiting for daylight.",
+        title: "Out ahead of the storm",
+        support: "Crews head out early, before traffic arrives. 24/7 dispatch at your trigger depth, day or night.",
         image: "emergency",
       },
       {
@@ -128,7 +128,6 @@ export const SNOW = {
 
   /** In-page jump links under the hero (site header nav points at homepage anchors). */
   pageNav: [
-    { label: "Who we serve", href: "#sites" },
     { label: "Services", href: "#services" },
     { label: "How it works", href: "#process" },
     { label: "Service area", href: "#coverage" },
@@ -178,7 +177,7 @@ export const SNOW = {
       },
       {
         title: "Written plan and price",
-        text: "Trigger depth (typically 2.5 to 5 cm), response time and what is included, in writing. Seasonal, per-event or hybrid.",
+        text: "Your trigger depth and what is included, in writing. Seasonal, per-event or hybrid.",
       },
       {
         title: "We roll at your trigger, 24/7",
@@ -186,7 +185,7 @@ export const SNOW = {
       },
       {
         title: "You get proof",
-        text: "GPS-logged arrival and finish times plus camera footage from the equipment on every visit. Send it to your insurer or your tenants.",
+        text: "GPS-logged times and camera footage from every visit, ready for your insurer or tenants.",
       },
     ],
     cta: "Book your free site walk",
@@ -197,8 +196,8 @@ export const SNOW = {
     heading: "Snow removal in Barrie, Orillia and Simcoe County",
     headingLine1: "Snow removal in Barrie, Orillia",
     headingLine2: "and Simcoe County",
-    lede: "We provide commercial parking lot snow removal in Barrie and snow removal in Orillia — parking lot snow plowing, ice control and snow hauling for plazas, warehouses, offices and industrial yards.",
-    body: "We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing. Snow and ice management also covers the rest of Simcoe County.",
+    lede: "Commercial parking lot plowing, ice control and snow hauling for plazas, warehouses, offices and industrial yards in Barrie and Orillia.",
+    body: "Commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing.",
     barrie:
       "In Barrie we plow and salt plazas, offices and industrial parks from the Bayfield and Dunlop corridors to Mapleview and the Highway 400 business parks.",
     orillia:
@@ -234,36 +233,24 @@ export const SNOW = {
     headingLine2: "for Barrie and Orillia",
     items: [
       {
-        q: "How much does commercial snow removal cost in Barrie, Orillia and Simcoe County?",
-        a: "It depends on your lot size, how often you need service, whether you want ice control and hauling, and the contract type. We walk your site for free and send a written price before the first storm, so you know your number up front.",
-      },
-      {
-        q: "How fast do you respond to a snowfall or ice storm?",
-        a: "Dispatch runs 24/7. Standard accounts are cleared by your agreed opening time. Priority accounts get an on-site response window written into the contract.",
+        q: "How much does commercial snow removal cost in Barrie and Orillia?",
+        a: "It depends on lot size, how often you need service, ice control, hauling and the contract type. We walk your site for free and send a written price before the first storm, so you know your number up front.",
       },
       {
         q: "Do you salt and sand parking lots?",
-        a: "Yes. We pre-treat before a storm when the forecast calls for it, salt and sand for freeze-thaw, and come back for refreeze. The goal is a safe lot with the right amount of salt, not the most.",
+        a: "Yes. We pre-treat when the forecast calls for it, salt and sand for freeze-thaw, and check for ice whenever temperatures drop. The goal is a safe lot with the right amount of salt, not the most.",
       },
       {
         q: "Can you haul snow off my property?",
-        a: "Yes. When piles start taking over your stalls, we load them and haul them off site. Hauling is usually billed per event, and we can build it into a seasonal or hybrid contract.",
-      },
-      {
-        q: "What kinds of properties do you plow?",
-        a: "Plazas, warehouses and industrial yards, office buildings, multi-unit lots and medical sites. We run commercial-only routes, so our trucks are never tied up on driveways when your lot needs clearing.",
+        a: "Yes. When piles start taking over your stalls, we load them and haul them off site. Hauling is usually billed per event, or built into a seasonal or hybrid contract.",
       },
       {
         q: "How do I prove you were on site?",
-        a: "Every visit is GPS-logged with arrival and finish times, and every piece of our equipment carries cameras, so the work is recorded on video too. We send written confirmation you can pass to your insurer or your tenants.",
+        a: "Every visit is GPS-logged with arrival and finish times, and every piece of our equipment carries cameras. We send written confirmation you can pass to your insurer or tenants.",
       },
       {
-        q: "Are you insured?",
-        a: "Yes. We are fully insured with commercial liability coverage and our crews are WSIB compliant. We provide certificates when you sign.",
-      },
-      {
-        q: "What areas do you cover, and how do I get a quote?",
-        a: "We provide snow removal in Barrie and Orillia, plus snow and ice management across Simcoe County. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233, or send the form on this page. We will book a free site walk, then send a written quote.",
+        q: "Are you insured, and where do you work?",
+        a: "Yes. We are fully insured and our crews are WSIB compliant, with certificates when you sign. We serve Barrie, Orillia and Simcoe County. Call Terry at (705) 619-4902 or Ramon at (249) 989-2233 to book a free site walk.",
       },
     ],
   },

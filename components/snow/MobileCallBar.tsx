@@ -30,7 +30,7 @@ export function MobileCallBar() {
       <SnowCallNow tone="bar" showLabel={false} />
       <Link
         href="#quote"
-        className="inline-flex min-h-14 items-center justify-center bg-[color:var(--y)] px-2 font-label text-xs font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] hover:bg-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
+        className="inline-flex min-h-14 items-center justify-center bg-[color:var(--y)] px-2 font-label text-sm font-semibold uppercase tracking-[0.12em] text-[color:var(--ink-deep)] hover:bg-[color:var(--yellow-dark)] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]"
       >
         Quote
       </Link>
