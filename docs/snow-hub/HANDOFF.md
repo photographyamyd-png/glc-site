@@ -78,3 +78,38 @@ To bring back a section from an older version: `git show <commit>:components/sno
 - New group R (content and structure rules) is waiting for Amy's picks. It covers sections per page, FAQs per page, cards, words, CTA bands, technical-spec sections, if/then rules and page templates for every page type, plus a PASS/FAIL table per page. Data: `lib/brand/content-rules.ts`.
 - 45 new-variant items still need approve or reject.
 - On the live inventory page, the routes group is now U (it was R).
+
+---
+
+## CURRENT STATE (2026-12-10, end of thread "Snow page shortened") — start here
+
+**Latest preview (not live):** https://groundlevelcontractinglaunchmay6-2wefd8qwh.vercel.app/services/snow-removal/
+Branch `seo/snow-hub-local` (pushed). Never merge to main or publish without Amy's explicit OK. Push preview rounds without asking.
+
+### Decisions today (Amy)
+- Rejected the guide-built rebuild (SnowGuidePage, "flat and basic"; still on branch `claude/project-thread-7j97w4`, not live, not used).
+- Base = preview #11 (m6dtjbk8u), kept look, shortened: ~890 words, 5 FAQs (answers < 60 words).
+- Hero = truck photo (`SNOW_MEDIA.barrieSnow2`), no video, GLC layers (grain, glow, stack lines, L-mark, shard divider).
+- Sections (strict dark/light alternation): hero (D), services (L), process = `ProcessConnectedBand` (D), coverage (L), CTV + 3 glass "why us" cards (D), FAQ (L), quote (D). "Critical sites" section folded into hero/services/CTV cards.
+- Hero box, stat tiles, call buttons, coverage chips = the live excavation hero kit (`components/ground-level/GLHero.tsx`): frosted glass, `.eyebrow` labels, condensed buttons 48/44px.
+- Use the site's ORIGINAL components, never the snow-ui kit: FAQ = `GlcFaqDetailsGrid` (homepage F1); cards = homepage card (g200 line, soft shadow, lift + yellow border + photo zoom); section heads = yellow spine + eyebrow + Oswald 30/36px; quote form on glass.
+- Glass darkened: panels rgb(10 12 11/.72), tiles/inputs/call buttons .70, cards on dark .62, hover .82 (`--glc-glass`).
+- Banned copy removed: "2 a.m. storm", "lots that wait are already late", "record-breaking", trigger 2.5-5 cm, response-time promises.
+
+### Retired (removed from guide and page)
+Boxed FAQ rows with square yellow toggles; yellow offset plate (`glc-plate`) and solid yellow cards; 56px headings with yellow highlighter bar; solid charcoal/cream panels with yellow top bar; dark CTA slabs inside light sections. X9 now 48/44; X11 now "soft shadow".
+
+### Where the rules live
+- Written guide: `docs/brand/BRAND-GUIDE.md` (Dec 10 amendment + Retired table at the end).
+- Tokens: `app/globals.css` (`--glc-*`, `.glc-glass`, `.glc-plate` now a soft frame); choices `lib/brand/choices.ts`; palette `lib/brand/glc-brand.ts`.
+- Guide pages: `/sandbox/design-library/brand/` (I1 FAQ now uses GlcFaqDetailsGrid, I4 soft frame), sections guide on `claude/project-thread-7j97w4` (`/sandbox/design-library/brand/sections/`, picks in `lib/brand/section-review.ts`).
+- Snow page code: `app/services/snow-removal/page.tsx`, copy `snow-content.ts`, components `components/snow/*`, layers `components/design-library/*`.
+
+### Still open
+- Amy's review of the latest preview, then explicit OK before going live.
+- Services cards still use the #11 photo set; Barrie coverage panel and CTV video card kept from #11 (check Amy is happy).
+- Sections guide branch (`claude/project-thread-7j97w4`) does not yet carry today's amendments; merge or port them before the next page.
+- `.cursor/rules/design-system.mdc` not yet updated with the Dec 10 amendment.
+- 45 light/dark variant items unreviewed; "Copy my picks" list not yet received.
+- Then the rollout continues: homepage, other five services, about, contact (one page at a time, preview → approval → live).
+- Older: content/site.json still lists Midland/Innisfil/Wasaga; Smart About Salt status unknown; Barrie "Home base" tag unconfirmed.
