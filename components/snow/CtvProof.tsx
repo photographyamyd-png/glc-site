@@ -78,7 +78,7 @@ export function CtvProof() {
           {SNOW.sites.points.map((p, i) => (
             <li
               key={p.title}
-              className="relative border border-white/20 bg-white/[0.06] px-6 py-7 backdrop-blur-[8px] transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-[color:var(--y)] motion-reduce:hover:translate-y-0"
+              className="relative border border-white/20 bg-[rgb(10_12_11/0.62)] px-6 py-7 backdrop-blur-[8px] transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-[color:var(--y)] motion-reduce:hover:translate-y-0"
             >
               <GlcLineIcon name={(["camera", "clock", "flake"] as const)[i]} className="mb-3.5 size-11 text-[color:var(--y)]" />
               <h3 className="font-sans text-[19px] font-bold leading-tight text-white">{p.title}</h3>

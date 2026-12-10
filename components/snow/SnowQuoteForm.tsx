@@ -7,7 +7,7 @@ import { snowBtn } from "@/components/snow/snow-ui";
 const PROPERTY_TYPES = ["Plaza", "Industrial", "Office", "Multi-unit", "Other"] as const;
 
 const inputClass =
-  "mt-2 w-full min-h-12 border border-white/16 bg-[rgb(10_12_11/0.5)] px-3 py-2 font-sans text-base text-white placeholder:text-white/40 outline-none transition focus:border-[color:var(--y)]/80 [&>option]:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
+  "mt-2 w-full min-h-12 border border-white/16 bg-[rgb(10_12_11/0.7)] px-3 py-2 font-sans text-base text-white placeholder:text-white/40 outline-none transition focus:border-[color:var(--y)]/80 [&>option]:text-ink focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[color:var(--y)]";
 
 export function SnowQuoteForm() {
   const reactId = useId();

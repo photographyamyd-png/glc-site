@@ -75,7 +75,7 @@ export function SnowHero() {
           <div className="hero-cta-row min-w-0 lg:col-span-5">
             {/* Frosted glass panel, the site's hero style (GLHero): no solid slab, no offset plate. */}
             <div>
-              <div className="border border-white/10 bg-[rgb(10_12_11/0.45)] p-6 shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-7">
+              <div className="border border-white/10 bg-[rgb(10_12_11/0.72)] p-6 shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-7">
                 <p className="eyebrow text-[color:var(--y)]">Free site walk</p>
                 <p className="mt-2 font-serif text-2xl uppercase leading-tight tracking-[0.01em] text-white sm:text-[1.7rem]">
                   {hero.ctaPanelTitle}
@@ -102,7 +102,7 @@ export function SnowHero() {
         <div className="mx-auto mt-10 max-w-[var(--max)] lg:mt-12">
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {SNOW.stats.map((stat) => (
-              <li key={stat.value} className="border border-white/16 bg-[rgb(10_12_11/0.5)] p-4 backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.68)]">
+              <li key={stat.value} className="border border-white/16 bg-[rgb(10_12_11/0.7)] p-4 backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.82)]">
                 <p className="font-serif text-2xl text-[color:var(--y)] sm:text-[1.7rem]">{stat.value}</p>
                 <p className="mt-1 eyebrow text-white">{stat.label}</p>
               </li>

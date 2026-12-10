@@ -20,7 +20,7 @@ export const GLC_COLORS = [
   { name: "Canvas", token: "--glc-canvas", hex: "#FAFAFA", use: "Light band background." },
   { name: "White", token: "--glc-white", hex: "#FFFFFF", use: "Cards on light bands, text on dark bands, form fields." },
   { name: "Line", token: "--glc-line", hex: "rgb(30 28 26 / 0.12)", use: "1px card borders and seams on light." },
-  { name: "Glass", token: "--glc-glass", hex: "rgb(10 12 11 / 0.45)", use: "Glass panels on dark photo bands, with 12px blur and a 1px white/10 border." },
+  { name: "Glass", token: "--glc-glass", hex: "rgb(10 12 11 / 0.72)", use: "Glass panels on dark photo bands, with 12px blur and a 1px white/10 border. Darkened Dec 10 (Amy): panels 72%, tiles and cards 62-70%, hover 82%." },
 ] as const;
 
 export const GLC_FONTS = {

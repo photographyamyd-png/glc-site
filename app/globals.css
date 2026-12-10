@@ -1163,7 +1163,7 @@ details.foundations-hub-details[open] {
   --glc-white: #ffffff;
   --glc-line: rgb(30 28 26 / 0.12);
   --glc-muted-light: #57524c;
-  --glc-glass: rgb(10 12 11 / 0.45);
+  --glc-glass: rgb(10 12 11 / 0.72);
   --glc-font-display: var(--font-oswald), "Oswald", system-ui, sans-serif;
   --glc-font-body: "Roboto", system-ui, sans-serif;
   --glc-font-condensed: "Roboto Condensed", "Arial Narrow", system-ui, sans-serif;

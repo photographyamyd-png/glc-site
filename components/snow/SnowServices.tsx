@@ -28,7 +28,7 @@ function ServiceCard({ item }: { item: (typeof SNOW.services.items)[number] }) {
             className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] motion-reduce:group-hover:scale-100"
             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 104px"
           />
-          <span className="eyebrow absolute left-3 top-3 hidden border border-white/15 bg-[rgb(10_12_11/0.5)] px-2.5 py-1 text-white backdrop-blur-sm sm:inline-block">
+          <span className="eyebrow absolute left-3 top-3 hidden border border-white/15 bg-[rgb(10_12_11/0.7)] px-2.5 py-1 text-white backdrop-blur-sm sm:inline-block">
             {item.badge}
           </span>
         </div>

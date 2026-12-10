@@ -93,5 +93,5 @@ export const snowBtn = {
   primarySm: `cta-hero-fill ${btnBase} min-h-11 px-4 text-xs`,
   outlineMd: `cta-outline-light ${btnBase} min-h-11 px-6 text-[13px]`,
   /** Stacked "Call Terry / (705) 619-4902" call button on dark bands (56px). */
-  callLg: "flex min-h-12 flex-col items-center justify-center border border-white/16 bg-[rgb(10_12_11/0.5)] px-4 py-1.5 text-center leading-tight text-white backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.68)]",
+  callLg: "flex min-h-12 flex-col items-center justify-center border border-white/16 bg-[rgb(10_12_11/0.7)] px-4 py-1.5 text-center leading-tight text-white backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.82)]",
 } as const;

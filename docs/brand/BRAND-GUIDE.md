@@ -253,7 +253,7 @@ M1 dividers · M2 marquee / trust strip · M3 data table · M4 pull quote · M5 
 The snow hero action box looked "blocky and flat" beside the live excavation hero. Cause: the guide took the snow rebuild's own kit (56px buttons in body Roboto, a solid charcoal slab on a yellow offset plate) instead of the site's real hero kit. Rules now:
 
 - **Buttons:** `cta-hero-fill` / `cta-outline-light`, condensed label font (`font-label`), 13px, 48px in heroes and forms, 44px in sections.
-- **Dark panels and tiles:** frosted glass only (`bg rgb(10 12 11 / .45)`, `backdrop-blur`, 1px `white/10-16` border, yellow border on hover). No solid slabs, no yellow offset plates.
+- **Dark panels and tiles:** frosted glass only, darkened Dec 10 (Amy): panels `rgb(10 12 11 / .72)`, stat tiles, inputs and call buttons `/ .70`, cards on dark bands `/ .62`, hover `/ .82` (was `.45` and white 6%); `backdrop-blur`, 1px `white/10-16` border, yellow border on hover. No solid slabs, no yellow offset plates.
 - **Stats:** glass tiles, Oswald number in yellow, `.eyebrow` label (as GLHero).
 - **Coverage / tags:** outlined `.eyebrow` chips (`border white/15`, `bg white/6%`).
 - **Section backgrounds:** GLC layers (grain, glow, stack lines, L-mark, shard dividers) on dark bands; warm yellow wash + GLC mark + stack lines on light bands.
