@@ -13,7 +13,7 @@ export const ctvSnowFeature = {
   /** Authority bridge — primary H2 in cinema section. */
   authorityH2: "Recognized for Reliability: Ground Level in the News.",
   authoritySub:
-    "When record-breaking storms hit Simcoe County, CTV News turned to Ground Level Contracting for insight on industrial-scale response.",
+    "When major storms hit Simcoe County, CTV News turned to Ground Level Contracting for insight on industrial-scale response.",
   /** Alternate short sub for compact layouts. */
   authoritySubShort:
     "See why local news relies on our expertise during peak winter emergencies.",
@@ -26,7 +26,7 @@ export const ctvSnowFeature = {
   ctvArticleUrl:
     "https://www.ctvnews.ca/barrie/video/2026/01/08/municipalities-relying-on-the-same-resource-to-manage-winter-weather/",
   /** Kicker on the video poster (pre-play). */
-  posterKicker: "Record-breaking storm response",
+  posterKicker: "Major storm response",
   /** Shown on white media bar under the player. */
   asFeaturedOnLabel: "As Featured On CTV News.",
   /** Optional partner marks — add files under `public/` when assets exist; empty = CTV-only bar. */
