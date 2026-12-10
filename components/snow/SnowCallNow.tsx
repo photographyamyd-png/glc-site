@@ -8,8 +8,8 @@ export function SnowCallButtons({ className = "" }: { className?: string }) {
     <div className={`grid gap-3 sm:grid-cols-2 ${className}`}>
       {[terry, ramon].map((p) => (
         <a key={p.tel} href={`tel:${p.tel}`} className={snowBtn.callLg}>
-          <span className="text-sm font-semibold uppercase tracking-[0.12em]">Call {p.name}</span>
-          <span className="mt-0.5 text-base font-semibold">{p.display}</span>
+          <span className="eyebrow text-[color:var(--y)]">Call {p.name}</span>
+          <span className="mt-0.5 font-serif text-lg">{p.display}</span>
         </a>
       ))}
     </div>

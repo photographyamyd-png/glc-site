@@ -80,17 +80,18 @@ export const snowLede = "font-sans text-[17px] leading-[1.6] [text-wrap:pretty]"
 /** Card and step body text. */
 export const snowText = "font-sans text-[15px] leading-[1.65] sm:text-base";
 
+/** Site button voice (excavation/home heroes): condensed label font, not body Roboto (Amy, Dec 10). */
 const btnBase =
-  "inline-flex items-center justify-center text-center font-semibold uppercase tracking-[0.12em]";
+  "inline-flex items-center justify-center text-center font-label font-semibold uppercase tracking-[0.12em]";
 /**
  * Buttons: two styles (yellow primary, outlined secondary on dark) x three sizes.
  * Large 56px: hero and form submit + call buttons. Medium 48px: section CTAs. Small 44px: sticky nav.
  */
 export const snowBtn = {
-  primaryLg: `cta-hero-fill ${btnBase} min-h-14 px-8 text-[13px]`,
-  primaryMd: `cta-hero-fill ${btnBase} min-h-12 px-7 text-xs`,
+  primaryLg: `cta-hero-fill ${btnBase} min-h-12 px-7 text-[13px]`,
+  primaryMd: `cta-hero-fill ${btnBase} min-h-11 px-6 text-[13px]`,
   primarySm: `cta-hero-fill ${btnBase} min-h-11 px-4 text-xs`,
-  outlineMd: `cta-outline-light ${btnBase} min-h-12 px-7 text-xs`,
+  outlineMd: `cta-outline-light ${btnBase} min-h-11 px-6 text-[13px]`,
   /** Stacked "Call Terry / (705) 619-4902" call button on dark bands (56px). */
-  callLg: "cta-outline-light flex min-h-14 flex-col items-center justify-center px-4 py-1 text-center leading-tight",
+  callLg: "flex min-h-12 flex-col items-center justify-center border border-white/16 bg-[rgb(10_12_11/0.5)] px-4 py-1.5 text-center leading-tight text-white backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.68)]",
 } as const;

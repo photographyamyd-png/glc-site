@@ -42,7 +42,7 @@ X1–X18 were approved by Amy on 2026-12-09 and are locked (the panel shows them
 | X6 | Eyebrow mark | Hauling and homepage eyebrows start with a yellow dash; snow and the guide don't. | **Plain, spine carries the yellow** (snow, guide) · yellow dash before (hauling, homepage) | Plain — **approved Dec 9** |
 | X7 | Body line spacing | 37 size and spacing combinations, 1.43 to 1.82. | 1.5 (homepage cards, drainage) · **1.65** (snow rebuild, guide) · 1.72 (most service pages) | 1.65 — **approved Dec 9** |
 | X8 | Button label size | 11, 12 and 13px; 11px breaks the 12px floor. | 12px (homepage, service pages) · 13px (hauling, foundations) · **14px** (guide) | 14px — **approved Dec 9** |
-| X9 | Button heights | 32, 40, 41, 44, 45, 48, 50, 52 and 72px. | Compact 48/44 (home, about, contact) · **Standard 56/48** (snow rebuild, guide) | 56/48 — **approved Dec 9** |
+| X9 | Button heights | 32, 40, 41, 44, 45, 48, 50, 52 and 72px. | Compact 48/44 (home, about, contact) · **Standard 56/48** (snow rebuild, guide) | ~~56/48~~ → **48/44 compact, Dec 10** (Amy: 56px Roboto buttons on solid slabs read blocky and flat next to the excavation hero) |
 | X10 | Button corners | Mostly square; pills on home proof, drainage, grading. | **Square** (most of the site) · pill (home proof, drainage, grading) | Square — **approved Dec 9** |
 | X11 | Light card style | Border, shadow or yellow plate. | **Thin border** (snow coverage, guide) · soft shadow (homepage service cards) · yellow offset plate (snow #3) | Border — **approved Dec 9** |
 | X12 | Dark card style | Glass on home, excavation, drainage; solid panels on hauling, foundations, snow. | **Frosted glass** (home, excavation, drainage) · solid charcoal panel (hauling, foundations, snow) | Glass, square corners — **approved Dec 9** |
@@ -246,3 +246,14 @@ M1 dividers · M2 marquee / trust strip · M3 data table · M4 pull quote · M5 
 - The live utility bar uses 11px text, and `font-label` micro sizes appear site-wide; both are under the 12px floor.
 - `components/snow/snow-ui.ts` duplicates brand tokens until the snow page is rebuilt on `components/brand/`.
 - Pivot-expand and width rails from the old spec are not in use on any live page.
+
+
+## Amendment, Dec 10 (Amy, from the snow page test)
+
+The snow hero action box looked "blocky and flat" beside the live excavation hero. Cause: the guide took the snow rebuild's own kit (56px buttons in body Roboto, a solid charcoal slab on a yellow offset plate) instead of the site's real hero kit. Rules now:
+
+- **Buttons:** `cta-hero-fill` / `cta-outline-light`, condensed label font (`font-label`), 13px, 48px in heroes and forms, 44px in sections.
+- **Dark panels and tiles:** frosted glass only (`bg rgb(10 12 11 / .45)`, `backdrop-blur`, 1px `white/10-16` border, yellow border on hover). No solid slabs, no yellow offset plates.
+- **Stats:** glass tiles, Oswald number in yellow, `.eyebrow` label (as GLHero).
+- **Coverage / tags:** outlined `.eyebrow` chips (`border white/15`, `bg white/6%`).
+- **Section backgrounds:** GLC layers (grain, glow, stack lines, L-mark, shard dividers) on dark bands; warm yellow wash + GLC mark + stack lines on light bands.

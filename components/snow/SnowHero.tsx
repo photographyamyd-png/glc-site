@@ -71,15 +71,13 @@ export function SnowHero() {
             </div>
           </div>
 
-          {/* The one bold object: the action panel on the brand's yellow offset plate. */}
+          {/* Action panel. */}
           <div className="hero-cta-row min-w-0 lg:col-span-5">
-            <div className="relative pb-3 pr-3 sm:pb-4 sm:pr-4">
-              <div
-                className="absolute bottom-0 left-3 right-0 top-3 bg-[color:var(--y)] sm:left-4 sm:top-4"
-                aria-hidden
-              />
-              <div className="relative border border-white/15 bg-[color:var(--ink-deep)] p-6 shadow-[0_24px_60px_rgb(0_0_0/0.5)] sm:p-8">
-                <p className="font-serif text-xl font-bold uppercase leading-tight tracking-[0.02em] text-white sm:text-2xl">
+            {/* Frosted glass panel, the site's hero style (GLHero): no solid slab, no offset plate. */}
+            <div>
+              <div className="border border-white/10 bg-[rgb(10_12_11/0.45)] p-6 shadow-[0_24px_80px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-7">
+                <p className="eyebrow text-[color:var(--y)]">Free site walk</p>
+                <p className="mt-2 font-serif text-2xl uppercase leading-tight tracking-[0.01em] text-white sm:text-[1.7rem]">
                   {hero.ctaPanelTitle}
                 </p>
                 <Link
@@ -88,10 +86,11 @@ export function SnowHero() {
                 >
                   {hero.primaryCta}
                 </Link>
-                <p className="mt-3 text-center text-sm text-white/80">{hero.reassurance}</p>
+                <p className="mt-3 text-center text-sm text-white/76">{hero.reassurance}</p>
 
-                <div className="mt-6 border-t border-white/15 pt-5">
-                  <p className="text-sm text-white/80">{hero.ctaPanelCallLead}</p>
+                <div className="hero-rule mt-6 h-px w-full bg-[color:var(--y)]/40" aria-hidden />
+                <div className="pt-5">
+                  <p className="text-sm text-white/76">{hero.ctaPanelCallLead}</p>
                   <SnowCallButtons className="mt-3 lg:grid-cols-1 xl:grid-cols-2" />
                 </div>
               </div>
@@ -100,29 +99,28 @@ export function SnowHero() {
         </div>
 
         {/* Reliability rail + coverage, the facts a property manager checks first. */}
-        <div className="mx-auto mt-10 max-w-[var(--max)] border-t border-white/15 pt-6 lg:mt-12">
-          <ul className="grid grid-cols-2 gap-x-6 gap-y-5 md:grid-cols-4">
+        <div className="mx-auto mt-10 max-w-[var(--max)] lg:mt-12">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
             {SNOW.stats.map((stat) => (
-              <li key={stat.value} className="border-l-2 border-[color:var(--y)] pl-3">
-                <p className="font-serif text-2xl font-bold text-white sm:text-3xl">{stat.value}</p>
-                <p className="mt-1 text-sm leading-snug text-white/80">{stat.label}</p>
+              <li key={stat.value} className="border border-white/16 bg-[rgb(10_12_11/0.5)] p-4 backdrop-blur-sm transition hover:border-[color:var(--y)]/80 hover:bg-[rgb(10_12_11/0.68)]">
+                <p className="font-serif text-2xl text-[color:var(--y)] sm:text-[1.7rem]">{stat.value}</p>
+                <p className="mt-1 eyebrow text-white">{stat.label}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 text-base text-white/90">
-            Serving{" "}
-            {SNOW.areas.links.map((link, i, all) => (
-              <span key={link.href}>
+          <p className="mt-6 eyebrow text-white">Service coverage</p>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label="Service coverage">
+            {SNOW.areas.links.map((link) => (
+              <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="font-semibold text-white underline decoration-[color:var(--y)]/60 underline-offset-4 hover:text-[color:var(--y)]"
+                  className="eyebrow inline-block border border-white/15 bg-[rgb(255_255_255/0.06)] px-3 py-1.5 text-white transition-colors hover:border-[color:var(--y)]/45"
                 >
-                  {i === all.length - 1 ? `the rest of ${link.city}` : link.city}
+                  {link.city}
                 </Link>
-                {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : "."}
-              </span>
+              </li>
             ))}
-          </p>
+          </ul>
         </div>
       </div>
     </section>
