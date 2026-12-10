@@ -122,7 +122,7 @@ function gbpFieldRows(nap: NapRecord, gbpDesc: string, maxLen: number): Array<[s
   ];
 }
 
-function getPlatformSteps(id: string, nap: NapRecord): string[] {
+export function getPlatformSteps(id: string, nap: NapRecord): string[] {
   const areas = nap.areaServed.join(", ");
   const steps: Record<string, string[]> = {
     gbp: [

@@ -230,3 +230,13 @@ export const SNOW_HUB_FIELD_VIDEOS: readonly SnowHubVideo[] = [
     SNOW_MEDIA.barrieSnow2.src,
   ),
 ];
+
+/**
+ * Slots the brand guide (/sandbox/design-library/brand/) reads. Release 1 only adds this export;
+ * the snow page release replaces this file with the rebuilt snow hub media map.
+ */
+export const SNOW_HUB_PAGE_IMAGES = {
+  hero: SNOW_HUB_SECTION.hero,
+  ctvPoster: SNOW_HUB_CTV_POSTER,
+  services: { lot: SNOW_MEDIA.plazaParkside },
+} as const;

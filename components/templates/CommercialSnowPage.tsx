@@ -22,7 +22,6 @@ import {
   COMMERCIAL_SNOW_HERO,
   COMMERCIAL_SNOW_MEDIA_PROOF,
   COMMERCIAL_SNOW_MID_LOWER_CTA,
-  COMMERCIAL_SNOW_MID_SERVICE_CTA,
   COMMERCIAL_SNOW_PAIN_SECTION,
   COMMERCIAL_SNOW_PROCESS,
   COMMERCIAL_SNOW_PROPERTY_TYPES,
@@ -231,114 +230,61 @@ export function CommercialSnowPage({ related }: Props) {
 
       <CommercialSnowLiveTrackingSection />
 
-      {/* —— Services (solution) —— */}
+      {/* —— Services (solution) ——
+          P5 fix (Amy, 2026-12-09: "too many, too busy, too dark"): light band, 6 photo cards,
+          no accordion wall. Long service write-ups move to resources articles (R12). */}
       <section
         id="chapter-services"
-        className="section-major band-dark-field relative scroll-mt-[var(--header)] overflow-hidden border-t border-white/10 view-reveal"
+        className="section-major band-light relative scroll-mt-[var(--header)] overflow-hidden border-t border-[color:var(--g200)] view-reveal"
       >
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(195deg,rgb(255_255_255/0.035),transparent_48%)]" aria-hidden />
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_20%_0%,rgb(242_183_5/0.06),transparent_50%)]" aria-hidden />
-        <ClaudeLogicWatermark placement="top-left" mode="on-dark" className="z-[1] opacity-[0.1]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_85%_0%,rgb(242_183_5/0.08),transparent_55%)]" aria-hidden />
+        <ClaudeLogicWatermark placement="top-right" mode="default" className="z-[1] opacity-[0.07]" />
         <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 py-[var(--section-v)] sm:px-6 lg:px-10">
           <div className="border-l-4 border-[color:var(--y)] pl-5">
-            <p className="eyebrow text-white">{COMMERCIAL_SNOW_SERVICES_CHAPTER.programsEyebrow}</p>
-            <h2 className="mt-3 font-serif text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+            <p className="eyebrow text-ink">{COMMERCIAL_SNOW_SERVICES_CHAPTER.programsEyebrow}</p>
+            <h2 className="mt-3 font-serif text-3xl font-bold uppercase tracking-tight text-ink sm:text-4xl">
               {COMMERCIAL_SNOW_SERVICES_CHAPTER.h2}
             </h2>
-            <p className="mt-[var(--s7)] max-w-[42rem] text-[15px] leading-[1.72] text-white/90 sm:text-base">
+            <p className="mt-[var(--s7)] max-w-[42rem] text-[15px] leading-[1.72] text-[color:var(--text-600)] sm:text-base">
               {COMMERCIAL_SNOW_SERVICES_CHAPTER.visibleLede}
             </p>
           </div>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {COMMERCIAL_SNOW_SERVICE_CARDS.map((c) => (
-              <Link
-                key={c.anchor}
-                href={`#${c.anchor}`}
-                className="group flex min-h-[44px] flex-col border border-white/15 bg-[rgb(255_255_255/0.06)] p-4 backdrop-blur-sm transition-colors hover:border-[color:var(--y)]/50"
-              >
-                <span className="eyebrow text-[color:var(--y)]">{c.num}</span>
-                <span className="mt-2 font-serif text-lg font-bold uppercase tracking-[0.04em] text-white group-hover:text-[color:var(--y)]">
-                  {c.title}
-                </span>
-                <span className="mt-2 text-[15px] leading-[1.65] text-white/88">{c.teaser}</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-12 space-y-3">
-            {COMMERCIAL_SNOW_SERVICE_DEEP_DIVES.map((d, idx) => (
-              <details
-                key={d.anchor}
-                id={d.anchor}
-                name="snow-service-deep"
-                className="group scroll-mt-[calc(var(--header)+52px)] border border-white/18 bg-[rgb(255_255_255/0.06)] p-4 backdrop-blur-sm"
-              >
-                <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 marker:content-none [&::-webkit-details-marker]:hidden">
-                  <span className="font-serif text-base font-bold uppercase tracking-[0.04em] text-white sm:text-lg">{d.summary}</span>
-                  <span className="eyebrow shrink-0 text-[color:var(--y)] group-open:hidden">+</span>
-                  <span className="hidden shrink-0 eyebrow text-[color:var(--y)] group-open:inline">−</span>
-                </summary>
-                <div
-                  className={cn(
-                    "mt-4 grid gap-6 lg:grid-cols-2 lg:items-start",
-                    idx % 2 === 1 && "lg:[&>div:first-child]:order-2",
-                  )}
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden border border-white/15">
-                    <Image
-                      src={d.imageSrc}
-                      alt={d.imageAlt}
-                      fill
-                      className={cn("object-cover", d.imageObjectClass ?? "object-center")}
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                    />
-                  </div>
-                  <div className="space-y-4">
-                    {d.paragraphs.map((p) => (
-                      <p key={p.slice(0, 20)} className="text-[15px] leading-[1.72] text-white/90 sm:text-base">
-                        {p}
-                      </p>
-                    ))}
-                    {d.propertyTypes ? (
-                      <p className="text-[15px] leading-[1.72] text-white/80 sm:text-base">
-                        <span className="font-semibold text-white">Property types served: </span>
-                        {d.propertyTypes}
-                      </p>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {COMMERCIAL_SNOW_SERVICE_CARDS.slice(0, 6).map((c, i) => {
+              const dive = COMMERCIAL_SNOW_SERVICE_DEEP_DIVES.find((d) => d.anchor === c.anchor);
+              return (
+                <li key={c.anchor} id={c.anchor} className="scroll-mt-[calc(var(--header)+52px)]">
+                  <Link
+                    href={dive?.learnMoreHref ?? "/contact/"}
+                    className="group flex h-full flex-col overflow-hidden border border-[color:var(--g200)] bg-white transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-[color:var(--y)]/60 hover:shadow-[0_18px_40px_rgb(0_0_0/0.1)] motion-reduce:hover:translate-y-0"
+                  >
+                    {dive ? (
+                      <div className="relative aspect-[16/10] overflow-hidden">
+                        <Image
+                          src={dive.imageSrc}
+                          alt={dive.imageAlt}
+                          fill
+                          className={cn("object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:group-hover:scale-100", dive.imageObjectClass ?? "object-center")}
+                          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+                        />
+                        <span className="absolute right-3 top-2 font-serif text-[44px] font-bold leading-none text-white/25" aria-hidden>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                      </div>
                     ) : null}
-                    <Link href={d.learnMoreHref} className="inline-block text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--y)] hover:underline">
-                      {d.learnMoreLabel}
-                    </Link>
-                  </div>
-                </div>
-                {idx === 3 ? (
-                  <div className="mt-8 border-t border-white/15 pt-6">
-                    <p className="text-[15px] text-white/90">{COMMERCIAL_SNOW_MID_SERVICE_CTA.text}</p>
-                    <Link
-                      href={COMMERCIAL_SNOW_MID_SERVICE_CTA.href}
-                      className="cta-primary mt-4 inline-flex min-h-[44px] items-center justify-center px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em]"
-                    >
-                      {COMMERCIAL_SNOW_MID_SERVICE_CTA.buttonLabel}
-                    </Link>
-                  </div>
-                ) : null}
-              </details>
-            ))}
-          </div>
-
-          <div className="mt-12 border border-white/15 bg-[rgb(0_0_0/0.25)] p-6">
-            <p className="eyebrow text-white">{COMMERCIAL_SNOW_RELATED.eyebrow}</p>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-3">
-              {COMMERCIAL_SNOW_RELATED.cards.map((c) => (
-                <li key={c.href}>
-                  <Link href={c.href} className="flex min-h-[44px] flex-col justify-center border border-white/20 bg-[rgb(255_255_255/0.05)] p-4 hover:border-[color:var(--y)]/60">
-                    <span className="eyebrow text-white/70">{c.sub}</span>
-                    <span className="mt-1 font-serif text-sm font-bold uppercase tracking-[0.04em] text-white">{c.title}</span>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-serif text-lg font-bold uppercase leading-snug tracking-[0.04em] text-ink">{c.title}</h3>
+                      <p className="mt-2 line-clamp-3 text-[15px] leading-[1.65] text-[color:var(--text-600)]">{c.teaser}</p>
+                      <span className="mt-auto pt-4 text-xs font-bold uppercase tracking-[0.12em] text-[color:var(--y)] transition-transform group-hover:translate-x-1">
+                        Learn more
+                      </span>
+                    </div>
                   </Link>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
@@ -399,29 +345,30 @@ export function CommercialSnowPage({ related }: Props) {
             <p className="mt-[var(--s7)] max-w-[42rem] text-[15px] leading-[1.72] text-ink sm:text-base">{COMMERCIAL_SNOW_MEDIA_PROOF.visibleLede}</p>
           </div>
 
-          <div className="bespoke-surface panel-machined relative mt-10 border border-[color:var(--g200)] border-l-[4px] border-l-[color:var(--y)] bg-white p-6 shadow-[0_18px_48px_rgb(0_0_0/0.06)] sm:p-8">
-            <p className="eyebrow text-ink">{COMMERCIAL_SNOW_CREDENTIALS.eyebrow}</p>
-            <h3 className="mt-3 font-serif text-2xl font-bold uppercase tracking-tight text-ink sm:text-3xl">{COMMERCIAL_SNOW_CREDENTIALS.h2}</h3>
-            <p className="mt-4 max-w-prose text-[15px] leading-[1.72] text-ink sm:text-base">{COMMERCIAL_SNOW_CREDENTIALS.visibleLede}</p>
-            <div className="mt-8 grid auto-rows-fr grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-              {COMMERCIAL_SNOW_CREDENTIALS.badges.map((b, i) => (
-                <div
-                  key={b.label}
-                  className={cn(
-                    "border border-[color:var(--g200)] bg-[color:rgb(30_28_26/0.02)] p-4 shadow-[inset_0_1px_0_rgb(242_183_5/0.25)]",
-                    i === 0 && "md:col-span-2 md:row-span-1",
-                    i === 4 && "md:col-span-2",
-                  )}
-                >
-                  <p className="font-serif text-2xl font-bold text-[color:var(--y)]">{b.stat}</p>
-                  <p className="mt-2 font-serif text-sm font-bold uppercase tracking-tight text-ink">{b.label}</p>
-                  <p className="mt-2 text-[13px] leading-snug text-ink-muted">{b.detail}</p>
+          {/* P4 fix (Amy, 2026-12-09): more depth — dark frosted panel lifted off the light band, offset yellow plate behind it. */}
+          <div className="relative mt-12">
+            <div className="pointer-events-none absolute -bottom-4 -right-4 hidden h-full w-full bg-[color:var(--y)] sm:block" aria-hidden />
+            <div className="relative overflow-hidden border-l-4 border-[color:var(--y)] bg-[color:var(--ink-deep)] p-6 text-white shadow-[0_30px_70px_rgb(0_0_0/0.28)] sm:p-8">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_100%_0%,rgb(242_183_5/0.14),transparent_60%)]" aria-hidden />
+              <ClaudeLogicWatermark placement="bottom-right" mode="on-dark" className="z-0 opacity-[0.1]" />
+              <div className="relative z-10">
+                <p className="eyebrow text-[color:var(--y)]">{COMMERCIAL_SNOW_CREDENTIALS.eyebrow}</p>
+                <h3 className="mt-3 font-serif text-2xl font-bold uppercase tracking-tight text-white sm:text-3xl">{COMMERCIAL_SNOW_CREDENTIALS.h2}</h3>
+                <p className="mt-4 max-w-prose text-[15px] leading-[1.72] text-white/80 sm:text-base">{COMMERCIAL_SNOW_CREDENTIALS.visibleLede}</p>
+                <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-3">
+                  {COMMERCIAL_SNOW_CREDENTIALS.badges.map((b) => (
+                    <div key={b.label} className="border border-white/12 bg-white/[0.05] p-4 backdrop-blur-sm transition-colors hover:border-[color:var(--y)]/60">
+                      <p className="font-serif text-2xl font-bold text-[color:var(--y)]">{b.stat}</p>
+                      <p className="mt-2 font-serif text-sm font-bold uppercase tracking-tight text-white">{b.label}</p>
+                      <p className="mt-2 text-[13px] leading-snug text-white/70">{b.detail}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
 
-          <div className="relative mt-10 border border-[color:var(--y)]/50 bg-[rgb(242_183_5/0.08)] p-6 sm:p-8">
+          <div className="relative mt-14 border-l-4 border-[color:var(--y)] bg-white p-6 shadow-[0_12px_32px_rgb(0_0_0/0.06)] sm:p-8">
             <p className="font-sans text-lg font-semibold italic leading-snug text-ink md:text-xl">&ldquo;{COMMERCIAL_SNOW_VALUE_PROP.pullQuote}&rdquo;</p>
           </div>
 

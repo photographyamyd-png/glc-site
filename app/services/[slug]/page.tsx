@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DrainageHardscapingPage } from "@/components/templates/DrainageHardscapingPage";
 import { ExcavationSitePreparationPage } from "@/components/templates/ExcavationSitePreparationPage";
-import { CommercialSnowPage } from "@/components/templates/CommercialSnowPage";
+import { SnowGuidePage } from "@/components/templates/SnowGuidePage";
 import { ServicePageTemplate } from "@/components/templates/ServicePageTemplate";
 import { SERVICE_DETAILS } from "@/lib/site/copy";
 import {
@@ -107,7 +107,8 @@ export default async function ServicePage({
   }
 
   if (service.slug === "snow-removal") {
-    return <CommercialSnowPage related={related} />;
+    // Rebuilt from the approved section guide (2026-12-10). Previous template kept for rollback.
+    return <SnowGuidePage />;
   }
 
   return (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Oswald, Barlow_Condensed, Source_Sans_3 } from "next/font/google";
+import { Oswald, Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { SiteJsonLd } from "@/components/seo/SiteJsonLd";
@@ -26,18 +26,20 @@ const oswald = Oswald({
   adjustFontFallback: true,
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-barlow-condensed",
+/** Brand guide X2 (Amy approved Dec 9): labels, eyebrows and buttons. */
+const robotoCondensed = Roboto_Condensed({
+  variable: "--font-roboto-condensed",
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
   adjustFontFallback: true,
 });
 
-const sourceSans3 = Source_Sans_3({
+/** Brand guide X1 (Amy approved Dec 9): body text. */
+const roboto = Roboto({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-source-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-roboto",
   display: "swap",
   adjustFontFallback: true,
 });
@@ -78,8 +80,8 @@ export default async function RootLayout({
         "h-full",
         "antialiased",
         oswald.variable,
-        barlowCondensed.variable,
-        sourceSans3.variable,
+        robotoCondensed.variable,
+        roboto.variable,
         "font-sans",
       )}
     >

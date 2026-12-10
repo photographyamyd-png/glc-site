@@ -16,7 +16,7 @@
   --surface-muted: var(--g100);
   --border-subtle: var(--g200);
   --font-heading: var(--font-oswald), system-ui, sans-serif;
-  --font-ui: var(--font-source-sans), system-ui, sans-serif;
+  --font-ui: var(--font-roboto), system-ui, sans-serif;
   --section-v: var(--s12);
   --section-v-sm: var(--s10);
   --about-accent-radial-soft: color-mix(in srgb, var(--y) 8%, transparent);

@@ -9,11 +9,21 @@ const delayFor = (i: number): RevealDelayClass | undefined => {
   return undefined;
 };
 
-type Props = ServicesSectionProps & { cards: MegaMenuCard[] };
+type Props = ServicesSectionProps & {
+  cards: MegaMenuCard[];
+  /**
+   * Brand guide S2. Omit for the original look (charcoal cards, header text for a light band).
+   * "light" = white cards with a thin border on a light band; "dark" = header text and cards for a dark band.
+   */
+  tone?: "light" | "dark";
+  /** Brand guide S2: "compact" = smaller cards (4 across on desktop) for side uses and short lists. */
+  size?: "default" | "compact";
+};
 
-export function ServicesGridSection({ cards, sectionId = "glc-dna-services", servicesHeadingId = "glc-dna-services-heading", ...props }: Props) {
+export function ServicesGridSection({ cards, sectionId = "glc-dna-services", servicesHeadingId = "glc-dna-services-heading", tone, size = "default", ...props }: Props) {
+  const mods = [tone ? `services--${tone}` : "", size === "compact" ? "services--compact" : ""].filter(Boolean).join(" ");
   return (
-    <section id={sectionId} aria-labelledby={servicesHeadingId}>
+    <section id={sectionId} aria-labelledby={servicesHeadingId} className={mods || undefined}>
       <div className="services__header">
         <div>
           <Reveal className="eyebrow eyebrow--dark" style={{ marginBottom: 16 }}>
