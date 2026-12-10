@@ -592,7 +592,9 @@ When a project requires drainage to be the foundation on which exceptional hards
 
 export const DRAINAGE_WHY_CHOOSE = {
   eyebrow: "SIMCOE COUNTY · ONE CONTRACTOR",
-  h2: "Why Choose Ground Level Contracting for Drainage, Hardscaping & Landscaping in Simcoe County?",
+  h2: "Why Choose Ground Level for Drainage & Hardscaping",
+  /** A11 fix (Amy, 2026-12-09): the separate licensed/insured band is folded in here as short chips. */
+  trustChips: ["Fully insured", "WSIB covered", "Based in Barrie", "Free site visits", "Written line-item quotes"] as const,
   points: [
     {
       title: "The Combination No One Else in This Market Owns",
@@ -610,7 +612,7 @@ export const DRAINAGE_WHY_CHOOSE = {
       summary: "Simcoe County soils and topography — experience that changes what we specify.",
       expandTrigger: "Read more →",
       bodyParas: [
-        "Clay near Barrie, sandier profiles toward Wasaga, rocky till in Oro-Medonte — each responds differently under footings and to drainage fixes.",
+        "Clay near Barrie, sandier profiles toward the lakeshore, rocky till in Oro-Medonte — each responds differently under footings and to drainage fixes.",
         "We have worked lakefront to hillside across that range, and that history changes what we specify and how we phase work.",
       ] as const,
     },

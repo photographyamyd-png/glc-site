@@ -13,7 +13,6 @@ import { CTAButton, SectionEyebrow, YellowRule } from "@/components/drainage-har
 import { DrainageProcessSection } from "@/components/drainage-hardscaping/DrainageProcessSection";
 import { ServiceCard } from "@/components/drainage-hardscaping/ServiceCard";
 import { SiteDrainageDesignClient } from "@/components/drainage-hardscaping/SiteDrainageDesignClient";
-import { GoogleReviewsPanel } from "@/components/drainage-hardscaping/GoogleReviewsPanel";
 import { StickyTabBox } from "@/components/drainage-hardscaping/StickyTabBox";
 import { MotifSharpSlice } from "@/components/motifs";
 import { PHONE_TEL } from "@/lib/ground-level/homepage-copy";
@@ -40,7 +39,6 @@ import {
   DRAINAGE_SERVICE_CARDS,
   DRAINAGE_SERVICE_CARDS_EYEBROW,
   DRAINAGE_TRUST_BAR,
-  DRAINAGE_TRUST_SIGNALS,
   DRAINAGE_WHY_CHOOSE,
   DRAINAGE_DRAIN_TILE,
   DRAINAGE_FAQ,
@@ -48,7 +46,6 @@ import {
   DRAINAGE_SITE_DRAINAGE,
   drainageHeroPhoneCta,
 } from "@/lib/site/drainage-hardscaping-landing-content";
-import { substituteGoogleReviewPlaceholders } from "@/lib/site/google-business-env";
 import { getServiceImage } from "@/lib/site/service-images";
 import type { ServiceDef } from "@/lib/site/registry";
 
@@ -409,7 +406,7 @@ export function DrainageHardscapingPage({ service, related }: Props) {
       </section>
 
       {/* 04 Service cards — tri-plane: motif + glass header strip + card grid */}
-      <section className="section-major band-dark-field relative overflow-hidden scroll-mt-[var(--header)] px-0">
+      <section id="drainage-services" className="section-major band-dark-field relative overflow-hidden scroll-mt-[var(--header)] px-0">
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.14] motion-reduce:opacity-[0.08]"
           aria-hidden
@@ -903,28 +900,25 @@ export function DrainageHardscapingPage({ service, related }: Props) {
           <h2 id="why-h2" className="mt-[var(--s7)] font-serif text-3xl font-bold uppercase text-white sm:text-[clamp(36px,3.5vw,52px)]">
             {DRAINAGE_WHY_CHOOSE.h2}
           </h2>
-          <div className="mt-12 grid gap-10 md:grid-cols-2">
+          {/* A11 fix (Amy, 2026-12-09): compressed — title + one line per point, no expanders, no photo strip. */}
+          <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {DRAINAGE_WHY_CHOOSE.points.map((pt) => (
-              <div
-                key={pt.title}
-                className="border border-white/10 bg-[rgb(10_12_11/0.45)] p-6 backdrop-blur-md sm:p-8"
-              >
-                <YellowRule width="2px" className="mb-4" />
-                <h3 className="font-serif text-lg font-bold uppercase tracking-[0.04em] text-white">{pt.title}</h3>
-                <p className={`mt-2 text-sm text-white/90 sm:text-[15px]`}>{pt.summary}</p>
-                <ExpandSection band="dark" summary={null} triggerLabel={pt.expandTrigger} className="mt-4 border-white/10">
-                  <div className={`max-w-[75ch] space-y-3 ${bodyDark}`}>
-                    {pt.bodyParas.map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                  </div>
-                </ExpandSection>
-              </div>
+              <li key={pt.title} className="border border-white/10 border-l-2 border-l-[color:var(--y)] bg-[rgb(10_12_11/0.45)] p-5 backdrop-blur-md">
+                <h3 className="font-serif text-base font-bold uppercase leading-snug tracking-[0.04em] text-white">{pt.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/80">{pt.summary}</p>
+              </li>
             ))}
-          </div>
-          <div className="relative mt-[60px] aspect-[16/5] min-h-[200px] w-full overflow-hidden border border-white/10">
-            <Image src={DRAINAGE_IMAGES.whyChoose.src} alt={DRAINAGE_IMAGES.whyChoose.alt} fill className="object-cover" sizes="100vw" />
-          </div>
+          </ul>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Credentials">
+            {DRAINAGE_WHY_CHOOSE.trustChips.map((chip) => (
+              <li key={chip} className="eyebrow inline-flex items-center gap-2 border border-white/15 px-3 py-2 text-white">
+                <svg className="h-4 w-4 text-[color:var(--y)]" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M5 12l4 4L19 6" stroke="currentColor" strokeWidth="2" />
+                </svg>
+                {chip}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -987,45 +981,7 @@ export function DrainageHardscapingPage({ service, related }: Props) {
         />
       </section>
 
-      {/* Trust — atmosphere + wash (parity with FAQ / intro §1 stack) */}
-      <section
-        className="section-major band-dark-field relative isolate scroll-mt-[var(--header)] overflow-hidden px-0"
-        aria-labelledby="trust-h2"
-      >
-        <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_78%_58%_at_18%_8%,rgb(242_183_5/0.10),transparent_55%)]"
-          aria-hidden
-        />
-        <div
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(255_255_255/0.04),transparent_45%)]"
-          aria-hidden
-        />
-        <ClaudeLogicWatermark placement="bottom-left" mode="on-dark" className="pointer-events-none z-0 opacity-[0.11]" />
-        <div className="relative z-10 mx-auto max-w-[min(100%,var(--max))] px-4 sm:px-6 lg:px-10">
-          <YellowRule className="mb-8" />
-          <SectionEyebrow text={DRAINAGE_TRUST_SIGNALS.eyebrow} band="dark" />
-          <h2 id="trust-h2" className="mt-[var(--s7)] font-serif text-3xl font-bold uppercase text-white sm:text-[clamp(36px,3.5vw,52px)]">
-            {DRAINAGE_TRUST_SIGNALS.h2}
-          </h2>
-          <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {DRAINAGE_TRUST_SIGNALS.items.map((item) => (
-              <li
-                key={item.label}
-                className="flex gap-3 border border-white/10 bg-[rgb(10_12_11/0.45)] p-5 backdrop-blur-md sm:p-6"
-              >
-                <svg className="mt-0.5 h-6 w-6 shrink-0 text-[color:var(--y)]" viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M5 12l4 4L19 6" stroke="currentColor" strokeWidth="2" />
-                </svg>
-                <div>
-                  <p className="font-sans text-base font-bold uppercase text-white">{item.label}</p>
-                  <p className="mt-1 text-sm text-white/90">{substituteGoogleReviewPlaceholders(item.sub)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <GoogleReviewsPanel />
-        </div>
-      </section>
+      {/* A11: the separate "Licensed, Insured & Locally Trusted" band was merged into Why choose above. */}
 
       {/* Related — watermark + raster strip (§4 / §1 atmosphere parity) */}
       <section

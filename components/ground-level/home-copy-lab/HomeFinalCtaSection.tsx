@@ -106,22 +106,25 @@ export function HomeFinalCtaSection() {
               </div>
             </div>
 
+            {/* C1 fix (Amy, 2026-12-09): panel sized to its content and aligned right, so it no longer reads as an empty stretched box. */}
             <aside className="flex flex-col justify-center lg:col-span-5">
-              <div className="panel-machined-dark relative border border-white/10 bg-[rgb(10_12_11/0.42)] p-6 shadow-[0_24px_64px_rgb(0_0_0/0.35)] backdrop-blur-md sm:p-8">
-                <div className="mb-6 h-px w-full bg-[color:var(--y)]/80" aria-hidden />
-                <p className="eyebrow text-white">{c.contactPanelEyebrow}</p>
-                <a
-                  href={c.phoneHref}
-                  className="mt-4 block font-serif text-2xl font-bold uppercase tracking-tight text-[color:var(--y)] sm:text-3xl"
-                >
-                  {c.phoneDisplay}
-                </a>
-                <p className="mt-2 font-sans text-sm text-white/75">{c.phoneLabel}</p>
+              <div className="panel-machined-dark relative w-full border border-white/12 border-t-4 border-t-[color:var(--y)] bg-[rgb(10_12_11/0.55)] shadow-[0_24px_64px_rgb(0_0_0/0.35)] backdrop-blur-md lg:ml-auto lg:max-w-[400px]">
+                <div className="p-6 sm:p-7">
+                  <p className="eyebrow text-white/80">{c.contactPanelEyebrow}</p>
+                  <a
+                    href={c.phoneHref}
+                    className="mt-3 block whitespace-nowrap font-serif text-[clamp(1.6rem,2.4vw,2.1rem)] font-bold leading-none tracking-tight text-[color:var(--y)] transition-colors hover:text-white"
+                  >
+                    {c.phoneDisplay}
+                  </a>
+                  <p className="mt-2 font-sans text-sm text-white/70">{c.phoneLabel}</p>
+                </div>
                 <a
                   href={c.emailHref}
-                  className="mt-6 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:text-[color:var(--y)]"
+                  className="flex min-h-[52px] items-center justify-between gap-3 border-t border-white/12 px-6 font-sans text-sm font-semibold uppercase tracking-[0.08em] text-white/90 transition-colors hover:bg-white/5 hover:text-[color:var(--y)] sm:px-7"
                 >
                   {c.emailLabel}
+                  <IconArrow />
                 </a>
               </div>
             </aside>

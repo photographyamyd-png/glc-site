@@ -19,8 +19,8 @@ export const COPY_LAB_HERO = {
   h1Line1: "From",
   h1Line2Emphasis: "Concept",
   h1Line3: "To Creation",
-  lede:
-    "Ground Level Contracting prepares land for development — delivering excavation, foundations, drainage, and civil infrastructure for project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County.",
+  /** H1 fix (Amy, 2026-12-09): shortened. */
+  lede: "Excavation, foundations, drainage and civil work for commercial sites across Barrie, Orillia and Simcoe County.",
   primaryCta: {
     label: "Request a Quote",
     href: PHONE_TEL,
@@ -31,12 +31,13 @@ export const COPY_LAB_HERO = {
     href: "#services",
     sub: "SCROLL TO SERVICE LINES",
   },
+  /** Confirmed facts only (no unconfirmed year or project counts). */
   stats: [
-    { value: "15+", label: "Years of Field Experience" },
-    { value: "500+", label: "Commercial Projects Completed" },
+    { value: "Nearly 10", label: "Years in the field" },
+    { value: "WSIB", label: "Covered and fully insured" },
   ],
   coverageHeading: "Service Coverage",
-  coverageTags: ["Barrie", "Midland", "Orillia", "Simcoe County"] as const,
+  coverageTags: ["Barrie", "Orillia", "Simcoe County"] as const,
   /** Order matches role map; slugs align with canonical service detail routes. */
   serviceShortcuts: [
     {
@@ -102,7 +103,7 @@ export const COPY_LAB_MARQUEE_ITEMS = [
   "Excavation Barrie",
   "Excavation Orillia",
   "Barrie & Simcoe County",
-  "Midland & Orillia",
+  "Orillia & Simcoe County",
   "Site Preparation",
   "Foundation Specialists",
   "Grading & Pad Prep",
@@ -116,7 +117,7 @@ export const COPY_LAB_FEATURED_SERVICES = {
   h2Line1: "Six Core",
   h2Line2: "Service Lines",
   body:
-    "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Midland, Orillia, and Simcoe County.",
+    "From initial site clearing through drainage, hauling, and winter operations, Ground Level Contracting delivers end-to-end excavation and civil infrastructure services for commercial builds across Barrie, Orillia, and Simcoe County.",
   primaryCta: { label: "Request a Quote", href: PHONE_TEL },
   itemTitles: [
     "Excavation & Site Prep",
@@ -132,7 +133,7 @@ export const COPY_LAB_ABOUT = {
   eyebrow: "Who We Are",
   headline: "Built On Ground Level — Trusted From Below Up",
   body:
-    "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Midland, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
+    "Ground Level Contracting is a commercial excavation and civil infrastructure company serving project managers and site supervisors across Barrie, Orillia, and Simcoe County. We prepare land for development — solving geotechnical challenges efficiently and safely, so your build can proceed on schedule.",
   credentials: [
     { title: "Geotechnical Solutions", sub: "Complex site challenges" },
     { title: "On-Schedule Delivery", sub: "Built around your timeline" },
@@ -203,7 +204,7 @@ export const COPY_LAB_SERVICE_CARDS = [
     titleLine1: "Snow Removal",
     titleLine2: "Services",
     description:
-      "Commercial snow plowing, salting, and site management contracts for parking lots, roadways, and commercial properties across Barrie, Midland, Orillia, and Simcoe County.",
+      "Commercial snow plowing, salting, and site management contracts for parking lots, roadways, and commercial properties across Barrie, Orillia, and Simcoe County.",
     linkLabel: "Learn More",
   },
 ] as const;
@@ -227,7 +228,7 @@ export const COPY_LAB_STATS = {
     {
       value: "4 Areas",
       label: "Service Coverage",
-      sub: "Barrie, Midland, Orillia & Simcoe",
+      sub: "Barrie, Orillia & Simcoe County",
     },
     {
       value: "100%",
@@ -305,12 +306,11 @@ export const COPY_LAB_PROCESS = {
 
 export const COPY_LAB_COVERAGE = {
   eyebrow: "Service Territory",
-  headline: "Serving Barrie, Midland, Orillia & Simcoe County",
+  headline: "Serving Barrie, Orillia & Simcoe County",
   body:
-    "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Midland, Orillia, and Simcoe County — no extended mobilization delays.",
+    "Ground Level Contracting is based in Barrie and operates commercially throughout our defined service territory. We move quickly across Barrie, Orillia, and Simcoe County — no extended mobilization delays.",
   regions: [
     { name: "Barrie", sub: "Primary base & dispatch" },
-    { name: "Midland", sub: "Commercial & industrial sites" },
     { name: "Orillia", sub: "Lake Country corridor" },
     { name: "Simcoe County", sub: "County-wide coverage" },
   ] as const,
@@ -332,7 +332,7 @@ export const COPY_LAB_TESTIMONIALS = {
       quote:
         "We brought them in on a challenging Simcoe County site with heavy rock. They diagnosed the issue, adjusted their approach same day, and kept us on schedule. Exactly who you want on complex ground.",
       name: "Diane P.",
-      role: "Site Supervisor — General Contractor, Midland",
+      role: "Site Supervisor — General Contractor, Simcoe County",
     },
     {
       quote:
@@ -349,7 +349,7 @@ export const COPY_LAB_CLOSING_CTA = {
   headlineLine1: "Commercial sites — delivered",
   headlineLine2: "Without the vanishing act",
   supporting:
-    "Barrie-based dispatch for excavation, civil, drainage, hauling, and winter operations across Midland, Orillia, and Simcoe County.",
+    "Barrie-based dispatch for excavation, civil, drainage, hauling, and winter operations across Barrie, Orillia, and Simcoe County.",
   primaryCtaLabel: "Start Your Project On Time",
   primaryCtaHref: PHONE_TEL,
   secondaryCtaLabel: "Email scope & drawings",

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { ClaudeLogicWatermark } from "@/components/ui/ClaudeLogicWatermark";
 import { ServiceLabImg } from "@/components/ground-level/service-layout-lab/ServiceLabImg";
 import { COPY_LAB_CAPABILITY_BENTO, COPY_LAB_CARD_LINK_LABEL, COPY_LAB_SERVICE_GRID_SLUGS } from "@/lib/ground-level/home-copy-lab-content";
@@ -39,6 +42,7 @@ export function HomeCapabilityBentoSection() {
     (s): s is GroundLevelService => Boolean(s),
   );
   const withImages = mergeLabImages(ordered);
+  const [active, setActive] = useState(0);
 
   return (
     <section
@@ -48,6 +52,15 @@ export function HomeCapabilityBentoSection() {
     >
       <div
         className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgb(250_250_250),rgb(255_255_255))]"
+        aria-hidden
+      />
+      {/* S4 fix (Amy, 2026-12-09): background graphic so the white band is not plain — survey grid + yellow glow. */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.55] [background-image:linear-gradient(rgb(30_28_26/0.05)_1px,transparent_1px),linear-gradient(90deg,rgb(30_28_26/0.05)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(90deg,transparent,black_30%,black_70%,transparent)]"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute -right-32 top-0 h-[520px] w-[720px] bg-[radial-gradient(closest-side,rgb(242_183_5/0.14),transparent)]"
         aria-hidden
       />
       <ClaudeLogicWatermark placement="bottom-left" className="opacity-[0.06]" />
@@ -63,13 +76,16 @@ export function HomeCapabilityBentoSection() {
           <p className="mt-6 max-w-2xl text-[15px] leading-[1.72] text-[color:var(--text-600)] sm:text-base">{c.intro}</p>
         </div>
 
-        <ul className="mt-12 list-none space-y-3 sm:space-y-4">
-          {withImages.map((item) => (
+        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start">
+        <ul className="list-none space-y-3 sm:space-y-4">
+          {withImages.map((item, i) => (
             <li key={item.slug}>
               <Link
                 href={`/services/${item.slug}`}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
                 className={cn(
-                  "group flex gap-4 overflow-hidden border border-[color:var(--g200)] bg-white/90 p-4 shadow-[0_8px_24px_rgb(0_0_0/0.06)] outline-none transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  "group relative flex gap-4 overflow-hidden border border-[color:var(--g200)] bg-white/90 p-4 before:absolute before:inset-y-0 before:left-0 before:w-1 before:origin-bottom before:scale-y-0 before:bg-[color:var(--y)] before:transition-transform before:duration-300 hover:before:scale-y-100 focus-visible:before:scale-y-100 shadow-[0_8px_24px_rgb(0_0_0/0.06)] outline-none transition-[border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
                   "sm:gap-6 sm:p-5",
                   "hover:-translate-y-0.5 hover:border-[color:var(--y)]/45 hover:shadow-[0_14px_36px_rgb(0_0_0/0.1)] focus-visible:ring-2 focus-visible:ring-[color:var(--y)] focus-visible:ring-offset-2 focus-visible:ring-offset-white",
                   "motion-reduce:transform-none motion-reduce:hover:transform-none",
@@ -95,10 +111,27 @@ export function HomeCapabilityBentoSection() {
                     {COPY_LAB_CARD_LINK_LABEL}
                   </span>
                 </div>
+                <span className="pointer-events-none absolute right-3 top-2 select-none font-serif text-[44px] font-bold leading-none text-[rgb(30_28_26/0.06)] transition-colors duration-300 group-hover:text-[color:var(--y)]/35" aria-hidden>
+                  {String(i + 1).padStart(2, "0")}
+                </span>
               </Link>
             </li>
           ))}
         </ul>
+        {/* Desktop: dark photo panel follows the row you point at. */}
+        <div className="sticky top-[calc(var(--header)+24px)] hidden aspect-[4/5] overflow-hidden border-l-4 border-[color:var(--y)] bg-[color:var(--ink-deep)] shadow-[0_24px_60px_rgb(0_0_0/0.18)] lg:block" aria-hidden>
+          {withImages.map((item, i) => (
+            <div key={item.slug} className={cn("absolute inset-0 transition-opacity duration-500", i === active ? "opacity-100" : "opacity-0")}>
+              <ServiceLabImg src={item.imageUrl} fallbackSrc={item.fallbackImageUrl} alt="" sizes="480px" className="h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[rgb(0_0_0/0.82)] via-[rgb(0_0_0/0.2)] to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-7">
+                <p className="font-serif text-[64px] font-bold leading-none text-white/15">{String(i + 1).padStart(2, "0")}</p>
+                <p className="mt-2 font-serif text-2xl font-bold uppercase leading-tight text-white">{item.title}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        </div>
       </div>
     </section>
   );
